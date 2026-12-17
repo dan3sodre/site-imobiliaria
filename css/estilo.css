@@ -113,8 +113,28 @@ img { display: block; max-width: 100%; height: auto; }
 /* Secao "Imoveis em destaque" (na inicial, no estilo da vitrine) */
 .destaques { background: var(--fundo-vitrine); color: var(--texto-corrido); padding-bottom: 56px; }
 .destaques .vitrine-titulo h2 { font-size: 2rem; color: var(--fundo-escuro); line-height: 1.2; }
-.destaques .grade { padding-bottom: 32px; }
-.destaques-botao { display: flex; justify-content: center; }
+.destaques .grade { padding-bottom: 0; }
+
+/* Card "Ver todos os imoveis": escuro com borda dourada, no fim da grade de destaques.
+   No celular e um card baixo no fim da lista. Em telas maiores ele ocupa
+   as vagas que sobram na ultima linha (--vagas2 e --vagas3 vem do js/site.js). */
+.card-ver-todos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 110px;
+  padding: 24px;
+  background: var(--fundo-escuro);
+  border: 1px solid var(--dourado);
+  color: var(--texto-claro);
+  text-align: center;
+  transition: transform 0.2s, background 0.2s;
+}
+.card-ver-todos:hover { background: var(--bloco-escuro); }
+.ver-todos-texto { font-family: var(--serifada); font-size: 1.45rem; line-height: 1.25; }
+.ver-todos-seta { color: var(--dourado); font-size: 1.6rem; line-height: 1; transition: transform 0.2s; }
+.card-ver-todos:hover .ver-todos-seta { transform: translateX(4px); }
 
 /* ==========================================================
    Vitrine
@@ -207,10 +227,10 @@ img { display: block; max-width: 100%; height: auto; }
   .grade { grid-template-columns: repeat(2, 1fr); gap: 26px; padding-bottom: 80px; }
   .destaques { padding-bottom: 80px; }
   .destaques .vitrine-titulo h2 { font-size: 2.4rem; }
-  .destaques .grade { padding-bottom: 40px; }
-  /* Com 3 destaques e 2 colunas, o terceiro ocupa a linha inteira (nao fica sobrando) */
-  .destaques .grade .card:nth-child(3):last-child { grid-column: 1 / -1; }
-  .destaques .grade .card:nth-child(3):last-child .card-foto { aspect-ratio: 16 / 7; }
+  .destaques .grade { padding-bottom: 0; }
+  /* 2 colunas: o card "Ver todos" fecha a ultima linha */
+  .card-ver-todos { grid-column: span var(--vagas2, 1); flex-direction: column; }
+  .ver-todos-texto { font-size: 1.7rem; max-width: 240px; }
 
   .imovel { padding-top: 36px; padding-bottom: 64px; }
   /* Foto grande a esquerda (2fr) e as duas pequenas empilhadas a direita (1fr) */
@@ -228,7 +248,7 @@ img { display: block; max-width: 100%; height: auto; }
   .inicial h1 { font-size: 3.2rem; }
   .foto-grande { aspect-ratio: 21 / 9; }
   .grade { grid-template-columns: repeat(3, 1fr); }
-  .destaques .grade .card:nth-child(3):last-child { grid-column: auto; }
-  .destaques .grade .card:nth-child(3):last-child .card-foto { aspect-ratio: 4 / 3; }
+  /* 3 colunas: o card "Ver todos" ocupa o que sobra da ultima linha */
+  .card-ver-todos { grid-column: span var(--vagas3, 1); }
   .galeria { height: 500px; }
 }

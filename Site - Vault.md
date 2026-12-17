@@ -23,7 +23,8 @@ Ultima atualizacao: 2026-12-17
   - Feito com CSS "mobile first" (pontos de quebra em 768px e 1100px). Conferir sempre em 375px, 768px e 1280px.
 - **Imoveis em destaque na inicial (17/12):** abaixo da capa, secao "Imoveis em destaque" com 3 imoveis (1 coluna no celular, 3 no computador) e botao "Ver todos os imoveis" para a vitrine.
   - Todos os imoveis ficam num arquivo so: `dados/imoveis.js`. A vitrine mostra todos; a inicial mostra so os que tem `destaque: true`.
-  - Para trocar um destaque: mudar `true`/`false` nesse arquivo. Manter 3 com `true` para fechar a grade.
+  - Para trocar um destaque: mudar `true`/`false` nesse arquivo.
+  - **Card "Ver todos os imoveis" (17/12):** o botao que ficava embaixo da secao virou o ultimo card da grade. Os cards de imovel ficam todos do mesmo tamanho, e o card "Ver todos" (escuro, borda dourada, seta) ocupa as vagas que sobram na ultima linha, levando para a vitrine. Assim a grade nunca fica com buraco, com qualquer numero de destaques. No celular ele aparece no fim da lista.
   - A pagina de cada imovel e uma so (`imovel.html?id=...`), montada a partir da lista. Os enderecos antigos `imovel-1/2/3.html` so redirecionam para ela.
   - Quando a planilha "Imobiliaria - Controle" estiver pronta, a ideia e ela gerar esse mesmo arquivo.
 - **Fotos de exemplo (17/12):** fotos gratuitas do Pexels em `img/`, em WebP, com creditos em `img/CREDITOS.md`. Trocar pelas fotos reais quando chegarem.

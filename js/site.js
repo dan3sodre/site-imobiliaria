@@ -48,7 +48,21 @@ function montarGrade(idElemento, filtro) {
   var lista = IMOVEIS.filter(function (im) {
     return filtro === "destaques" ? im.destaque === true : true;
   });
-  el.innerHTML = lista.map(cardHTML).join("");
+  var html = lista.map(cardHTML).join("");
+
+  // Na inicial, o ultimo lugar da grade vira o card "Ver todos os imoveis".
+  // Ele ocupa as vagas que sobram na ultima linha, para a grade nunca ficar com buraco.
+  if (filtro === "destaques") {
+    var n = lista.length;
+    var sobra2 = 2 - (n % 2); // vagas livres na ultima linha com 2 colunas
+    var sobra3 = 3 - (n % 3); // vagas livres na ultima linha com 3 colunas
+    html +=
+      '<a href="vitrine.html" class="card card-ver-todos" style="--vagas2:' + sobra2 + ";--vagas3:" + sobra3 + '">' +
+        '<span class="ver-todos-texto">Ver todos os imóveis</span>' +
+        '<span class="ver-todos-seta" aria-hidden="true">→</span>' +
+      "</a>";
+  }
+  el.innerHTML = html;
 }
 
 var ICONES = {
