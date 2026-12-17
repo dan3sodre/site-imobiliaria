@@ -1,0 +1,32 @@
+# Arquivos que NAO vao para o GitHub (o repositorio e publico)
+
+# Arquivos compactados (ex: zip baixado do Drive)
+*.zip
+*.rar
+*.7z
+*.tar.gz
+
+# Fotos originais pesadas / brutas (no site so vao as .webp comprimidas)
+originais/
+*.heic
+*.HEIC
+
+# Arquivos temporarios de editores e do sistema
+*~
+*.swp
+*.swo
+*.tmp
+.DS_Store
+Thumbs.db
+.directory
+
+# Segredos e configuracoes locais (nunca devem ir para o site)
+.env
+.env.*
+*.key
+*.pem
+
+# Pastas de ferramentas
+node_modules/
+.vscode/
+.idea/

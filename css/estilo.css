@@ -1,0 +1,234 @@
+/* ==========================================================
+   Sodre Imoveis - estilo (modelo aprovado)
+   MOBILE FIRST: o estilo base e o do celular (uma coluna).
+   Depois, as media queries acrescentam o layout de telas maiores:
+     - a partir de 768px  (tablet)
+     - a partir de 1100px (computador)
+   ========================================================== */
+
+:root {
+  /* Escuro */
+  --fundo-escuro: #1c1b19;
+  --bloco-escuro: #2a2824;
+  --texto-claro: #f3efe6;
+  --dourado: #b89b6a;
+  --texto-secundario: #c9c2b4;
+
+  /* Vitrine */
+  --fundo-vitrine: #f5f1ea;
+  --borda: #d9cfbd;
+  --foto-vazia: #e4dccd;
+  --texto-apagado: #7a6f5c;
+  --preco: #8a6d3b;
+  --texto-corrido: #4a443a;
+
+  --serifada: "Playfair Display", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sem-serifa: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --largura-max: 1120px;
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { font-family: var(--sem-serifa); font-size: 17px; line-height: 1.6; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3 { font-family: var(--serifada); font-weight: 500; }
+
+/* Imagens nunca estouram a largura da tela */
+img { display: block; max-width: 100%; height: auto; }
+
+/* Fotos que preenchem uma caixa sem distorcer */
+.foto-cobre { width: 100%; height: 100%; object-fit: cover; }
+
+.container { width: 100%; max-width: var(--largura-max); margin: 0 auto; padding: 0 20px; }
+
+/* ---------- Topo ---------- */
+.topo { background: var(--fundo-escuro); border-bottom: 1px solid var(--bloco-escuro); }
+.topo .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-top: 16px;
+  padding-bottom: 14px;
+}
+.marca {
+  font-family: var(--serifada);
+  color: var(--texto-claro);
+  font-size: 1.05rem;
+  letter-spacing: 0.25em;
+  white-space: nowrap;
+}
+.menu { display: flex; align-items: center; gap: 4px; color: var(--dourado); font-size: 0.95rem; }
+.menu a { padding: 8px 6px; }          /* area de toque maior */
+.menu a:hover { color: var(--texto-claro); }
+.menu .ponto { opacity: 0.7; }
+
+/* ---------- Botoes (no celular: largura total, faceis de tocar) ---------- */
+.botao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 28px;
+  border-radius: 4px;
+  border: 1px solid var(--dourado);
+  font-size: 1rem;
+  transition: opacity 0.2s, background 0.2s, color 0.2s;
+}
+.botao-dourado { background: var(--dourado); color: var(--fundo-escuro); }
+.botao-dourado:hover { opacity: 0.88; }
+.botao-contorno { color: var(--dourado); }
+.botao-contorno:hover { background: var(--dourado); color: var(--fundo-escuro); }
+.botao-escuro { background: var(--fundo-escuro); border-color: var(--fundo-escuro); color: var(--texto-claro); }
+.botao-escuro:hover { background: var(--bloco-escuro); }
+.botao svg { width: 20px; height: 20px; fill: currentColor; flex-shrink: 0; }
+
+/* ==========================================================
+   Inicial
+   ========================================================== */
+.pagina-inicial { background: var(--fundo-escuro); color: var(--texto-claro); min-height: 100vh; }
+
+.inicial { padding-top: 20px; padding-bottom: 56px; text-align: center; }
+.foto-grande {
+  aspect-ratio: 4 / 3;
+  background: var(--bloco-escuro);
+  border: 1px solid var(--dourado);
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+.inicial h1 { font-size: 2rem; line-height: 1.2; max-width: 720px; margin: 0 auto 14px; }
+.inicial p { color: var(--texto-secundario); font-size: 1.05rem; margin-bottom: 28px; }
+.inicial-botoes { display: flex; flex-direction: column; gap: 12px; }
+
+/* Capa alinhada a ESQUERDA (como no modelo original).
+   Liga/desliga pela classe "capa-esquerda" no index.html:
+   tirando essa palavra, a capa volta a ficar centralizada. */
+.capa-esquerda { text-align: left; }
+.capa-esquerda h1 { margin-left: 0; }
+.capa-esquerda .inicial-botoes { justify-content: flex-start; }
+
+/* Secao "Imoveis em destaque" (na inicial, no estilo da vitrine) */
+.destaques { background: var(--fundo-vitrine); color: var(--texto-corrido); padding-bottom: 56px; }
+.destaques .vitrine-titulo h2 { font-size: 2rem; color: var(--fundo-escuro); line-height: 1.2; }
+.destaques .grade { padding-bottom: 32px; }
+.destaques-botao { display: flex; justify-content: center; }
+
+/* ==========================================================
+   Vitrine
+   ========================================================== */
+.pagina-vitrine { background: var(--fundo-vitrine); color: var(--texto-corrido); min-height: 100vh; }
+
+.vitrine-titulo { text-align: center; padding: 40px 0 28px; }
+.vitrine-titulo h1 { font-size: 2.1rem; color: var(--fundo-escuro); line-height: 1.2; }
+.vitrine-titulo .categorias { color: var(--texto-apagado); font-size: 0.78rem; letter-spacing: 0.22em; margin-top: 8px; }
+
+/* Celular: um card embaixo do outro */
+.grade { display: grid; grid-template-columns: 1fr; gap: 20px; padding-bottom: 56px; }
+.card {
+  background: #ffffff;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  overflow: hidden;
+  display: block;
+  transition: transform 0.2s;
+}
+.card:hover { transform: translateY(-3px); }
+.card-foto { position: relative; aspect-ratio: 4 / 3; background: var(--foto-vazia); }
+.selo-exemplo {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  color: var(--texto-apagado);
+  border: 1px solid var(--borda);
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 4px;
+  padding: 2px 8px;
+}
+.card-corpo { padding: 18px 20px 22px; }
+.card h3 { font-size: 1.35rem; color: var(--fundo-escuro); }
+.card-detalhes { color: var(--texto-apagado); font-size: 0.95rem; margin: 4px 0 12px; }
+.card-preco { color: var(--preco); font-family: var(--serifada); font-size: 1.3rem; }
+
+/* ==========================================================
+   Imovel
+   ========================================================== */
+.pagina-imovel { background: #ffffff; color: var(--texto-corrido); }
+
+.imovel { padding-top: 20px; padding-bottom: 48px; }
+
+/* Celular: foto grande em cima, as duas pequenas lado a lado embaixo */
+.galeria { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 28px; }
+.galeria figure { background: var(--foto-vazia); border-radius: 8px; overflow: hidden; aspect-ratio: 4 / 3; }
+.galeria figure:first-child { grid-column: 1 / -1; }
+
+.etiqueta { color: var(--dourado); font-size: 0.78rem; letter-spacing: 0.22em; }
+.imovel h1 { font-size: 1.9rem; line-height: 1.2; color: var(--fundo-escuro); margin: 6px 0 16px; }
+.icones { display: flex; gap: 12px 24px; flex-wrap: wrap; color: var(--texto-apagado); margin-bottom: 20px; }
+.icones span { display: inline-flex; align-items: center; gap: 8px; }
+.icones svg { width: 20px; height: 20px; stroke: var(--dourado); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.imovel p { max-width: 680px; }
+.nota-exemplo { font-size: 0.85rem; color: var(--texto-apagado); margin-top: 12px; font-style: italic; }
+
+.imovel-rodape {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  border-top: 1px solid var(--borda);
+  margin-top: 32px;
+  padding-top: 22px;
+}
+.imovel-rodape .preco { font-family: var(--serifada); font-size: 2rem; color: var(--fundo-escuro); }
+
+/* ==========================================================
+   Tablet - a partir de 768px
+   ========================================================== */
+@media (min-width: 768px) {
+  .container { padding: 0 32px; }
+
+  .topo .container { flex-direction: row; justify-content: space-between; padding-top: 22px; padding-bottom: 22px; }
+  .marca { font-size: 1.15rem; letter-spacing: 0.3em; }
+
+  .botao { width: auto; }
+
+  .inicial { padding-top: 36px; padding-bottom: 80px; }
+  .foto-grande { aspect-ratio: 16 / 9; margin-bottom: 44px; }
+  .inicial h1 { font-size: 2.8rem; }
+  .inicial p { font-size: 1.15rem; }
+  .inicial-botoes { flex-direction: row; justify-content: center; }
+
+  .vitrine-titulo { padding: 60px 0 40px; }
+  .vitrine-titulo h1 { font-size: 2.6rem; }
+  .grade { grid-template-columns: repeat(2, 1fr); gap: 26px; padding-bottom: 80px; }
+  .destaques { padding-bottom: 80px; }
+  .destaques .vitrine-titulo h2 { font-size: 2.4rem; }
+  .destaques .grade { padding-bottom: 40px; }
+  /* Com 3 destaques e 2 colunas, o terceiro ocupa a linha inteira (nao fica sobrando) */
+  .destaques .grade .card:nth-child(3):last-child { grid-column: 1 / -1; }
+  .destaques .grade .card:nth-child(3):last-child .card-foto { aspect-ratio: 16 / 7; }
+
+  .imovel { padding-top: 36px; padding-bottom: 64px; }
+  /* Foto grande a esquerda (2fr) e as duas pequenas empilhadas a direita (1fr) */
+  .galeria { grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; height: 420px; margin-bottom: 36px; }
+  .galeria figure { aspect-ratio: auto; }
+  .galeria figure:first-child { grid-column: auto; grid-row: 1 / 3; }
+  .imovel h1 { font-size: 2.3rem; }
+  .imovel-rodape { flex-direction: row; align-items: center; justify-content: space-between; }
+}
+
+/* ==========================================================
+   Computador - a partir de 1100px
+   ========================================================== */
+@media (min-width: 1100px) {
+  .inicial h1 { font-size: 3.2rem; }
+  .foto-grande { aspect-ratio: 21 / 9; }
+  .grade { grid-template-columns: repeat(3, 1fr); }
+  .destaques .grade .card:nth-child(3):last-child { grid-column: auto; }
+  .destaques .grade .card:nth-child(3):last-child .card-foto { aspect-ratio: 4 / 3; }
+  .galeria { height: 500px; }
+}

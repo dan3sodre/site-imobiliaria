@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Imóveis disponíveis | Sodre Imóveis</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="pagina-vitrine">
+
+  <header class="topo">
+    <div class="container">
+      <a href="index.html" class="marca">SODRE IMÓVEIS</a>
+      <nav class="menu">
+        <a href="vitrine.html">Imóveis</a><span class="ponto">·</span>
+        <a href="index.html">Sobre</a><span class="ponto">·</span>
+        <a href="https://wa.me/5500000000000?text=Ol%C3%A1%21%20Vim%20pelo%20site." target="_blank" rel="noopener">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="vitrine-titulo">
+      <h1>Imóveis disponíveis</h1>
+      <div class="categorias">VENDA · ALUGUEL · TERRENOS</div>
+    </div>
+    <!-- Os cards vem de dados/imoveis.js (todos os imoveis) -->
+    <div class="grade" id="lista-vitrine"></div>
+  </main>
+
+  <script src="dados/imoveis.js"></script>
+  <script src="js/site.js"></script>
+  <script>montarGrade("lista-vitrine", "todos");</script>
+</body>
+</html>

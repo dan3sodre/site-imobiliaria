@@ -1,0 +1,65 @@
+# Site da imobiliaria - Vault
+
+Arquivo de planejamento do site. Tudo aqui e plano, nada foi construido ainda.
+Quando o site estiver pronto, este arquivo pode ser mudado ou apagado.
+
+Ultima atualizacao: 2026-12-17
+
+---
+
+## 1. Decisoes tomadas
+
+- **Visual escolhido:** o primeiro desenho de 17/12. Chique e moderno, preto com dourado.
+  - O escritorio ja costuma usar preto com dourado, entao o site combina com a empresa.
+- **Telas do primeiro desenho:**
+  - **Pagina inicial:** fundo escuro, detalhes dourados, foto grande de um imovel, titulo em letra serifada, botoes "Ver imoveis" e "Falar no WhatsApp".
+  - **Vitrine:** fundo creme claro, cards de imovel com foto, bairro, quartos, area e preco.
+  - **Pagina do imovel:** fotos em grade, detalhes (quartos, area, vagas), texto curto, preco e botao escuro de WhatsApp "Agendar visita".
+- **Vitrine puxa da planilha** "Imobiliaria - Controle": cadastrou o imovel, ele aparece no site sem retrabalho.
+- **Botao de WhatsApp** em cada imovel, porque e por la que o cliente fala.
+- **Celular e computador (17/12):** o site tem que ficar muito bem feito nos dois.
+  - Celular: uma coluna, cards um embaixo do outro, foto grande do imovel em cima e as pequenas embaixo, botoes grandes de largura total, texto legivel sem zoom, menu que cabe na tela.
+  - Computador: vitrine em 2 a 3 colunas, conteudo centralizado com largura maxima, foto grande do imovel ao lado das pequenas.
+  - Feito com CSS "mobile first" (pontos de quebra em 768px e 1100px). Conferir sempre em 375px, 768px e 1280px.
+- **Imoveis em destaque na inicial (17/12):** abaixo da capa, secao "Imoveis em destaque" com 3 imoveis (1 coluna no celular, 3 no computador) e botao "Ver todos os imoveis" para a vitrine.
+  - Todos os imoveis ficam num arquivo so: `dados/imoveis.js`. A vitrine mostra todos; a inicial mostra so os que tem `destaque: true`.
+  - Para trocar um destaque: mudar `true`/`false` nesse arquivo. Manter 3 com `true` para fechar a grade.
+  - A pagina de cada imovel e uma so (`imovel.html?id=...`), montada a partir da lista. Os enderecos antigos `imovel-1/2/3.html` so redirecionam para ela.
+  - Quando a planilha "Imobiliaria - Controle" estiver pronta, a ideia e ela gerar esse mesmo arquivo.
+- **Fotos de exemplo (17/12):** fotos gratuitas do Pexels em `img/`, em WebP, com creditos em `img/CREDITOS.md`. Trocar pelas fotos reais quando chegarem.
+
+## 2. Hospedagem (em aberto)
+
+| Opcao | Custo | Visual | Observacao |
+|---|---|---|---|
+| Site feito sob medida + GitHub Pages ou Cloudflare Pages | Gratis (so o dominio) | Igual ao primeiro desenho | Mexer depois pede um pouco de codigo; o Claude Code ajuda |
+| Google Sites | Gratis (so o dominio) | Mais simples, faixas e fontes limitadas | Vitrine montada a mao ou embutida com cara de tabela |
+| Framer | Cerca de US$ 10/mes no plano Basic | Bonito | Plano gratis nao serve para uso comercial |
+
+- **Preferencia do Dan:** barato e, se possivel, fora do Google.
+- **Sugestao do Claude:** site sob medida no GitHub Pages ou Cloudflare Pages. Ainda nao decidido.
+
+## 3. Dominio
+
+- O escritorio talvez ja tenha um dominio. Dan precisa conferir.
+- Se nao tiver: registro.br, cerca de R$ 40 por ano (conferir o preco na hora).
+
+## 4. Fotos
+
+- As fotos ficam junto com o site, no proprio repositorio.
+- Limite de cerca de 1 GB por site, o que sobra para uma imobiliaria pequena.
+- Nunca subir foto pesada direto do celular.
+- Formato **WebP**, com cerca de 1920 px de largura, para ficar nitida em tela Full HD (cerca de 300 KB por foto).
+- Uma versao um pouco maior para monitor 2K; o navegador escolhe sozinho qual mostrar.
+- A compressao pode ser automatica, pelo Gemini ou por um script.
+
+## 5. Pendencias
+
+- [ ] Dan trazer o logo (pode haver um rebranding do logo).
+- [ ] Conferir se o escritorio ja tem dominio.
+- [ ] Decidir a hospedagem.
+- [ ] Ter imoveis reais na planilha (primeiro imovel de teste vem do pai do Dan).
+
+## 6. Ideias soltas
+
+- (adicionar aqui as ideias que forem surgindo)
