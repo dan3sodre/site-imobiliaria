@@ -6,8 +6,8 @@
   <title>Imóveis disponíveis (teste 1) | Sodre Imóveis</title>
   <meta name="robots" content="noindex">
   <!-- PAGINA DE TESTE 1: pilula Todos/Comprar/Alugar e painel Filtrar. Nao esta linkada no site. -->
-  <link rel="stylesheet" href="css/estilo.css?v=20261218h">
-  <link rel="stylesheet" href="css/filtros-teste.css?v=20261218h">
+  <link rel="stylesheet" href="css/estilo.css?v=20261218i">
+  <link rel="stylesheet" href="css/filtros-teste.css?v=20261218i">
   <style>
     .barra1 { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: -8px 0 18px; }
     .pilula { position: relative; display: inline-grid; grid-template-columns: repeat(3, 1fr); padding: 3px; border: 1px solid var(--dourado); border-radius: 999px; background: #ffffff; }
@@ -137,9 +137,9 @@
     <div class="grade" id="lista-vitrine"></div>
   </main>
 
-  <script src="dados/imoveis.js?v=20261218h"></script>
-  <script src="js/site.js?v=20261218h"></script>
-  <script src="js/filtros-teste.js?v=20261218h"></script>
+  <script src="dados/imoveis.js?v=20261218i"></script>
+  <script src="js/site.js?v=20261218i"></script>
+  <script src="js/filtros-teste.js?v=20261218i"></script>
   <script>
     function abrir(sim) { document.getElementById("filtros1").classList.toggle("aberto", sim); document.body.style.overflow = sim ? "hidden" : ""; }
     document.getElementById("abrir-filtros").onclick = function () { abrir(true); };
@@ -185,8 +185,8 @@
       var v = b.getAttribute("data-v");
       if (v === Filtros.estado.negocio) return;
       marcarPilula(v);
-      // a troca dos imoveis comeca no meio do deslize da pilula (0,5 s / 2), dentro de um quadro de desenho
-      var meio = poucoMovimento ? 0 : 250;
+      // a troca dos imoveis comeca quase junto com o clique, dentro de um quadro de desenho
+      var meio = poucoMovimento ? 0 : 40;
       setTimeout(function () { requestAnimationFrame(function () { Filtros.definirNegocio(v); }); }, meio);
     }, true);
 
@@ -292,7 +292,7 @@
 
     // ---------- Troca dos imoveis com movimento ----------
     // Os que saem somem devagar, os que ficam deslizam ate o novo lugar, os novos aparecem subindo um pouco.
-    // So mexe em transform e opacity (a placa de video faz sozinha), e tudo acaba em ~0,6 s.
+    // So mexe em transform e opacity (a placa de video faz sozinha), e tudo acaba em ~0,85 s.
     var CURVA = "cubic-bezier(0.65, 0, 0.35, 1)";
     function chave(n) { return n.nodeType === 1 && n.getAttribute("href") ? n.getAttribute("href") : null; }
     function animarLista(el, html) {
@@ -318,7 +318,7 @@
       saem.forEach(function (n) {
         var r = antes.get(n);
         n.setAttribute("data-saindo", "1"); n.getAnimations().forEach(function (a) { a.cancel(); });
-        n.style.cssText += ";position:absolute;margin:0;pointer-events:none;left:" + (r.left - caixa.left) + "px;top:" + (r.top - caixa.top) + "px;width:" + r.width + "px;height:" + r.height + "px";
+        n.style.cssText += ";position:absolute;z-index:2;margin:0;pointer-events:none;left:" + (r.left - caixa.left) + "px;top:" + (r.top - caixa.top) + "px;width:" + r.width + "px;height:" + r.height + "px";
       });
 
       ordem.forEach(function (n) { el.appendChild(n); });
@@ -330,15 +330,16 @@
         n.getAnimations().forEach(function (x) { x.cancel(); });
         var b = n.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top;
         if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
-        n.animate([{ transform: "translate3d(" + dx + "px," + dy + "px,0)" }, { transform: "translate3d(0,0,0)" }], { duration: 450, easing: CURVA });
+        n.animate([{ transform: "translate3d(" + dx + "px," + dy + "px,0)" }, { transform: "translate3d(0,0,0)" }], { duration: 800, easing: CURVA });
       });
       saem.forEach(function (n) {
-        var an = n.animate([{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(0.97)" }], { duration: 300, easing: "ease-out", fill: "forwards" });
+        // os velhos ficam por cima e somem devagar enquanto os novos ja aparecem por baixo: uma mistura, sem piscar o fundo
+        var an = n.animate([{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(0.985)" }], { duration: 700, easing: "cubic-bezier(0.4, 0, 0.6, 1)", fill: "forwards" });
         an.onfinish = function () { n.remove(); };
       });
       entram.forEach(function (n, i) {
-        n.animate([{ opacity: 0, transform: "translate3d(0,12px,0)" }, { opacity: 1, transform: "translate3d(0,0,0)" }],
-          { duration: 380, delay: 120 + Math.min(i, 3) * 50, easing: CURVA, fill: "backwards" });
+        n.animate([{ opacity: 0, transform: "translate3d(0,8px,0)" }, { opacity: 1, transform: "translate3d(0,0,0)" }],
+          { duration: 750, delay: Math.min(i, 3) * 30, easing: CURVA, fill: "backwards" });
       });
     }
     Filtros.usarDesenhador(animarLista);
