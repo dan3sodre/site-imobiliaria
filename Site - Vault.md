@@ -56,6 +56,8 @@ Ultima atualizacao: 2026-12-18
   - `ferramentas/gerar-dados.js` le a aba Site baixada como CSV e escreve `dados/imoveis.js`. O visual e as animacoes nao mudaram: o site le o mesmo arquivo de antes. Conferido: os 8 imoveis saem iguais aos antigos, com as mesmas fotos.
   - Os enderecos antigos `imovel-1/2/3.html` agora levam para IM-EX01, IM-EX03 e IM-EX06.
   - Selo EXEMPLO: aparece sozinho em todo codigo que comeca com IM-EX.
+  - **Teste de leitura direta (18/12, Dan: "Vamos fazer um teste assim"):** criada a planilha separada "Imobiliaria - Site publico" (na pasta Imobiliaria), que puxa so a aba Site da principal por IMPORTRANGE. A pagina de teste `vitrine-planilha.html` (nao linkada, nao indexada) monta a vitrine lendo essa planilha, com o mesmo visual e o fade dos cartoes; se a planilha nao responder, mostra um aviso. As paginas oficiais nao mudaram.
+    - Falta: o Dan clicar em "Permitir acesso" na planilha nova (primeira vez); depois, com o sim do Dan, abrir so ela para "qualquer pessoa com o link pode ver" e pôr a pagina de teste no ar. A planilha principal continua fechada (so o dono).
   - Falta decidir como a aba Site chega ao site: (a) um Claude baixa a aba e atualiza o arquivo no GitHub, sem link publico da planilha; ou (b) o Dan publica so a aba Site na web e o site le direto dela. Sugestao do Claude: (a).
 - **Fotos de exemplo (17/12):** fotos gratuitas do Pexels em `img/`, em WebP, com creditos em `img/CREDITOS.md`. Trocar pelas fotos reais quando chegarem.
 
