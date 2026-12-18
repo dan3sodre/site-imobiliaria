@@ -10,7 +10,7 @@
        depois os destaques. Movimento ao rolar: os blocos aparecem e crescem, e encolhem ao sair da tela.
        Os estilos so desta pagina ficam aqui. -->
   <script>document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="css/estilo.css?v=20261218o">
+  <link rel="stylesheet" href="css/estilo.css?v=20261218p">
   <style>
     /* ---------- Secao da pergunta ---------- */
     .pergunta { background: var(--fundo-escuro); color: var(--texto-claro); padding: 0 0 36px; }
@@ -101,13 +101,18 @@
       .card-ver-todos:not(.faixa2) .ver-todos-rotulo { display: block; }
       .card-ver-todos:not(.faixa2) .ver-todos-texto { font-size: 1.65rem; max-width: 220px; color: var(--fundo-escuro); }
       .card-ver-todos:not(.faixa2) .ver-todos-seta {
-        display: inline-flex; align-items: center; justify-content: center;
+        display: inline-flex; align-items: center; justify-content: center; position: relative;
         width: 46px; height: 46px; margin-top: 4px; border-radius: 50%;
-        background: var(--fundo-escuro); color: var(--dourado); font-size: 20px; /* tamanho da seta */
-        transition: background 0.3s, color 0.3s;
+        background: var(--fundo-escuro); font-size: 20px; /* tamanho da seta */
       }
-      .card-ver-todos:not(.faixa2):hover .ver-todos-seta { background: var(--dourado); color: var(--fundo-escuro); }
-      .card-ver-todos:not(.faixa2):hover .ver-todos-seta svg { stroke-width: 2.5; }
+      /* a bolinha dourada do hover aparece por cima so com opacidade (sem repintar) */
+      .card-ver-todos:not(.faixa2) .ver-todos-seta::before {
+        content: ""; position: absolute; inset: 0; border-radius: 50%;
+        background: var(--dourado); opacity: 0; transition: opacity 0.3s; will-change: opacity;
+      }
+      .card-ver-todos:not(.faixa2):hover .ver-todos-seta::before { opacity: 1; }
+      .card-ver-todos:not(.faixa2):hover .seta-clara { opacity: 0; }
+      .card-ver-todos:not(.faixa2):hover .seta-escura { opacity: 1; }
     }
     @media (min-width: 1100px) {
       .grade .card-ver-todos:not(.faixa3) {
@@ -130,13 +135,18 @@
       .card-ver-todos:not(.faixa3) .ver-todos-rotulo { display: block; }
       .card-ver-todos:not(.faixa3) .ver-todos-texto { font-size: 1.65rem; max-width: 220px; color: var(--fundo-escuro); }
       .card-ver-todos:not(.faixa3) .ver-todos-seta {
-        display: inline-flex; align-items: center; justify-content: center;
+        display: inline-flex; align-items: center; justify-content: center; position: relative;
         width: 46px; height: 46px; margin-top: 4px; border-radius: 50%;
-        background: var(--fundo-escuro); color: var(--dourado); font-size: 20px; /* tamanho da seta */
-        transition: background 0.3s, color 0.3s;
+        background: var(--fundo-escuro); font-size: 20px; /* tamanho da seta */
       }
-      .card-ver-todos:not(.faixa3):hover .ver-todos-seta { background: var(--dourado); color: var(--fundo-escuro); }
-      .card-ver-todos:not(.faixa3):hover .ver-todos-seta svg { stroke-width: 2.5; }
+      /* a bolinha dourada do hover aparece por cima so com opacidade (sem repintar) */
+      .card-ver-todos:not(.faixa3) .ver-todos-seta::before {
+        content: ""; position: absolute; inset: 0; border-radius: 50%;
+        background: var(--dourado); opacity: 0; transition: opacity 0.3s; will-change: opacity;
+      }
+      .card-ver-todos:not(.faixa3):hover .ver-todos-seta::before { opacity: 1; }
+      .card-ver-todos:not(.faixa3):hover .seta-clara { opacity: 0; }
+      .card-ver-todos:not(.faixa3):hover .seta-escura { opacity: 1; }
     }
 
     /* ---------- Movimento: aparece e cresce ao rolar ----------
@@ -237,8 +247,8 @@
     </section>
   </main>
 
-  <script src="dados/imoveis.js?v=20261218o"></script>
-  <script src="js/site.js?v=20261218o"></script>
+  <script src="dados/imoveis.js?v=20261218p"></script>
+  <script src="js/site.js?v=20261218p"></script>
   <script>
     montarGrade("lista-destaques", "destaques");
 

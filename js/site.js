@@ -61,10 +61,12 @@ function montarGrade(idElemento, filtro) {
     html +=
       '<a href="vitrine.html" class="' + classes + '" style="--vagas2:' + sobra2 + ";--vagas3:" + sobra3 + '">' +
         '<span class="ver-todos-texto">Ver todos os imóveis</span>' +
-        '<span class="ver-todos-seta" aria-hidden="true">' +
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">' +
-            '<path d="M5 12h14M13 6l6 6-6 6"/></svg>' +
-        "</span>" +
+        '<span class="ver-todos-seta" aria-hidden="true"><span class="seta-giro">' +
+          // duas setas iguais, uma dourada e uma escura: no hover uma some e a outra
+          // aparece (so opacidade), sem repintar o desenho enquanto ele gira
+          '<svg class="seta-clara" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' +
+          '<svg class="seta-escura" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' +
+        "</span></span>" +
       "</a>";
   }
   el.innerHTML = html;

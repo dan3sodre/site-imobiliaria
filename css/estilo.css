@@ -156,13 +156,26 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .grade .card-ver-todos:hover { background: var(--bloco-escuro); }
 .ver-todos-texto { font-family: var(--serifada); font-size: 1.4rem; line-height: 1.25; }
-.ver-todos-seta { color: var(--dourado); font-size: 1.5rem; line-height: 1; transition: transform 0.2s; }
-/* A seta e desenhada (SVG), assim fica no centro exato da bolinha.
-   O traco (stroke-width) deixa ela um pouco mais grossa que um caractere. */
-/* No hover a seta nao vai para o lado: gira devagar ate apontar para cima
-   ("entrar"), combinando com a moldura que se abre. Fica no centro da bolinha. */
-.ver-todos-seta svg { display: block; width: 1em; height: 1em; stroke-width: 2.2; transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1); }
-.card-ver-todos:hover .ver-todos-seta svg { transform: rotate(-90deg); }
+.ver-todos-seta { display: inline-block; color: var(--dourado); font-size: 1.5rem; line-height: 1; }
+/* A seta e desenhada (SVG), assim fica no centro exato da bolinha, com o
+   traco um pouco mais grosso que um caractere (fixo, nao muda no hover).
+   No hover ela nao vai para o lado: gira devagar ate apontar para cima ("entrar").
+   Para o giro ficar liso (60 quadros por segundo), quem gira e a caixinha
+   ".seta-giro", numa camada propria (will-change), e nada no desenho muda
+   enquanto ela gira: a troca de cor e feita com duas setas, so por opacidade. */
+.seta-giro {
+  display: block; position: relative; width: 1em; height: 1em;
+  transform: rotate(0deg) translateZ(0);
+  transition: transform 0.6s cubic-bezier(0.45, 0, 0.55, 1);
+  will-change: transform; backface-visibility: hidden;
+}
+.seta-giro svg {
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+  stroke-width: 2.4; transition: opacity 0.3s; will-change: opacity;
+}
+.seta-clara { color: var(--dourado); }
+.seta-escura { color: var(--fundo-escuro); opacity: 0; }
+.card-ver-todos:hover .seta-giro { transform: rotate(-90deg) translateZ(0); }
 
 /* ==========================================================
    Vitrine
