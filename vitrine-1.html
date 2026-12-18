@@ -6,8 +6,8 @@
   <title>Imóveis disponíveis (teste 1) | Sodre Imóveis</title>
   <meta name="robots" content="noindex">
   <!-- PAGINA DE TESTE 1: pilula Todos/Comprar/Alugar e painel Filtrar. Nao esta linkada no site. -->
-  <link rel="stylesheet" href="css/estilo.css?v=20261218c">
-  <link rel="stylesheet" href="css/filtros-teste.css?v=20261218c">
+  <link rel="stylesheet" href="css/estilo.css?v=20261218d">
+  <link rel="stylesheet" href="css/filtros-teste.css?v=20261218d">
   <style>
     .barra1 { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: -8px 0 18px; }
     .pilula { position: relative; display: inline-grid; grid-template-columns: repeat(3, 1fr); padding: 3px; border: 1px solid var(--dourado); border-radius: 999px; background: #ffffff; }
@@ -21,9 +21,12 @@
     .pilula[data-i="1"] .pilula-luz { transform: translate3d(100%, 0, 0); }
     .pilula[data-i="2"] .pilula-luz { transform: translate3d(200%, 0, 0); }
     .pilula-luz.pronta { transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1); }
+    /* pilula de duas opcoes (Comprar | Alugar) dentro do Preco */
+    .pilula.duas { grid-template-columns: repeat(2, 1fr); min-width: 230px; margin-bottom: 18px; }
+    .pilula.duas .pilula-luz { width: calc((100% - 6px) / 2); }
 
     /* Preco: barra com dois pinos + campos para digitar */
-    .preco-bloco + .preco-bloco { margin-top: 22px; }
+    .preco-bloco[hidden] { display: none; }
     .deslizante { position: relative; height: 28px; margin: 4px 0 2px; }
     .trilho { position: absolute; left: 11px; right: 11px; top: 13px; height: 2px; background: var(--borda); border-radius: 2px; }
     .trilho-cheio { position: absolute; top: 0; bottom: 0; background: var(--dourado); border-radius: 2px; }
@@ -113,10 +116,10 @@
         <div class="painel-topo"><h2>Filtros</h2><button type="button" class="fechar" id="fechar" aria-label="Fechar">×</button></div>
         <div class="painel-corpo">
           <div class="grupo"><h3>Preço</h3><div id="g-preco"></div></div>
+          <div class="grupo"><h3>Quartos</h3><div id="g-quartos"></div></div>
           <div class="grupo"><h3>Bairro</h3><div id="g-bairro"></div></div>
           <details class="mais">
             <summary>Mais filtros</summary>
-            <div class="grupo"><h3>Quartos</h3><div id="g-quartos"></div></div>
             <div class="grupo"><h3>Vagas</h3><div id="g-vagas"></div></div>
             <div class="grupo"><h3>Área</h3><div id="g-area"></div></div>
             <div class="grupo"><h3>Tipo</h3><div id="g-tipo"></div></div>
@@ -132,9 +135,9 @@
     <div class="grade" id="lista-vitrine"></div>
   </main>
 
-  <script src="dados/imoveis.js?v=20261218c"></script>
-  <script src="js/site.js?v=20261218c"></script>
-  <script src="js/filtros-teste.js?v=20261218c"></script>
+  <script src="dados/imoveis.js?v=20261218d"></script>
+  <script src="js/site.js?v=20261218d"></script>
+  <script src="js/filtros-teste.js?v=20261218d"></script>
   <script>
     function abrir(sim) { document.getElementById("filtros1").classList.toggle("aberto", sim); document.body.style.overflow = sim ? "hidden" : ""; }
     document.getElementById("abrir-filtros").onclick = function () { abrir(true); };
@@ -173,16 +176,15 @@
     }, true);
 
     // ---------- Preco: barra de dois pinos + campos para digitar ----------
-    var gPreco = document.getElementById("g-preco"), precoDoNegocio = null;
+    var gPreco = document.getElementById("g-preco"), precoDoNegocio = null, precoLado = "venda";
     function milhar(v) { return v.toLocaleString("pt-BR"); }
     function digitos(t) { var d = String(t).replace(/\D/g, ""); return d ? Number(d) : null; }
 
-    function blocoPreco(n, comTitulo) {
+    function blocoPreco(n) {
       var b = Filtros.PRECO_BARRA[n], marcas = "";
       for (var v = 0; v <= b.max; v += b.marca) marcas += '<span style="left:' + (v / b.max * 100) + '%"></span>';
       var fim = n === "aluguel" ? "/mês" : "";
       return '<div class="preco-bloco" data-n="' + n + '">' +
-        (comTitulo ? '<div class="opcoes-subtitulo">' + (n === "venda" ? "Para comprar" : "Para alugar") + "</div>" : "") +
         '<div class="deslizante"><div class="trilho"><div class="trilho-cheio"></div></div><div class="marcas">' + marcas + "</div>" +
         '<input type="range" class="pino pino-min" min="0" max="' + b.max + '" step="' + b.passo + '" aria-label="Preço mínimo">' +
         '<input type="range" class="pino pino-max" min="0" max="' + b.max + '" step="' + b.passo + '" aria-label="Preço máximo"></div>' +
@@ -213,9 +215,38 @@
       var n = Filtros.estado.negocio;
       if (n === precoDoNegocio) { precoSincronizar(); return; }
       precoDoNegocio = n;
-      gPreco.innerHTML = n === "todos" ? blocoPreco("venda", true) + blocoPreco("aluguel", true) : blocoPreco(n, false);
+      if (n !== "todos") precoLado = n;
+      if (n === "todos") {
+        // Em Todos: uma pilula Comprar | Alugar escolhe qual faixa mexer; as duas ficam guardadas e valem juntas
+        var i = precoLado === "aluguel" ? 1 : 0;
+        gPreco.innerHTML =
+          '<div class="pilula duas preco-pilula" data-i="' + i + '" role="group" aria-label="Faixa de preço de compra ou de aluguel">' +
+            '<span class="pilula-luz pronta" aria-hidden="true"></span>' +
+            '<button type="button" class="opcao-chip' + (i === 0 ? " marcada" : "") + '" data-lado="venda" aria-pressed="' + (i === 0) + '">Comprar</button>' +
+            '<button type="button" class="opcao-chip' + (i === 1 ? " marcada" : "") + '" data-lado="aluguel" aria-pressed="' + (i === 1) + '">Alugar</button>' +
+          "</div>" + blocoPreco("venda") + blocoPreco("aluguel");
+        mostrarLado();
+      } else {
+        gPreco.innerHTML = blocoPreco(n);
+      }
       precoSincronizar();
     }
+
+    function mostrarLado() {
+      gPreco.querySelectorAll(".preco-bloco").forEach(function (bl) { bl.hidden = bl.getAttribute("data-n") !== precoLado; });
+    }
+    // trocar o lado: o destaque desliza na hora; a barra so troca depois que a animacao ja esta rodando
+    gPreco.addEventListener("click", function (ev) {
+      var b = ev.target.closest("[data-lado]"); if (!b) return;
+      var lado = b.getAttribute("data-lado"); if (lado === precoLado) return;
+      precoLado = lado;
+      var pil = gPreco.querySelector(".preco-pilula");
+      pil.setAttribute("data-i", lado === "aluguel" ? 1 : 0);
+      pil.querySelectorAll("[data-lado]").forEach(function (x) {
+        var sim = x.getAttribute("data-lado") === lado; x.classList.toggle("marcada", sim); x.setAttribute("aria-pressed", sim ? "true" : "false");
+      });
+      requestAnimationFrame(function () { requestAnimationFrame(mostrarLado); });
+    });
 
     // arrastando os pinos
     gPreco.addEventListener("input", function (ev) {
