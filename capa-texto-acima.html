@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sodre Imóveis (teste: texto na foto)</title>
+  <title>Sodre Imóveis (teste: texto acima da foto)</title>
   <meta name="robots" content="noindex">
-  <!-- PAGINA DE TESTE: igual a inicial, mas com o titulo e a frase POR CIMA da foto. Nao esta linkada no site. -->
+  <!-- PAGINA DE TESTE: igual a inicial, mas com o titulo e a frase ACIMA da foto. Nao esta linkada no site. -->
   <!-- Capa: titulo centralizado, depois a pergunta "O que voce procura?" (Comprar / Alugar / WhatsApp),
        depois os destaques. Movimento ao rolar: os blocos aparecem e crescem, e encolhem ao sair da tela.
        Os estilos so desta pagina ficam aqui. -->
@@ -153,42 +153,11 @@
       .js .revela { opacity: 1; transform: none; transition: none; }
     }
 
-    /* ---------- TESTE: texto por cima da foto ----------
-       A foto ocupa a primeira tela (menos o menu), com cantos arredondados.
-       Um degrade escuro suave por cima da foto deixa o texto legivel. */
-    .capa-pergunta { max-height: none; }
-    .capa-pergunta .foto-grande.foto-com-texto {
-      position: relative; margin-bottom: 0; aspect-ratio: auto; flex: none;
-      height: calc(100vh - var(--topo-h, 96px) - 48px);
-      height: calc(100svh - var(--topo-h, 96px) - 48px);
-      min-height: 340px; max-height: 860px;
-    }
-    .foto-com-texto::after {
-      content: ""; position: absolute; inset: 0; pointer-events: none;
-      background:
-        radial-gradient(ellipse at 50% 55%, rgba(28, 27, 25, 0.10) 0%, rgba(28, 27, 25, 0.45) 100%),
-        linear-gradient(180deg, rgba(28, 27, 25, 0.25) 0%, rgba(28, 27, 25, 0.38) 45%, rgba(28, 27, 25, 0.72) 100%);
-    }
-    .foto-texto {
-      position: absolute; inset: 0; z-index: 1;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 24px 22px; text-align: center;
-    }
-    .foto-linha { width: 56px; height: 1px; background: var(--dourado); margin-bottom: 20px; }
-    .foto-texto h1 { color: var(--texto-claro); text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35); margin: 0 auto 14px; }
-    .foto-texto p { color: #ebe4d6; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45); max-width: 520px; margin: 0 auto; }
-    @media (min-width: 768px) {
-      .capa-pergunta .foto-grande.foto-com-texto {
-        height: calc(100vh - var(--topo-h, 80px) - 72px);
-        height: calc(100svh - var(--topo-h, 80px) - 72px);
-      }
-      .foto-texto { padding: 40px; }
-      .foto-texto h1 { max-width: 760px; }
-    }
-    @media (max-height: 620px) {
-      .capa-pergunta .foto-grande.foto-com-texto { min-height: 260px; }
-      .foto-linha { margin-bottom: 12px; }
-    }
+    /* ---------- TESTE: titulo e frase ACIMA da foto ----------
+       Mesma regra da oficial: os tres sempre juntos na primeira tela; a foto e que diminui para caber. */
+    .capa-pergunta .foto-grande { margin-bottom: 0; margin-top: 28px; }
+    @media (min-width: 768px) { .capa-pergunta .foto-grande { margin-top: 36px; } }
+    @media (max-height: 620px) { .capa-pergunta .foto-grande { margin-top: 16px; } }
   </style>
 </head>
 <body class="pagina-inicial">
@@ -207,14 +176,9 @@
 
   <main>
     <section class="container inicial capa-pergunta">
-      <div class="foto-grande foto-com-texto revela">
-        <img src="img/inicio-fachada.webp" alt="Fachada de casa moderna com paredes de pedra e jardim tropical" class="foto-cobre" width="1600" height="900">
-        <div class="foto-texto">
-          <div class="foto-linha revela" style="--atraso:.1s"></div>
-          <h1 class="revela" style="--atraso:.2s">O lugar certo para a sua próxima história.</h1>
-          <p class="revela" style="--atraso:.35s">Casas, apartamentos e terrenos em Vitória da Conquista e região.</p>
-        </div>
-      </div>
+      <h1 class="revela">O lugar certo para a sua próxima história.</h1>
+      <p class="revela" style="--atraso:.15s">Casas, apartamentos e terrenos em Vitória da Conquista e região.</p>
+      <div class="foto-grande revela" style="--atraso:.3s"><img src="img/inicio-fachada.webp" alt="Fachada de casa moderna com paredes de pedra e jardim tropical" class="foto-cobre" width="1600" height="900"></div>
     </section>
 
     <section class="pergunta">
