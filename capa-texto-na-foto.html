@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sodre Imóveis (teste: texto na foto)</title>
+  <meta name="robots" content="noindex">
+  <!-- PAGINA DE TESTE: igual a inicial, mas com o titulo e a frase POR CIMA da foto. Nao esta linkada no site. -->
+  <!-- Capa: titulo centralizado, depois a pergunta "O que voce procura?" (Comprar / Alugar / WhatsApp),
+       depois os destaques. Movimento ao rolar: os blocos aparecem e crescem, e encolhem ao sair da tela.
+       Os estilos so desta pagina ficam aqui. -->
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="css/estilo.css?v=20261218l">
+  <style>
+    /* ---------- Secao da pergunta ---------- */
+    .pergunta { background: var(--fundo-escuro); color: var(--texto-claro); padding: 0 0 36px; }
+    .pergunta .container { text-align: center; }
+    .pergunta-linha { width: 64px; height: 1px; background: var(--dourado); margin: 0 auto 20px; }
+    .pergunta-rotulo { color: var(--dourado); font-size: 0.78rem; letter-spacing: 0.22em; margin-bottom: 6px; }
+    .pergunta h2 { font-size: 1.8rem; line-height: 1.2; margin-bottom: 18px; }
+    .opcoes { display: grid; grid-template-columns: 1fr; gap: 10px; max-width: 760px; margin: 0 auto; }
+    .opcao {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      min-height: 0; padding: 14px 20px;
+      border: 1px solid var(--dourado); border-radius: 8px;
+      background: var(--bloco-escuro); color: var(--texto-claro);
+      transition: background 0.3s, color 0.3s, transform 0.3s;
+    }
+    .opcao-titulo { font-family: var(--serifada); font-size: 1.5rem; line-height: 1.15; }
+    .opcao-texto { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.4; transition: color 0.3s; }
+    .opcao-seta { color: var(--dourado); font-size: 1.1rem; line-height: 1; margin-top: 2px; transition: transform 0.3s, color 0.3s; }
+    .opcao:hover { background: var(--dourado); color: var(--fundo-escuro); }
+    .opcao:hover .opcao-texto, .opcao:hover .opcao-seta { color: var(--fundo-escuro); }
+    .opcao:hover .opcao-seta { transform: translateX(5px); }
+    .pergunta-whats { margin-top: 18px; color: var(--texto-secundario); font-size: 0.95rem; }
+    .pergunta-whats a {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 8px;
+      min-height: 40px; padding: 9px 22px; border: 1px solid var(--dourado); border-radius: 2px;
+      color: var(--dourado); transition: background 0.2s, color 0.2s;
+      font-size: 0.78rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.2em;
+    }
+    .pergunta-whats a:hover { background: var(--dourado); color: var(--fundo-escuro); }
+    .pergunta-whats svg { width: 18px; height: 18px; fill: currentColor; }
+    .capa-pergunta { padding-bottom: 28px; }
+    .capa-pergunta p { margin-bottom: 0; }
+
+    /* ---------- Primeira tela: foto, titulo e frase sempre visiveis juntos ----------
+       A capa nunca passa da altura da tela (menos o topo com o menu).
+       O texto fica do tamanho dele; a foto e que diminui para caber, cortando as bordas (sem distorcer).
+       --topo-h e a altura do topo, medida pelo JavaScript la embaixo. */
+    .capa-pergunta {
+      display: flex; flex-direction: column;
+      max-height: calc(100vh - var(--topo-h, 96px));
+      max-height: calc(100svh - var(--topo-h, 96px));
+    }
+    .capa-pergunta > * { flex-shrink: 0; }
+    .capa-pergunta .foto-grande { flex: 0 1 auto; min-height: 120px; }
+    /* telas baixas (notebook pequeno, celular deitado): menos espaco entre as coisas */
+    @media (max-height: 620px) {
+      .inicial.capa-pergunta { padding-top: 12px; padding-bottom: 16px; }
+      .capa-pergunta .foto-grande { margin-bottom: 18px; }
+      .capa-pergunta h1 { font-size: 2rem; margin-bottom: 8px; }
+      .capa-pergunta p { font-size: 1rem; }
+    }
+
+    @media (min-width: 768px) {
+      .pergunta { padding: 0 0 48px; }
+      .pergunta h2 { font-size: 2.2rem; margin-bottom: 22px; }
+      .opcoes { grid-template-columns: 1fr 1fr; gap: 16px; }
+      .opcao { padding: 18px 22px; }
+      .opcao-titulo { font-size: 1.8rem; }
+      .capa-pergunta { padding-bottom: 36px; }
+    }
+    @media (min-width: 768px) and (max-height: 620px) {
+      .inicial.capa-pergunta { padding-bottom: 16px; }
+    }
+
+    /* ---------- Card "Ver todos os imoveis" na forma de quadrado ----------
+       So quando ele fica ao lado dos imoveis (sobra vaga na ultima linha).
+       Menor que os cards, centralizado na vaga, em creme e branco com moldura
+       dourada fina e a seta num circulo escuro. A forma de faixa (embaixo) fica igual. */
+    .ver-todos-rotulo { display: none; color: var(--texto-apagado); font-size: 0.7rem; letter-spacing: 0.22em; }
+    @media (min-width: 768px) and (max-width: 1099px) {
+      .grade .card-ver-todos:not(.faixa2) {
+        justify-self: center; align-self: center;
+        width: 62%; height: 62%; min-height: 190px; /* 62% do cartao vizinho (proporcao aurea) */
+        flex-direction: column; gap: 10px; padding: 22px 18px;
+        background: linear-gradient(180deg, #ffffff 0%, var(--fundo-vitrine) 100%);
+        border: 1px solid var(--borda); border-radius: 8px;
+        color: var(--fundo-escuro);
+        box-shadow: 0 10px 30px -18px rgba(28, 27, 25, 0.35);
+        position: relative;
+      }
+      .grade .card-ver-todos:not(.faixa2)::before {
+        content: ""; position: absolute; inset: 9px;
+        border: 1px solid rgba(184, 155, 106, 0.45); border-radius: 5px;
+        pointer-events: none; transition: border-color 0.3s, inset 0.3s;
+      }
+      .grade .card-ver-todos:not(.faixa2):hover { background: linear-gradient(180deg, #ffffff 0%, #efe8dc 100%); }
+      .grade .card-ver-todos:not(.faixa2):hover::before { border-color: var(--dourado); inset: 6px; }
+      .card-ver-todos:not(.faixa2) .ver-todos-rotulo { display: block; }
+      .card-ver-todos:not(.faixa2) .ver-todos-texto { font-size: 1.3rem; max-width: 170px; color: var(--fundo-escuro); }
+      .card-ver-todos:not(.faixa2) .ver-todos-seta {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 42px; height: 42px; margin-top: 4px; border-radius: 50%;
+        background: var(--fundo-escuro); color: var(--dourado); font-size: 1.1rem;
+        transition: background 0.3s, color 0.3s, transform 0.3s;
+      }
+      .card-ver-todos:not(.faixa2):hover .ver-todos-seta { background: var(--dourado); color: var(--fundo-escuro); transform: translateX(4px); }
+    }
+    @media (min-width: 1100px) {
+      .grade .card-ver-todos:not(.faixa3) {
+        justify-self: center; align-self: center;
+        width: 62%; height: 62%; min-height: 190px; /* 62% do cartao vizinho (proporcao aurea) */
+        flex-direction: column; gap: 10px; padding: 22px 18px;
+        background: linear-gradient(180deg, #ffffff 0%, var(--fundo-vitrine) 100%);
+        border: 1px solid var(--borda); border-radius: 8px;
+        color: var(--fundo-escuro);
+        box-shadow: 0 10px 30px -18px rgba(28, 27, 25, 0.35);
+        position: relative;
+      }
+      .grade .card-ver-todos:not(.faixa3)::before {
+        content: ""; position: absolute; inset: 9px;
+        border: 1px solid rgba(184, 155, 106, 0.45); border-radius: 5px;
+        pointer-events: none; transition: border-color 0.3s, inset 0.3s;
+      }
+      .grade .card-ver-todos:not(.faixa3):hover { background: linear-gradient(180deg, #ffffff 0%, #efe8dc 100%); }
+      .grade .card-ver-todos:not(.faixa3):hover::before { border-color: var(--dourado); inset: 6px; }
+      .card-ver-todos:not(.faixa3) .ver-todos-rotulo { display: block; }
+      .card-ver-todos:not(.faixa3) .ver-todos-texto { font-size: 1.3rem; max-width: 170px; color: var(--fundo-escuro); }
+      .card-ver-todos:not(.faixa3) .ver-todos-seta {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 42px; height: 42px; margin-top: 4px; border-radius: 50%;
+        background: var(--fundo-escuro); color: var(--dourado); font-size: 1.1rem;
+        transition: background 0.3s, color 0.3s, transform 0.3s;
+      }
+      .card-ver-todos:not(.faixa3):hover .ver-todos-seta { background: var(--dourado); color: var(--fundo-escuro); transform: translateX(4px); }
+    }
+
+    /* ---------- Movimento: aparece e cresce ao rolar ----------
+       So liga com JavaScript (classe "js"). Sem JavaScript, tudo aparece normal. */
+    .js .revela {
+      opacity: 0;
+      transform: translateY(28px) scale(0.94);
+      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+      transition-delay: var(--atraso, 0s);
+    }
+    .js .revela.visivel { opacity: 1; transform: none; }
+    .js .opcao.revela.visivel:hover { transform: translateY(-3px); }
+
+    /* Quem prefere menos movimento no aparelho: sem animacao */
+    @media (prefers-reduced-motion: reduce) {
+      .js .revela { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* ---------- TESTE: texto por cima da foto ----------
+       A foto ocupa a primeira tela (menos o menu), com cantos arredondados.
+       Um degrade escuro suave por cima da foto deixa o texto legivel. */
+    .capa-pergunta { max-height: none; }
+    .capa-pergunta .foto-grande.foto-com-texto {
+      position: relative; margin-bottom: 0; aspect-ratio: auto; flex: none;
+      height: calc(100vh - var(--topo-h, 96px) - 48px);
+      height: calc(100svh - var(--topo-h, 96px) - 48px);
+      min-height: 340px; max-height: 860px;
+    }
+    .foto-com-texto::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% 55%, rgba(28, 27, 25, 0.10) 0%, rgba(28, 27, 25, 0.45) 100%),
+        linear-gradient(180deg, rgba(28, 27, 25, 0.25) 0%, rgba(28, 27, 25, 0.38) 45%, rgba(28, 27, 25, 0.72) 100%);
+    }
+    .foto-texto {
+      position: absolute; inset: 0; z-index: 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 24px 22px; text-align: center;
+    }
+    .foto-linha { width: 56px; height: 1px; background: var(--dourado); margin-bottom: 20px; }
+    .foto-texto h1 { color: var(--texto-claro); text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35); margin: 0 auto 14px; }
+    .foto-texto p { color: #ebe4d6; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45); max-width: 520px; margin: 0 auto; }
+    @media (min-width: 768px) {
+      .capa-pergunta .foto-grande.foto-com-texto {
+        height: calc(100vh - var(--topo-h, 80px) - 72px);
+        height: calc(100svh - var(--topo-h, 80px) - 72px);
+      }
+      .foto-texto { padding: 40px; }
+      .foto-texto h1 { max-width: 760px; }
+    }
+    @media (max-height: 620px) {
+      .capa-pergunta .foto-grande.foto-com-texto { min-height: 260px; }
+      .foto-linha { margin-bottom: 12px; }
+    }
+  </style>
+</head>
+<body class="pagina-inicial">
+
+  <header class="topo">
+    <div class="container">
+      <a href="index.html" class="marca">SODRE IMÓVEIS</a>
+      <nav class="menu">
+        <a href="vitrine.html?tipo=venda">Comprar</a><span class="ponto">·</span>
+        <a href="vitrine.html?tipo=aluguel">Alugar</a><span class="ponto">·</span>
+        <a href="index.html">Sobre</a><span class="ponto">·</span>
+        <a href="https://wa.me/5500000000000?text=Ol%C3%A1%21%20Vim%20pelo%20site." target="_blank" rel="noopener">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container inicial capa-pergunta">
+      <div class="foto-grande foto-com-texto revela">
+        <img src="img/inicio-fachada.webp" alt="Fachada de casa moderna com paredes de pedra e jardim tropical" class="foto-cobre" width="1600" height="900">
+        <div class="foto-texto">
+          <div class="foto-linha revela" style="--atraso:.1s"></div>
+          <h1 class="revela" style="--atraso:.2s">O lugar certo para a sua próxima história.</h1>
+          <p class="revela" style="--atraso:.35s">Casas, apartamentos e terrenos em Vitória da Conquista e região.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pergunta">
+      <div class="container">
+        <div class="pergunta-linha revela"></div>
+        <div class="pergunta-rotulo revela">COMO PODEMOS AJUDAR</div>
+        <h2 class="revela" style="--atraso:.1s">O que você procura?</h2>
+        <div class="opcoes">
+          <a href="vitrine.html?tipo=venda" class="opcao revela" style="--atraso:.2s">
+            <span class="opcao-titulo">Comprar</span>
+            <span class="opcao-texto">Casas, apartamentos e terrenos à venda</span>
+            <span class="opcao-seta" aria-hidden="true">→</span>
+          </a>
+          <a href="vitrine.html?tipo=aluguel" class="opcao revela" style="--atraso:.35s">
+            <span class="opcao-titulo">Alugar</span>
+            <span class="opcao-texto">Imóveis prontos para morar</span>
+            <span class="opcao-seta" aria-hidden="true">→</span>
+          </a>
+        </div>
+        <div class="pergunta-whats revela" style="--atraso:.5s">
+          Prefere conversar com a gente?<br>
+          <a href="https://wa.me/5500000000000?text=Ol%C3%A1%21%20Vim%20pelo%20site." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Falar no WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="destaques">
+      <div class="container">
+        <div class="vitrine-titulo revela">
+          <h2>Imóveis em destaque</h2>
+          <div class="categorias">SELECIONADOS PARA VOCÊ</div>
+        </div>
+        <!-- Os cards vem de dados/imoveis.js (so os que tem destaque: true) -->
+        <!-- O ultimo card da grade e o "Ver todos os imoveis" (montado pelo js/site.js) -->
+        <div class="grade" id="lista-destaques"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="dados/imoveis.js?v=20261218l"></script>
+  <script src="js/site.js?v=20261218l"></script>
+  <script>
+    montarGrade("lista-destaques", "destaques");
+
+    // Rotulo com o total de imoveis no card "Ver todos" (aparece so na forma de quadrado)
+    var verTodos = document.querySelector("#lista-destaques .card-ver-todos");
+    if (verTodos) {
+      var rot = document.createElement("span");
+      rot.className = "ver-todos-rotulo";
+      rot.textContent = IMOVEIS.length + " IMÓVEIS";
+      verTodos.insertBefore(rot, verTodos.firstChild);
+    }
+
+    // Os cards dos destaques tambem aparecem um de cada vez
+    document.querySelectorAll("#lista-destaques > .card").forEach(function (c, n) {
+      c.classList.add("revela");
+      c.style.setProperty("--atraso", (n % 3) * 0.12 + "s");
+    });
+
+    // Altura do topo (menu), para a capa caber na primeira tela junto com ele
+    (function () {
+      var topo = document.querySelector(".topo");
+      function medir() { document.documentElement.style.setProperty("--topo-h", topo.offsetHeight + "px"); }
+      medir();
+      window.addEventListener("resize", medir);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(medir);
+    })();
+
+    // Movimento: cada bloco aparece e cresce quando entra na tela,
+    // e volta a encolher quando sai dela (descendo ou subindo), toda vez.
+    (function () {
+      var itens = document.querySelectorAll(".revela:not(.capa-pergunta .revela)");
+      var capa = document.querySelectorAll(".capa-pergunta .revela");
+      if (!("IntersectionObserver" in window)) {
+        document.querySelectorAll(".revela").forEach(function (el) { el.classList.add("visivel"); });
+        return;
+      }
+      // a capa esta sempre inteira na primeira tela: aparece assim que qualquer pedaco esta visivel
+      var obsCapa = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (e) { e.target.classList.toggle("visivel", e.isIntersecting); });
+      }, { threshold: [0] });
+      capa.forEach(function (el) { obsCapa.observe(el); });
+      var obs = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (e) {
+          if (e.isIntersecting && e.intersectionRatio >= 0.15) e.target.classList.add("visivel");
+          else if (!e.isIntersecting) e.target.classList.remove("visivel"); // so encolhe quando sai toda da tela
+        });
+      }, { threshold: [0, 0.15], rootMargin: "0px 0px -40px 0px" });
+      itens.forEach(function (el) { obs.observe(el); });
+    })();
+  </script>
+</body>
+</html>
