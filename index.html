@@ -8,7 +8,7 @@
        depois os destaques. Movimento ao rolar: os blocos aparecem e crescem, e encolhem ao sair da tela.
        Os estilos so desta pagina ficam aqui. -->
   <script>document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="css/estilo.css?v=20261218p">
+  <link rel="stylesheet" href="css/estilo.css?v=20261218q">
   <style>
     /* ---------- Secao da pergunta ---------- */
     .pergunta { background: var(--fundo-escuro); color: var(--texto-claro); padding: 0 0 36px; }
@@ -92,7 +92,7 @@
       .grade .card-ver-todos:not(.faixa2)::before {
         content: ""; position: absolute; inset: 9px;
         border: 1px solid rgba(184, 155, 106, 0.45); border-radius: 5px;
-        pointer-events: none; transition: border-color 0.3s, inset 0.3s;
+        pointer-events: none; transition: border-color 0.8s cubic-bezier(0.65, 0, 0.35, 1), inset 0.8s cubic-bezier(0.65, 0, 0.35, 1);
       }
       .grade .card-ver-todos:not(.faixa2):hover { background: linear-gradient(180deg, #ffffff 0%, #efe8dc 100%); }
       .grade .card-ver-todos:not(.faixa2):hover::before { border-color: var(--dourado); inset: 6px; }
@@ -106,7 +106,7 @@
       /* a bolinha dourada do hover aparece por cima so com opacidade (sem repintar) */
       .card-ver-todos:not(.faixa2) .ver-todos-seta::before {
         content: ""; position: absolute; inset: 0; border-radius: 50%;
-        background: var(--dourado); opacity: 0; transition: opacity 0.3s; will-change: opacity;
+        background: var(--dourado); opacity: 0; transition: opacity 0.8s cubic-bezier(0.65, 0, 0.35, 1); will-change: opacity;
       }
       .card-ver-todos:not(.faixa2):hover .ver-todos-seta::before { opacity: 1; }
       .card-ver-todos:not(.faixa2):hover .seta-clara { opacity: 0; }
@@ -126,7 +126,7 @@
       .grade .card-ver-todos:not(.faixa3)::before {
         content: ""; position: absolute; inset: 9px;
         border: 1px solid rgba(184, 155, 106, 0.45); border-radius: 5px;
-        pointer-events: none; transition: border-color 0.3s, inset 0.3s;
+        pointer-events: none; transition: border-color 0.8s cubic-bezier(0.65, 0, 0.35, 1), inset 0.8s cubic-bezier(0.65, 0, 0.35, 1);
       }
       .grade .card-ver-todos:not(.faixa3):hover { background: linear-gradient(180deg, #ffffff 0%, #efe8dc 100%); }
       .grade .card-ver-todos:not(.faixa3):hover::before { border-color: var(--dourado); inset: 6px; }
@@ -140,7 +140,7 @@
       /* a bolinha dourada do hover aparece por cima so com opacidade (sem repintar) */
       .card-ver-todos:not(.faixa3) .ver-todos-seta::before {
         content: ""; position: absolute; inset: 0; border-radius: 50%;
-        background: var(--dourado); opacity: 0; transition: opacity 0.3s; will-change: opacity;
+        background: var(--dourado); opacity: 0; transition: opacity 0.8s cubic-bezier(0.65, 0, 0.35, 1); will-change: opacity;
       }
       .card-ver-todos:not(.faixa3):hover .ver-todos-seta::before { opacity: 1; }
       .card-ver-todos:not(.faixa3):hover .seta-clara { opacity: 0; }
@@ -239,8 +239,8 @@
     </section>
   </main>
 
-  <script src="dados/imoveis.js?v=20261218p"></script>
-  <script src="js/site.js?v=20261218p"></script>
+  <script src="dados/imoveis.js?v=20261218q"></script>
+  <script src="js/site.js?v=20261218q"></script>
   <script>
     montarGrade("lista-destaques", "destaques");
 
