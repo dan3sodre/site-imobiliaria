@@ -24,12 +24,17 @@
       <h1>Imóveis disponíveis</h1>
       <div class="categorias">VENDA · ALUGUEL · TERRENOS</div>
     </div>
-    <!-- Os cards vem de dados/imoveis.js (todos os imoveis) -->
+    <div class="filtros" role="group" aria-label="Filtrar imóveis">
+      <button type="button" class="filtro" data-tipo="todos">Todos</button>
+      <button type="button" class="filtro" data-tipo="venda">Comprar</button>
+      <button type="button" class="filtro" data-tipo="aluguel">Alugar</button>
+    </div>
+    <!-- Os cards vem de dados/imoveis.js, filtrados pelo campo negocio ("venda" ou "aluguel") -->
     <div class="grade" id="lista-vitrine"></div>
   </main>
 
   <script src="dados/imoveis.js"></script>
   <script src="js/site.js"></script>
-  <script>montarGrade("lista-vitrine", "todos");</script>
+  <script>montarVitrine();</script>
 </body>
 </html>

@@ -67,6 +67,40 @@ function montarGrade(idElemento, filtro) {
   el.innerHTML = html;
 }
 
+// Vitrine com filtro Todos / Comprar / Alugar.
+// Abre ja filtrada com ?tipo=venda ou ?tipo=aluguel no endereco.
+function cardVitrine(im) {
+  var copia = Object.assign({}, im);
+  // aluguel sempre com "/mes" no preco
+  if (im.negocio === "aluguel" && !/\/\s*m[eê]s/i.test(im.preco)) copia.preco = im.preco + "/mês";
+  var html = cardHTML(copia);
+  var selo = '<span class="selo-negocio">' + (im.negocio === "aluguel" ? "Aluguel" : "Venda") + "</span>";
+  return html.replace('<div class="card-foto">', '<div class="card-foto">' + selo);
+}
+
+function mostrarVitrine(tipo) {
+  if (tipo !== "venda" && tipo !== "aluguel") tipo = "todos";
+  var lista = IMOVEIS.filter(function (im) { return tipo === "todos" || im.negocio === tipo; });
+  document.getElementById("lista-vitrine").innerHTML = lista.length
+    ? lista.map(cardVitrine).join("")
+    : '<p class="vitrine-vazia">Nenhum imóvel nesta categoria por enquanto.</p>';
+  document.querySelectorAll(".filtro").forEach(function (b) {
+    var ativo = b.getAttribute("data-tipo") === tipo;
+    b.classList.toggle("ativo", ativo);
+    b.setAttribute("aria-pressed", ativo ? "true" : "false");
+  });
+  var url = new URL(location.href);
+  if (tipo === "todos") url.searchParams.delete("tipo"); else url.searchParams.set("tipo", tipo);
+  history.replaceState(null, "", url);
+}
+
+function montarVitrine() {
+  document.querySelectorAll(".filtro").forEach(function (b) {
+    b.addEventListener("click", function () { mostrarVitrine(b.getAttribute("data-tipo")); });
+  });
+  mostrarVitrine(new URLSearchParams(location.search).get("tipo"));
+}
+
 var ICONES = {
   quarto: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-3a2 2 0 0 0-2-2h-8v5M7 11.5a1.5 1.5 0 1 0 0-.01"/></svg>',
   area: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 9h3M4 14h3M9 4v3M14 4v3"/></svg>',

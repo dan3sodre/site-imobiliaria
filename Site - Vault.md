@@ -3,7 +3,7 @@
 Arquivo de planejamento do site. Tudo aqui e plano, nada foi construido ainda.
 Quando o site estiver pronto, este arquivo pode ser mudado ou apagado.
 
-Ultima atualizacao: 2026-12-17
+Ultima atualizacao: 2026-12-18
 
 ---
 
@@ -28,6 +28,7 @@ Ultima atualizacao: 2026-12-17
     - Ajuste (18/12): texto e seta no meio do card, borda dourada visivel. Quando a ultima linha ja esta cheia (ex.: 3 destaques em 3 colunas), ele vira uma faixa baixa embaixo da grade. Colunas: 1 no celular, 2 de 768px a 1099px, 3 a partir de 1100px.
   - A pagina de cada imovel e uma so (`imovel.html?id=...`), montada a partir da lista. Os enderecos antigos `imovel-1/2/3.html` so redirecionam para ela.
   - Quando a planilha "Imobiliaria - Controle" estiver pronta, a ideia e ela gerar esse mesmo arquivo.
+- **Vitrine com venda e aluguel separados (18/12):** botoes Todos, Comprar e Alugar no topo da vitrine, que filtram na hora. Cada card tem a etiqueta "Venda" ou "Aluguel", e o aluguel mostra o preco com "/mes". O filtro usa o campo `negocio` ("venda" ou "aluguel") de `dados/imoveis.js`. Links prontos: `vitrine.html?tipo=venda` e `vitrine.html?tipo=aluguel` abrem ja filtrados. Aprovado pelo Dan depois de ver uma pagina de teste.
 - **Fotos de exemplo (17/12):** fotos gratuitas do Pexels em `img/`, em WebP, com creditos em `img/CREDITOS.md`. Trocar pelas fotos reais quando chegarem.
 
 ## 2. Hospedagem (em aberto)
