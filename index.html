@@ -8,7 +8,7 @@
        depois os destaques. Movimento ao rolar: os blocos aparecem e crescem, e encolhem ao sair da tela.
        Os estilos so desta pagina ficam aqui. -->
   <script>document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="css/estilo.css?v=20261218m">
+  <link rel="stylesheet" href="css/estilo.css?v=20261218n">
   <style>
     /* ---------- Secao da pergunta ---------- */
     .pergunta { background: var(--fundo-escuro); color: var(--texto-claro); padding: 0 0 36px; }
@@ -139,18 +139,35 @@
 
     /* ---------- Movimento: aparece e cresce ao rolar ----------
        So liga com JavaScript (classe "js"). Sem JavaScript, tudo aparece normal. */
-    .js .revela {
+    .js .revela:not(.revela-card) {
       opacity: 0;
       transform: translateY(28px) scale(0.94);
       transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
       transition-delay: var(--atraso, 0s);
     }
-    .js .revela.visivel { opacity: 1; transform: none; }
+    .js .revela.visivel:not(.revela-card) { opacity: 1; transform: none; }
     .js .opcao.revela.visivel:hover { transform: translateY(-3px); }
+
+    /* Cards de imovel dos destaques: o mesmo movimento ao aparecer, mas feito com
+       "translate" e "scale" em vez de "transform". Assim o "transform" fica livre
+       para o saltinho do hover, que vem da mesma regra .card:hover da vitrine
+       (css/estilo.css), com a mesma duracao (0.2s). O card "Ver todos" nao entra aqui. */
+    .js .revela-card {
+      opacity: 0;
+      translate: 0 28px;
+      scale: 0.94;
+      transition:
+        opacity 0.9s ease var(--atraso, 0s),
+        translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--atraso, 0s),
+        scale 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--atraso, 0s),
+        transform 0.2s;
+    }
+    .js .revela-card.visivel { opacity: 1; translate: none; scale: none; }
 
     /* Quem prefere menos movimento no aparelho: sem animacao */
     @media (prefers-reduced-motion: reduce) {
-      .js .revela { opacity: 1; transform: none; transition: none; }
+      .js .revela:not(.revela-card) { opacity: 1; transform: none; transition: none; }
+      .js .revela-card { opacity: 1; translate: none; scale: none; transition: transform 0.2s; }
     }
   </style>
 </head>
@@ -212,8 +229,8 @@
     </section>
   </main>
 
-  <script src="dados/imoveis.js?v=20261218m"></script>
-  <script src="js/site.js?v=20261218m"></script>
+  <script src="dados/imoveis.js?v=20261218n"></script>
+  <script src="js/site.js?v=20261218n"></script>
   <script>
     montarGrade("lista-destaques", "destaques");
 
@@ -227,8 +244,10 @@
     }
 
     // Os cards dos destaques tambem aparecem um de cada vez
+    // (os de imovel ganham "revela-card", para o saltinho do hover funcionar igual ao da vitrine)
     document.querySelectorAll("#lista-destaques > .card").forEach(function (c, n) {
       c.classList.add("revela");
+      if (!c.classList.contains("card-ver-todos")) c.classList.add("revela-card");
       c.style.setProperty("--atraso", (n % 3) * 0.12 + "s");
     });
 
