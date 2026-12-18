@@ -51,6 +51,68 @@
       .capa-pergunta { padding-bottom: 36px; }
     }
 
+    /* ---------- Card "Ver todos os imoveis" na forma de quadrado (TESTE) ----------
+       So quando ele fica ao lado dos imoveis (sobra vaga na ultima linha).
+       Menor que os cards, centralizado na vaga, em creme e branco com moldura
+       dourada fina e a seta num circulo escuro. A forma de faixa (embaixo) fica igual. */
+    .ver-todos-rotulo { display: none; color: var(--texto-apagado); font-size: 0.7rem; letter-spacing: 0.22em; }
+    @media (min-width: 768px) and (max-width: 1099px) {
+      .grade .card-ver-todos:not(.faixa2) {
+        justify-self: center; align-self: center;
+        width: 82%; height: 82%; min-height: 220px;
+        flex-direction: column; gap: 10px; padding: 28px 24px;
+        background: linear-gradient(180deg, #ffffff 0%, var(--fundo-vitrine) 100%);
+        border: 1px solid var(--borda); border-radius: 8px;
+        color: var(--fundo-escuro);
+        box-shadow: 0 10px 30px -18px rgba(28, 27, 25, 0.35);
+        position: relative;
+      }
+      .grade .card-ver-todos:not(.faixa2)::before {
+        content: ""; position: absolute; inset: 9px;
+        border: 1px solid rgba(184, 155, 106, 0.45); border-radius: 5px;
+        pointer-events: none; transition: border-color 0.3s, inset 0.3s;
+      }
+      .grade .card-ver-todos:not(.faixa2):hover { background: linear-gradient(180deg, #ffffff 0%, #efe8dc 100%); }
+      .grade .card-ver-todos:not(.faixa2):hover::before { border-color: var(--dourado); inset: 6px; }
+      .card-ver-todos:not(.faixa2) .ver-todos-rotulo { display: block; }
+      .card-ver-todos:not(.faixa2) .ver-todos-texto { font-size: 1.5rem; max-width: 200px; color: var(--fundo-escuro); }
+      .card-ver-todos:not(.faixa2) .ver-todos-seta {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 42px; height: 42px; margin-top: 4px; border-radius: 50%;
+        background: var(--fundo-escuro); color: var(--dourado); font-size: 1.1rem;
+        transition: background 0.3s, color 0.3s, transform 0.3s;
+      }
+      .card-ver-todos:not(.faixa2):hover .ver-todos-seta { background: var(--dourado); color: var(--fundo-escuro); transform: translateX(4px); }
+    }
+    @media (min-width: 1100px) {
+      .grade .card-ver-todos:not(.faixa3) {
+        justify-self: center; align-self: center;
+        width: 82%; height: 82%; min-height: 220px;
+        flex-direction: column; gap: 10px; padding: 28px 24px;
+        background: linear-gradient(180deg, #ffffff 0%, var(--fundo-vitrine) 100%);
+        border: 1px solid var(--borda); border-radius: 8px;
+        color: var(--fundo-escuro);
+        box-shadow: 0 10px 30px -18px rgba(28, 27, 25, 0.35);
+        position: relative;
+      }
+      .grade .card-ver-todos:not(.faixa3)::before {
+        content: ""; position: absolute; inset: 9px;
+        border: 1px solid rgba(184, 155, 106, 0.45); border-radius: 5px;
+        pointer-events: none; transition: border-color 0.3s, inset 0.3s;
+      }
+      .grade .card-ver-todos:not(.faixa3):hover { background: linear-gradient(180deg, #ffffff 0%, #efe8dc 100%); }
+      .grade .card-ver-todos:not(.faixa3):hover::before { border-color: var(--dourado); inset: 6px; }
+      .card-ver-todos:not(.faixa3) .ver-todos-rotulo { display: block; }
+      .card-ver-todos:not(.faixa3) .ver-todos-texto { font-size: 1.5rem; max-width: 200px; color: var(--fundo-escuro); }
+      .card-ver-todos:not(.faixa3) .ver-todos-seta {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 42px; height: 42px; margin-top: 4px; border-radius: 50%;
+        background: var(--fundo-escuro); color: var(--dourado); font-size: 1.1rem;
+        transition: background 0.3s, color 0.3s, transform 0.3s;
+      }
+      .card-ver-todos:not(.faixa3):hover .ver-todos-seta { background: var(--dourado); color: var(--fundo-escuro); transform: translateX(4px); }
+    }
+
     /* ---------- Movimento: aparece e cresce ao rolar ----------
        So liga com JavaScript (classe "js"). Sem JavaScript, tudo aparece normal. */
     .js .revela {
@@ -130,6 +192,15 @@
   <script src="js/site.js"></script>
   <script>
     montarGrade("lista-destaques", "destaques");
+
+    // Rotulo com o total de imoveis no card "Ver todos" (aparece so na forma de quadrado)
+    var verTodos = document.querySelector("#lista-destaques .card-ver-todos");
+    if (verTodos) {
+      var rot = document.createElement("span");
+      rot.className = "ver-todos-rotulo";
+      rot.textContent = IMOVEIS.length + " IMÓVEIS";
+      verTodos.insertBefore(rot, verTodos.firstChild);
+    }
 
     // Os cards dos destaques tambem aparecem um de cada vez
     document.querySelectorAll("#lista-destaques > .card").forEach(function (c, n) {
