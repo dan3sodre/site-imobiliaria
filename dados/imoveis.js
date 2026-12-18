@@ -145,5 +145,45 @@ var IMOVEIS = [
       ["lote-paisagem.webp", "Paisagem rural com lago, árvores e casa ao fundo"],
       ["lote-acude.webp", "Vista aérea de açudes cercados por pasto verde"]
     ]
+  },
+  {
+    id: "casa-aluguel-felicia",
+    destaque: false,
+    exemplo: true,
+    negocio: "aluguel",
+    tipo: "Casa",
+    bairro: "Felícia",
+    titulo: "Casa para alugar na Felícia",
+    quartos: 3,
+    area: "150",
+    vagas: 2,
+    preco: "R$ 2.500/mês",
+    texto: "Casa térrea com três quartos, sendo uma suíte, sala ampla, varanda e garagem para dois carros. Rua residencial tranquila, perto de escolas e comércio.",
+    card: "casa-varanda.webp",
+    fotos: [
+      ["casa-varanda.webp", "Varanda com redes coloridas e vista para a vegetação"],
+      ["casa-sala.webp", "Sala de estar e jantar iluminada, com estante e mesa de madeira"],
+      ["casa-fachada.webp", "Fachada de casa amarela com varanda, portão e jardim"]
+    ]
+  },
+  {
+    id: "apartamento-aluguel-alto-maron",
+    destaque: false,
+    exemplo: true,
+    negocio: "aluguel",
+    tipo: "Apartamento",
+    bairro: "Alto Maron",
+    titulo: "Apartamento compacto para alugar no Alto Maron",
+    quartos: 1,
+    area: "45",
+    vagas: 1,
+    preco: "R$ 1.100/mês",
+    texto: "Apartamento compacto e bem iluminado, com um quarto, sala integrada à cozinha e uma vaga de garagem. Ótimo para quem mora sozinho ou estuda na cidade.",
+    card: "apartamento-quarto.webp",
+    fotos: [
+      ["apartamento-quarto.webp", "Quarto com cama de madeira e parede verde-clara"],
+      ["apartamento-sala.webp", "Sala de estar com sofá, poltrona e cortinas claras"],
+      ["apartamento-fachada.webp", "Fachada de prédio residencial com varandas"]
+    ]
   }
 ];
