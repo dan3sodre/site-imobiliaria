@@ -30,6 +30,8 @@ Ultima atualizacao: 2026-12-18
   - Quando a planilha "Imobiliaria - Controle" estiver pronta, a ideia e ela gerar esse mesmo arquivo.
 - **Vitrine com venda e aluguel separados (18/12):** botoes Todos, Comprar e Alugar no topo da vitrine, que filtram na hora. Cada card tem a etiqueta "Venda" ou "Aluguel", e o aluguel mostra o preco com "/mes". O filtro usa o campo `negocio` ("venda" ou "aluguel") de `dados/imoveis.js`. Links prontos: `vitrine.html?tipo=venda` e `vitrine.html?tipo=aluguel` abrem ja filtrados. Aprovado pelo Dan depois de ver uma pagina de teste.
 - **Comprar e Alugar na capa e no menu (18/12):** a capa tem os botoes "Comprar" e "Alugar" (abrem a vitrine ja filtrada) no lugar de "Ver imoveis", ao lado de "Falar no WhatsApp". No menu de todas as paginas, "Imoveis" virou "Comprar" e "Alugar". Motivo: quem chega na capa ja escolhe o que procura.
+- **Capa centralizada (17/12):** o Dan prefere a capa com titulo, texto e botoes centralizados ("centralizado fica melhor... mantem uma certa harmonia"). Botoes em estilo classico: letra menor, maiusculas, espaco entre letras, cantos quase retos, os tres do mesmo tamanho.
+  - Em teste (nao linkadas): `capa-centralizada.html` e `capa-pergunta.html`. A capa-pergunta e a opcao 3, a que ele quer trabalhar mais: capa centralizada sem botoes, depois a secao "O que voce procura?" com Comprar e Alugar em cartoes e WhatsApp discreto, e movimento ao rolar. Pedido dele: secao magra na vertical, para os destaques ficarem perto.
 - **Fotos de exemplo (17/12):** fotos gratuitas do Pexels em `img/`, em WebP, com creditos em `img/CREDITOS.md`. Trocar pelas fotos reais quando chegarem.
 
 ## 2. Hospedagem (em aberto)
