@@ -110,6 +110,12 @@ img { display: block; max-width: 100%; height: auto; }
 .capa-esquerda h1 { margin-left: 0; }
 .capa-esquerda .inicial-botoes { justify-content: flex-start; }
 
+/* Os botoes da capa (Comprar, Alugar, WhatsApp) sempre do mesmo tamanho.
+   No celular ja ocupam a largura toda; em telas maiores ficam com a mesma largura. */
+@media (min-width: 768px) {
+  .inicial-botoes .botao { width: 220px; padding-left: 16px; padding-right: 16px; }
+}
+
 /* Secao "Imoveis em destaque" (na inicial, no estilo da vitrine) */
 .destaques { background: var(--fundo-vitrine); color: var(--texto-corrido); padding-bottom: 56px; }
 .destaques .vitrine-titulo h2 { font-size: 2rem; color: var(--fundo-escuro); line-height: 1.2; }
