@@ -23,7 +23,14 @@ var Filtros = (function () {
     { valor: 250, nome: "250 m² ou mais" }
   ];
 
-  var estado = { negocio: "todos", faixa: null, bairros: [], quartos: 0, vagas: 0, area: 0, tipos: [] };
+  // Faixa livre de preco (controle deslizante da vitrine-1): limites da barra e passo de cada "clique"
+  var PRECO_BARRA = {
+    venda: { max: 2000000, passo: 10000, marca: 250000 },
+    aluguel: { max: 5000, passo: 100, marca: 500 }
+  };
+
+  // preco: [minimo, maximo] por negocio; null = sem limite
+  var estado = { negocio: "todos", faixa: null, preco: { venda: [null, null], aluguel: [null, null] }, bairros: [], quartos: 0, vagas: 0, area: 0, tipos: [] };
   var aoMudar = [];
 
   function numero(t) { return Number(String(t).replace(/[^\d]/g, "")) || 0; }
@@ -57,6 +64,12 @@ var Filtros = (function () {
       var p = numero(im.preco);
       if (!f || im.negocio !== f.negocio || p < f.min || p >= f.max) return false;
     }
+    var pr = e.preco[im.negocio];
+    if (pr) {
+      var pv = numero(im.preco);
+      if (pr[0] !== null && pv < pr[0]) return false;
+      if (pr[1] !== null && pv > pr[1]) return false;
+    }
     if (e.bairros.length && e.bairros.indexOf(bairroBonito(im.bairro)) < 0) return false;
     if (e.quartos && (im.quartos || 0) < e.quartos) return false;
     if (e.vagas && (im.vagas || 0) < e.vagas) return false;
@@ -67,10 +80,33 @@ var Filtros = (function () {
 
   function lista() { return IMOVEIS.filter(passa); }
 
+  // "R$ 300 mil", "R$ 1,2 mi", "R$ 1.500" (aluguel)
+  function dinheiroCurto(v, negocio) {
+    if (negocio === "aluguel") return "R$ " + v.toLocaleString("pt-BR");
+    if (v >= 1000000) return "R$ " + (v / 1000000).toLocaleString("pt-BR", { maximumFractionDigits: 2 }) + " mi";
+    if (v >= 1000) return "R$ " + Math.round(v / 1000) + " mil";
+    return "R$ " + v;
+  }
+
+  // Texto da faixa livre de preco, ou "" se nao tem limite
+  function textoPreco(n) {
+    var pr = estado.preco[n], mi = pr[0], ma = pr[1];
+    if (mi === null && ma === null) return "";
+    var rot = n === "venda" ? "Comprar" : "Alugar", fim = n === "aluguel" ? "/mês" : "";
+    if (mi !== null && ma !== null) return rot + ": " + dinheiroCurto(mi, n) + " a " + dinheiroCurto(ma, n) + fim;
+    if (mi !== null) return rot + ": a partir de " + dinheiroCurto(mi, n) + fim;
+    return rot + ": até " + dinheiroCurto(ma, n) + fim;
+  }
+
   // Etiquetas dos filtros ativos (para mostrar com um x)
   function ativos() {
     var e = estado, r = [];
     if (e.faixa) r.push({ chave: "faixa", nome: faixaPorId(e.faixa).nome });
+    ["venda", "aluguel"].forEach(function (n) {
+      if (e.negocio !== "todos" && e.negocio !== n) return;
+      var t = textoPreco(n);
+      if (t) r.push({ chave: "preco", valor: n, nome: t });
+    });
     e.bairros.forEach(function (b) { r.push({ chave: "bairro", valor: b, nome: b }); });
     if (e.quartos) r.push({ chave: "quartos", nome: e.quartos + "+ quartos" });
     if (e.vagas) r.push({ chave: "vagas", nome: e.vagas + "+ vagas" });
@@ -81,6 +117,7 @@ var Filtros = (function () {
 
   function tirar(chave, valor) {
     if (chave === "faixa") estado.faixa = null;
+    if (chave === "preco" && estado.preco[valor]) estado.preco[valor] = [null, null];
     if (chave === "bairro") estado.bairros = estado.bairros.filter(function (b) { return b !== valor; });
     if (chave === "quartos") estado.quartos = 0;
     if (chave === "vagas") estado.vagas = 0;
@@ -90,7 +127,7 @@ var Filtros = (function () {
   }
 
   function limparTudo() {
-    estado.faixa = null; estado.bairros = []; estado.quartos = 0; estado.vagas = 0; estado.area = 0; estado.tipos = [];
+    estado.faixa = null; estado.preco = { venda: [null, null], aluguel: [null, null] }; estado.bairros = []; estado.quartos = 0; estado.vagas = 0; estado.area = 0; estado.tipos = [];
     mudou();
   }
 
@@ -203,7 +240,7 @@ var Filtros = (function () {
 
   return {
     htmlOpcoes: htmlOpcoes, resumo: resumo, htmlAtivos: htmlAtivos, total: total,
-    estado: estado, AREAS: AREAS,
+    estado: estado, AREAS: AREAS, PRECO_BARRA: PRECO_BARRA, dinheiroCurto: dinheiroCurto,
     bairros: bairros, tipos: tipos, faixas: faixas, faixaPorId: faixaPorId,
     lista: lista, ativos: ativos, tirar: tirar, limparTudo: limparTudo,
     alternar: alternar, definirNegocio: definirNegocio, mudou: mudou, iniciar: iniciar,
