@@ -6,8 +6,8 @@
   <title>Imóveis disponíveis (teste 1) | Sodre Imóveis</title>
   <meta name="robots" content="noindex">
   <!-- PAGINA DE TESTE 1: pilula Todos/Comprar/Alugar e painel Filtrar. Nao esta linkada no site. -->
-  <link rel="stylesheet" href="css/estilo.css?v=20261218j">
-  <link rel="stylesheet" href="css/filtros-teste.css?v=20261218j">
+  <link rel="stylesheet" href="css/estilo.css?v=20261218k">
+  <link rel="stylesheet" href="css/filtros-teste.css?v=20261218k">
   <style>
     .barra1 { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: -8px 0 18px; }
     .pilula { position: relative; display: inline-grid; grid-template-columns: repeat(3, 1fr); padding: 3px; border: 1px solid var(--dourado); border-radius: 999px; background: #ffffff; }
@@ -137,9 +137,9 @@
     <div class="grade" id="lista-vitrine"></div>
   </main>
 
-  <script src="dados/imoveis.js?v=20261218j"></script>
-  <script src="js/site.js?v=20261218j"></script>
-  <script src="js/filtros-teste.js?v=20261218j"></script>
+  <script src="dados/imoveis.js?v=20261218k"></script>
+  <script src="js/site.js?v=20261218k"></script>
+  <script src="js/filtros-teste.js?v=20261218k"></script>
   <script>
     function abrir(sim) { document.getElementById("filtros1").classList.toggle("aberto", sim); document.body.style.overflow = sim ? "hidden" : ""; }
     document.getElementById("abrir-filtros").onclick = function () { abrir(true); };
@@ -332,12 +332,23 @@
         if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
         n.animate([{ transform: "translate3d(" + dx + "px," + dy + "px,0)" }, { transform: "translate3d(0,0,0)" }], { duration: 800, easing: CURVA });
       });
+      // Onde um card novo cai no lugar de um velho, o novo ja fica inteiro por baixo e so o velho some por cima:
+      // vira uma foto passando para a outra, sem o fundo creme aparecer no meio.
+      function centroDentro(r, c) { var x = r.left + r.width / 2, y = r.top + r.height / 2; return x > c.left && x < c.right && y > c.top && y < c.bottom; }
+      var cobertos = new Set(), sobreNovo = new Set();
+      entram.forEach(function (n) {
+        var r = n.getBoundingClientRect();
+        saem.forEach(function (v) { if (centroDentro(r, antes.get(v))) { cobertos.add(n); sobreNovo.add(v); } });
+      });
       saem.forEach(function (n) {
-        // os velhos ficam por cima e somem devagar enquanto os novos ja aparecem por baixo: uma mistura, sem piscar o fundo
-        var an = n.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, easing: "cubic-bezier(0.4, 0, 0.6, 1)", fill: "forwards" });
+        // sem nada novo por baixo (a lista diminuiu): some mais devagar e macio
+        var tempo = sobreNovo.has(n) ? 700 : 950;
+        var an = n.animate([{ opacity: 1 }, { opacity: 0 }], { duration: tempo, easing: "cubic-bezier(0.4, 0, 0.6, 1)", fill: "forwards" });
         an.onfinish = function () { n.remove(); };
       });
       entram.forEach(function (n, i) {
+        if (cobertos.has(n)) return; // ja inteiro, escondido atras do velho que esta sumindo
+        // lugar vazio (a lista cresceu): aparece com fade
         n.animate([{ opacity: 0 }, { opacity: 1 }],
           { duration: 750, delay: Math.min(i, 3) * 30, easing: CURVA, fill: "backwards" });
       });
