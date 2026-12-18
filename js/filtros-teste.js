@@ -32,6 +32,7 @@ var Filtros = (function () {
   // preco: [minimo, maximo] por negocio; null = sem limite
   var estado = { negocio: "todos", faixa: null, preco: { venda: [null, null], aluguel: [null, null] }, bairros: [], quartos: 0, vagas: 0, area: 0, tipos: [] };
   var aoMudar = [];
+  var desenhador = null;
 
   function numero(t) { return Number(String(t).replace(/[^\d]/g, "")) || 0; }
 
@@ -150,9 +151,11 @@ var Filtros = (function () {
   function desenhar() {
     var l = lista();
     var el = document.getElementById("lista-vitrine");
-    el.innerHTML = l.length
+    var html = l.length
       ? l.map(cardVitrine).join("")
       : '<p class="vitrine-vazia">Nenhum imóvel com esses filtros. <button type="button" class="limpar-link" onclick="Filtros.limparTudo()">Limpar filtros</button></p>';
+    // uma pagina pode trocar o jeito de desenhar (ex.: com animacao na vitrine-1)
+    if (desenhador) desenhador(el, html); else el.innerHTML = html;
     var c = document.getElementById("contagem");
     if (c) c.textContent = l.length + (l.length === 1 ? " imóvel" : " imóveis");
   }
@@ -240,6 +243,7 @@ var Filtros = (function () {
 
   return {
     htmlOpcoes: htmlOpcoes, resumo: resumo, htmlAtivos: htmlAtivos, total: total,
+    usarDesenhador: function (f) { desenhador = f; },
     estado: estado, AREAS: AREAS, PRECO_BARRA: PRECO_BARRA, dinheiroCurto: dinheiroCurto,
     bairros: bairros, tipos: tipos, faixas: faixas, faixaPorId: faixaPorId,
     lista: lista, ativos: ativos, tirar: tirar, limparTudo: limparTudo,

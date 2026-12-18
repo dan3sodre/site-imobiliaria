@@ -6,8 +6,8 @@
   <title>Imóveis disponíveis (teste 1) | Sodre Imóveis</title>
   <meta name="robots" content="noindex">
   <!-- PAGINA DE TESTE 1: pilula Todos/Comprar/Alugar e painel Filtrar. Nao esta linkada no site. -->
-  <link rel="stylesheet" href="css/estilo.css?v=20261218f">
-  <link rel="stylesheet" href="css/filtros-teste.css?v=20261218f">
+  <link rel="stylesheet" href="css/estilo.css?v=20261218g">
+  <link rel="stylesheet" href="css/filtros-teste.css?v=20261218g">
   <style>
     .barra1 { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: -8px 0 18px; }
     .pilula { position: relative; display: inline-grid; grid-template-columns: repeat(3, 1fr); padding: 3px; border: 1px solid var(--dourado); border-radius: 999px; background: #ffffff; }
@@ -54,6 +54,7 @@
     .campo-preco input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; font-family: var(--sem-serifa); font-size: 1rem; color: var(--fundo-escuro); }
     .campo-preco input::placeholder { color: #b5ab99; font-size: 0.85rem; }
     .preco-traco { padding-bottom: 13px; color: var(--dourado); }
+    #lista-vitrine { position: relative; }
     @media (prefers-reduced-motion: reduce) { .pilula-luz.pronta, .pilula .opcao-chip { transition: none; } }
     .botao-filtrar { display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; cursor: pointer; padding: 8px 4px;
       font-family: var(--sem-serifa); font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fundo-escuro); }
@@ -136,9 +137,9 @@
     <div class="grade" id="lista-vitrine"></div>
   </main>
 
-  <script src="dados/imoveis.js?v=20261218f"></script>
-  <script src="js/site.js?v=20261218f"></script>
-  <script src="js/filtros-teste.js?v=20261218f"></script>
+  <script src="dados/imoveis.js?v=20261218g"></script>
+  <script src="js/site.js?v=20261218g"></script>
+  <script src="js/filtros-teste.js?v=20261218g"></script>
   <script>
     function abrir(sim) { document.getElementById("filtros1").classList.toggle("aberto", sim); document.body.style.overflow = sim ? "hidden" : ""; }
     document.getElementById("abrir-filtros").onclick = function () { abrir(true); };
@@ -286,6 +287,59 @@
       setTimeout(function () { Filtros.mudou(); }, 0);
     });
     gPreco.addEventListener("keydown", function (ev) { if (ev.key === "Enter" && ev.target.type === "text") ev.target.blur(); });
+
+    // ---------- Troca dos imoveis com movimento ----------
+    // Os que saem somem devagar, os que ficam deslizam ate o novo lugar, os novos aparecem subindo um pouco.
+    // So mexe em transform e opacity (a placa de video faz sozinha), e tudo acaba em ~0,6 s.
+    var CURVA = "cubic-bezier(0.65, 0, 0.35, 1)";
+    function chave(n) { return n.nodeType === 1 && n.getAttribute("href") ? n.getAttribute("href") : null; }
+    function animarLista(el, html) {
+      var velhos = Array.prototype.slice.call(el.children);
+      if (poucoMovimento || !velhos.length || !el.animate) { el.innerHTML = html; return; }
+      // quem estava saindo de uma troca anterior vai embora na hora
+      velhos.filter(function (n) { return n.hasAttribute("data-saindo"); }).forEach(function (n) { n.remove(); });
+      velhos = velhos.filter(function (n) { return !n.hasAttribute("data-saindo"); });
+
+      var caixa = el.getBoundingClientRect(), antes = new Map(), porChave = new Map();
+      velhos.forEach(function (n) { antes.set(n, n.getBoundingClientRect()); var k = chave(n); if (k) porChave.set(k, n); });
+
+      var t = document.createElement("template"); t.innerHTML = html;
+      var novos = Array.prototype.slice.call(t.content.children), ficam = new Set(), entram = [];
+      var ordem = novos.map(function (n) {
+        var k = chave(n), velho = k && porChave.get(k);
+        if (velho) { ficam.add(velho); return velho; }
+        entram.push(n); return n;
+      });
+
+      // os que saem: tirados do fluxo exatamente onde estao, para os outros poderem andar
+      var saem = velhos.filter(function (n) { return !ficam.has(n); });
+      saem.forEach(function (n) {
+        var r = antes.get(n);
+        n.setAttribute("data-saindo", "1"); n.getAnimations().forEach(function (a) { a.cancel(); });
+        n.style.cssText += ";position:absolute;margin:0;pointer-events:none;left:" + (r.left - caixa.left) + "px;top:" + (r.top - caixa.top) + "px;width:" + r.width + "px;height:" + r.height + "px";
+      });
+
+      ordem.forEach(function (n) { el.appendChild(n); });
+      saem.forEach(function (n) { el.appendChild(n); });
+
+      // os que ficam: medir de novo e deslizar do lugar antigo para o novo
+      ficam.forEach(function (n) {
+        var a = antes.get(n);
+        n.getAnimations().forEach(function (x) { x.cancel(); });
+        var b = n.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top;
+        if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+        n.animate([{ transform: "translate3d(" + dx + "px," + dy + "px,0)" }, { transform: "translate3d(0,0,0)" }], { duration: 450, easing: CURVA });
+      });
+      saem.forEach(function (n) {
+        var an = n.animate([{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(0.97)" }], { duration: 300, easing: "ease-out", fill: "forwards" });
+        an.onfinish = function () { n.remove(); };
+      });
+      entram.forEach(function (n, i) {
+        n.animate([{ opacity: 0, transform: "translate3d(0,12px,0)" }, { opacity: 1, transform: "translate3d(0,0,0)" }],
+          { duration: 380, delay: 120 + Math.min(i, 3) * 50, easing: CURVA, fill: "backwards" });
+      });
+    }
+    Filtros.usarDesenhador(animarLista);
 
     Filtros.iniciar(function () {
       pilulaAtualizar();
