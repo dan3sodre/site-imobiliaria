@@ -8,7 +8,7 @@
        depois os destaques. Movimento ao rolar: os blocos aparecem e crescem, e encolhem ao sair da tela.
        Os estilos so desta pagina ficam aqui. -->
   <script>document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="css/estilo.css?v=20261218k">
+  <link rel="stylesheet" href="css/estilo.css?v=20261218l">
   <style>
     /* ---------- Secao da pergunta ---------- */
     .pergunta { background: var(--fundo-escuro); color: var(--texto-claro); padding: 0 0 36px; }
@@ -42,6 +42,25 @@
     .capa-pergunta { padding-bottom: 28px; }
     .capa-pergunta p { margin-bottom: 0; }
 
+    /* ---------- Primeira tela: foto, titulo e frase sempre visiveis juntos ----------
+       A capa nunca passa da altura da tela (menos o topo com o menu).
+       O texto fica do tamanho dele; a foto e que diminui para caber, cortando as bordas (sem distorcer).
+       --topo-h e a altura do topo, medida pelo JavaScript la embaixo. */
+    .capa-pergunta {
+      display: flex; flex-direction: column;
+      max-height: calc(100vh - var(--topo-h, 96px));
+      max-height: calc(100svh - var(--topo-h, 96px));
+    }
+    .capa-pergunta > * { flex-shrink: 0; }
+    .capa-pergunta .foto-grande { flex: 0 1 auto; min-height: 120px; }
+    /* telas baixas (notebook pequeno, celular deitado): menos espaco entre as coisas */
+    @media (max-height: 620px) {
+      .inicial.capa-pergunta { padding-top: 12px; padding-bottom: 16px; }
+      .capa-pergunta .foto-grande { margin-bottom: 18px; }
+      .capa-pergunta h1 { font-size: 2rem; margin-bottom: 8px; }
+      .capa-pergunta p { font-size: 1rem; }
+    }
+
     @media (min-width: 768px) {
       .pergunta { padding: 0 0 48px; }
       .pergunta h2 { font-size: 2.2rem; margin-bottom: 22px; }
@@ -49,6 +68,9 @@
       .opcao { padding: 18px 22px; }
       .opcao-titulo { font-size: 1.8rem; }
       .capa-pergunta { padding-bottom: 36px; }
+    }
+    @media (min-width: 768px) and (max-height: 620px) {
+      .inicial.capa-pergunta { padding-bottom: 16px; }
     }
 
     /* ---------- Card "Ver todos os imoveis" na forma de quadrado ----------
@@ -188,8 +210,8 @@
     </section>
   </main>
 
-  <script src="dados/imoveis.js?v=20261218k"></script>
-  <script src="js/site.js?v=20261218k"></script>
+  <script src="dados/imoveis.js?v=20261218l"></script>
+  <script src="js/site.js?v=20261218l"></script>
   <script>
     montarGrade("lista-destaques", "destaques");
 
@@ -208,14 +230,29 @@
       c.style.setProperty("--atraso", (n % 3) * 0.12 + "s");
     });
 
+    // Altura do topo (menu), para a capa caber na primeira tela junto com ele
+    (function () {
+      var topo = document.querySelector(".topo");
+      function medir() { document.documentElement.style.setProperty("--topo-h", topo.offsetHeight + "px"); }
+      medir();
+      window.addEventListener("resize", medir);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(medir);
+    })();
+
     // Movimento: cada bloco aparece e cresce quando entra na tela,
     // e volta a encolher quando sai dela (descendo ou subindo), toda vez.
     (function () {
-      var itens = document.querySelectorAll(".revela");
+      var itens = document.querySelectorAll(".revela:not(.capa-pergunta .revela)");
+      var capa = document.querySelectorAll(".capa-pergunta .revela");
       if (!("IntersectionObserver" in window)) {
-        itens.forEach(function (el) { el.classList.add("visivel"); });
+        document.querySelectorAll(".revela").forEach(function (el) { el.classList.add("visivel"); });
         return;
       }
+      // a capa esta sempre inteira na primeira tela: aparece assim que qualquer pedaco esta visivel
+      var obsCapa = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (e) { e.target.classList.toggle("visivel", e.isIntersecting); });
+      }, { threshold: [0] });
+      capa.forEach(function (el) { obsCapa.observe(el); });
       var obs = new IntersectionObserver(function (entradas) {
         entradas.forEach(function (e) {
           if (e.isIntersecting && e.intersectionRatio >= 0.15) e.target.classList.add("visivel");

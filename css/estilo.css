@@ -96,6 +96,7 @@ img { display: block; max-width: 100%; height: auto; }
   aspect-ratio: 4 / 3;
   background: var(--bloco-escuro);
   border: 1px solid var(--dourado);
+  border-radius: 8px; /* mesmo arredondado dos cards de imovel e de Comprar/Alugar */
   overflow: hidden;
   margin-bottom: 32px;
 }
