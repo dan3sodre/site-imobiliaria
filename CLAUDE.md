@@ -35,3 +35,7 @@
 
 ## Quando algo for decidido
 - Me lembre de atualizar o `Site - Vault.md` com a decisao.
+
+## Regra: versao dos arquivos (cache)
+- O navegador guarda copias antigas dos arquivos. Por isso, nas paginas, os arquivos levam uma versao no fim: `dados/imoveis.js?v=20261218a`, `js/site.js?v=...`, `css/estilo.css?v=...`.
+- Sempre que mudar um arquivo em `dados/`, `js/` ou `css/`, troque a versao em TODAS as paginas .html (ex.: de `20261218a` para `20261218b`, ou a data do dia). Assim o visitante recebe a versao nova sem precisar limpar o navegador.

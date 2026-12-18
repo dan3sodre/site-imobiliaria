@@ -34,6 +34,7 @@ Ultima atualizacao: 2026-12-18
   - Botoes em estilo classico: letra menor, maiusculas, espaco entre letras, cantos quase retos.
   - **Quadrado "Ver todos os imoveis":** quando fica ao lado dos imoveis, ocupa 62% do cartao vizinho (proporcao aurea), centralizado na vaga com respiro em volta, em creme e branco com moldura dourada fina, o total de imoveis em cima e a seta num circulo escuro. A forma de faixa embaixo (tela larga) fica igual. As duas formas podem ser diferentes, desde que parecam o mesmo botao.
 - **Filtros da vitrine (em teste, 17/12):** tres paginas de teste, nao linkadas: `vitrine-1.html` (pilula Todos/Comprar/Alugar e "Filtrar" que abre um painel), `vitrine-2.html` (barra de busca estilo reserva de hotel) e `vitrine-3.html` (abas com sublinhado dourado e etiquetas Preco, Bairro, Quartos, Mais). Filtros: faixa de preco, bairro, quartos, vagas, area e tipo. O Dan escolhe uma; depois apagar as outras e o `js/filtros-teste.js` / `css/filtros-teste.css` viram parte do site.
+- **Versao dos arquivos contra cache (18/12):** o Dan via a versao antiga mesmo apertando F5, porque o navegador guardava os arquivos velhos. Agora as paginas chamam `dados/imoveis.js?v=20261218a`, `js/site.js?v=...` e `css/estilo.css?v=...`. A cada mudanca em `dados/`, `js/` ou `css/`, trocar essa versao em todas as paginas (regra tambem no `CLAUDE.md`).
 - **Fotos de exemplo (17/12):** fotos gratuitas do Pexels em `img/`, em WebP, com creditos em `img/CREDITOS.md`. Trocar pelas fotos reais quando chegarem.
 
 ## 2. Hospedagem (em aberto)
