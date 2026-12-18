@@ -27,7 +27,7 @@ Ultima atualizacao: 2026-12-18
   - **Card "Ver todos os imoveis" (17/12):** o botao que ficava embaixo da secao virou o ultimo card da grade. Os cards de imovel ficam todos do mesmo tamanho, e o card "Ver todos" (escuro, borda dourada, seta) ocupa as vagas que sobram na ultima linha, levando para a vitrine. Assim a grade nunca fica com buraco, com qualquer numero de destaques. No celular ele aparece no fim da lista.
     - Ajuste (18/12): texto e seta no meio do card, borda dourada visivel. Quando a ultima linha ja esta cheia (ex.: 3 destaques em 3 colunas), ele vira uma faixa baixa embaixo da grade. Colunas: 1 no celular, 2 de 768px a 1099px, 3 a partir de 1100px.
   - A pagina de cada imovel e uma so (`imovel.html?id=...`), montada a partir da lista. Os enderecos antigos `imovel-1/2/3.html` so redirecionam para ela.
-  - Quando a planilha "Imobiliaria - Controle" estiver pronta, a ideia e ela gerar esse mesmo arquivo.
+  - Quando a planilha "Imobiliaria - Controle" estiver pronta, a ideia e ela gerar esse mesmo arquivo. (Feito em 18/12, ver "Site puxando da planilha".)
 - **Vitrine com venda e aluguel separados (18/12):** botoes Todos, Comprar e Alugar no topo da vitrine, que filtram na hora. Cada card tem a etiqueta "Venda" ou "Aluguel", e o aluguel mostra o preco com "/mes". O filtro usa o campo `negocio` ("venda" ou "aluguel") de `dados/imoveis.js`. Links prontos: `vitrine.html?tipo=venda` e `vitrine.html?tipo=aluguel` abrem ja filtrados. Aprovado pelo Dan depois de ver uma pagina de teste.
 - **Comprar e Alugar na capa e no menu (18/12):** a capa tem os botoes "Comprar" e "Alugar" (abrem a vitrine ja filtrada) no lugar de "Ver imoveis", ao lado de "Falar no WhatsApp". No menu de todas as paginas, "Imoveis" virou "Comprar" e "Alugar". Motivo: quem chega na capa ja escolhe o que procura.
 - **Capa principal (17/12):** a capa da pergunta virou a principal (`index.html`). Titulo e texto centralizados ("centralizado fica melhor... mantem uma certa harmonia"). Logo abaixo, a secao "O que voce procura?", magra na vertical, com Comprar e Alugar em cartoes e "Falar no WhatsApp" discreto; depois os destaques. Movimento ao rolar: os blocos aparecem e crescem, e encolhem de novo ao sair da tela. Respeita quem deixa o aparelho com menos movimento. As capas de teste (centralizada e pergunta) foram apagadas; o historico do Git guarda.
@@ -48,6 +48,15 @@ Ultima atualizacao: 2026-12-18
   - **Troca dos imoveis com movimento (18/12):** quando a lista muda (pilula ou filtros), os cards que saem somem devagar e os novos aparecem no lugar, so com fade (sem subir nem encolher, decisao do Dan), e os que ficam deslizam ate o novo lugar. O deslize lateral dos que ficam ao trocar de Todos para Comprar sera discutido depois. A troca comeca quase junto com o clique e leva cerca de 0,85 s, com a mesma curva macia da pilula. Onde um card novo cai no lugar de um velho, o novo ja fica inteiro por baixo e so o velho some por cima, como uma foto passando para a outra, sem o fundo creme piscar. Onde so sobra card velho, ele some mais devagar; onde so entra card novo, ele aparece com fade.
 - **Versao dos arquivos contra cache (18/12):** o Dan via a versao antiga mesmo apertando F5, porque o navegador guardava os arquivos velhos. Agora as paginas chamam `dados/imoveis.js?v=20261218a`, `js/site.js?v=...` e `css/estilo.css?v=...`. A cada mudanca em `dados/`, `js/` ou `css/`, trocar essa versao em todas as paginas (regra tambem no `CLAUDE.md`).
 - **Teste: texto acima da foto (18/12):** a pedido da irma do Dan, `capa-texto-acima.html` (nao linkada) mostra a capa com o titulo e a frase ANTES da foto (em cima dela na pagina, nao sobrepostos). Os tres continuam juntos na primeira tela; a foto diminui para caber. O resto e igual a inicial. O Dan prefere o texto embaixo da foto (capa atual); e so para comparar.
+- **Site puxando da planilha (18/12, pedido do Dan, ainda NAO publicado):** a estrutura final ficou pronta no ramo `planilha-no-site` do GitHub (o site no ar continua igual ate o Dan aprovar).
+  - Os 8 imoveis de exemplo viraram linhas 2 a 9 da aba Imoveis, com os codigos IM-EX01 a IM-EX08, dono, telefone e endereco falsos (marcados TESTE) e uma pasta no Drive para cada um. Os imoveis reais comecam no IM-001.
+  - A aba Imoveis ganhou 5 colunas no fim: Vagas, Titulo do anuncio, Texto do anuncio, Destaque no site (Sim/Nao) e Fotos do site (a descricao de cada foto, separadas por " | ").
+  - A aba Site mostra so o que pode ser publico, por formula: ID, Venda ou aluguel, Tipo, Bairro, Quartos, Area, Preco, Vagas, Titulo, Texto, Destaque e Fotos. So entram imoveis com Status "Disponivel". Dono, telefone, endereco, pasta e observacoes nunca aparecem nela.
+  - Fotos de cada imovel no repositorio: `img/imoveis/<codigo>/`, com `capa.webp` (foto do card) e `1.webp`, `2.webp`, `3.webp` na ordem das descricoes. Caminho final de uma foto: Fotos originais (Drive) > Fotos tratadas (Drive) > WebP no repositorio.
+  - `ferramentas/gerar-dados.js` le a aba Site baixada como CSV e escreve `dados/imoveis.js`. O visual e as animacoes nao mudaram: o site le o mesmo arquivo de antes. Conferido: os 8 imoveis saem iguais aos antigos, com as mesmas fotos.
+  - Os enderecos antigos `imovel-1/2/3.html` agora levam para IM-EX01, IM-EX03 e IM-EX06.
+  - Selo EXEMPLO: aparece sozinho em todo codigo que comeca com IM-EX.
+  - Falta decidir como a aba Site chega ao site: (a) um Claude baixa a aba e atualiza o arquivo no GitHub, sem link publico da planilha; ou (b) o Dan publica so a aba Site na web e o site le direto dela. Sugestao do Claude: (a).
 - **Fotos de exemplo (17/12):** fotos gratuitas do Pexels em `img/`, em WebP, com creditos em `img/CREDITOS.md`. Trocar pelas fotos reais quando chegarem.
 
 ## 2. Hospedagem (em aberto)
@@ -81,6 +90,8 @@ Ultima atualizacao: 2026-12-18
 - [ ] Conferir se o escritorio ja tem dominio.
 - [ ] Decidir a hospedagem.
 - [ ] Ter imoveis reais na planilha (primeiro imovel de teste vem do pai do Dan).
+- [ ] Aprovar e publicar o ramo `planilha-no-site` (site lendo da planilha).
+- [ ] Apagar os 8 exemplos (linhas, pastas IM-EX e fotos) quando entrarem imoveis reais.
 
 ## 6. Ideias soltas
 
