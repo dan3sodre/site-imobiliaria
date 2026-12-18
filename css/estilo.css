@@ -319,3 +319,8 @@ img { display: block; max-width: 100%; height: auto; }
   .card-ver-todos.faixa3 .ver-todos-texto { font-size: 1.5rem; max-width: none; }
   .galeria { height: 500px; }
 }
+
+/* Pagina do imovel: o conteudo chega da planilha e aparece com um fade suave */
+.imovel.chegou { animation: chegar 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+@keyframes chegar { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .imovel.chegou { animation: none; } }

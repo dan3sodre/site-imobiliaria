@@ -3,7 +3,7 @@
 Arquivo de planejamento do site. Tudo aqui e plano, nada foi construido ainda.
 Quando o site estiver pronto, este arquivo pode ser mudado ou apagado.
 
-Ultima atualizacao: 2026-12-18
+Ultima atualizacao: 2026-12-18 (noite)
 
 ---
 
@@ -59,6 +59,12 @@ Ultima atualizacao: 2026-12-18
   - **Teste de leitura direta (18/12, Dan: "Vamos fazer um teste assim"):** criada a planilha separada "Imobiliaria - Site publico" (na pasta Imobiliaria), que puxa so a aba Site da principal por IMPORTRANGE. A pagina de teste `vitrine-planilha.html` (nao linkada, nao indexada) monta a vitrine lendo essa planilha, com o mesmo visual e o fade dos cartoes; se a planilha nao responder, mostra um aviso. As paginas oficiais nao mudaram.
     - Falta: o Dan clicar em "Permitir acesso" na planilha nova (primeira vez); depois, com o sim do Dan, abrir so ela para "qualquer pessoa com o link pode ver" e pôr a pagina de teste no ar. A planilha principal continua fechada (so o dono).
   - Falta decidir como a aba Site chega ao site: (a) um Claude baixa a aba e atualiza o arquivo no GitHub, sem link publico da planilha; ou (b) o Dan publica so a aba Site na web e o site le direto dela. Sugestao do Claude: (a).
+- **Site oficial lendo a planilha (18/12, Dan aprovou o teste: "faz tudo de forma oficial"):** a capa (destaques), a vitrine e a pagina de cada imovel leem a planilha publica "Imobiliaria - Site publico", que puxa sozinha a aba Site da principal. Cadastrou na aba Imoveis com Status "Disponivel": aparece no site sem mexer no codigo; "Destaque no site" = Sim leva para a capa.
+  - A planilha publica so pode ser vista (qualquer pessoa com o link). A principal continua so com o dono. Nome, telefone e endereco do dono nunca chegam ao site.
+  - Os cartoes aparecem com o fade de sempre quando a lista chega (menos de um segundo, em geral); a pagina do imovel aparece com fade suave.
+  - Se a planilha nao responder, o site usa a copia `dados/imoveis.js` (gerada por `ferramentas/gerar-dados.js`). Ela so precisa ser atualizada de vez em quando.
+  - Fotos continuam no repositorio, em `img/imoveis/<codigo>/` (capa.webp e 1, 2, 3...). Imovel novo: subir as fotos nessa pasta com o codigo dele.
+  - A pagina de teste `vitrine-planilha.html` foi apagada.
 - **Fotos de exemplo (17/12):** fotos gratuitas do Pexels em `img/`, em WebP, com creditos em `img/CREDITOS.md`. Trocar pelas fotos reais quando chegarem.
 
 ## 2. Hospedagem (em aberto)
@@ -92,7 +98,7 @@ Ultima atualizacao: 2026-12-18
 - [ ] Conferir se o escritorio ja tem dominio.
 - [ ] Decidir a hospedagem.
 - [ ] Ter imoveis reais na planilha (primeiro imovel de teste vem do pai do Dan).
-- [ ] Aprovar e publicar o ramo `planilha-no-site` (site lendo da planilha).
+- [x] Site lendo da planilha, no ar (18/12).
 - [ ] Apagar os 8 exemplos (linhas, pastas IM-EX e fotos) quando entrarem imoveis reais.
 
 ## 6. Ideias soltas

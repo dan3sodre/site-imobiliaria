@@ -1,8 +1,11 @@
 /* ==========================================================
-   TESTE: monta a lista de imoveis lendo a planilha publica
-   "Imobiliaria - Site publico" (so dados publicos, sem dono,
-   telefone ou endereco). Usado por vitrine-planilha.html.
-   Depois que os dados chegam, roda o resto da pagina.
+   LISTA DE IMOVEIS VINDA DA PLANILHA PUBLICA
+   ----------------------------------------------------------
+   As paginas leem a planilha "Imobiliaria - Site publico"
+   (so dados publicos, sem dono, telefone ou endereco), que
+   puxa sozinha a aba Site da planilha principal.
+   Cadastrou na aba Imoveis com Status Disponivel: aparece aqui.
+   Se a planilha nao responder, usa a copia dados/imoveis.js.
    ========================================================== */
 var PLANILHA_ID = "10Eyq65QGXJLwcT7_YszoB5nSIJKSUTMgzbhjQvtCMEs";
 var PLANILHA_URL = "https://docs.google.com/spreadsheets/d/" + PLANILHA_ID + "/gviz/tq?tqx=out:csv&headers=1&sheet=Site";
@@ -71,28 +74,45 @@ var Planilha = (function () {
     }).filter(function (im) { return im.id && im.fotos.length; });
   }
 
-  // Busca a planilha e depois roda os scripts da pagina, na ordem
+  // Busca a lista uma vez e avisa quem pediu. Sem planilha, usa a copia dados/imoveis.js.
+  var esperando = [], pronta = false;
+  function avisar() { pronta = true; esperando.splice(0).forEach(function (fn) { fn(window.IMOVEIS); }); }
+  function copiaLocal() {
+    var s = document.createElement("script");
+    s.src = "dados/imoveis.js?v=" + VERSAO;
+    s.onload = avisar;
+    s.onerror = function () { window.IMOVEIS = []; avisar(); };
+    document.head.appendChild(s);
+  }
+  var VERSAO = "20261218u";
+  fetch(PLANILHA_URL, { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function (t) {
+      var lista = imoveis(t);
+      if (!lista.length) throw new Error("vazia");
+      window.IMOVEIS = lista; avisar();
+    })
+    .catch(copiaLocal);
+  function pronto(fn) { if (pronta) fn(window.IMOVEIS); else esperando.push(fn); }
+
+  // Para paginas cujo codigo todo depende da lista: roda os scripts e depois o codigo, na ordem
   function carregar(scripts, codigoId) {
-    function rodar(i) {
-      if (i < scripts.length) {
-        var s = document.createElement("script");
-        s.src = scripts[i]; s.onload = function () { rodar(i + 1); };
-        document.body.appendChild(s);
-      } else {
-        var c = document.createElement("script");
-        c.textContent = document.getElementById(codigoId).textContent;
-        document.body.appendChild(c);
+    pronto(function () {
+      function rodar(i) {
+        if (i < scripts.length) {
+          var s = document.createElement("script");
+          s.src = scripts[i]; s.onload = function () { rodar(i + 1); };
+          document.body.appendChild(s);
+        } else {
+          var c = document.createElement("script");
+          c.textContent = document.getElementById(codigoId).textContent;
+          document.body.appendChild(c);
+        }
       }
-    }
-    fetch(PLANILHA_URL, { cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
-      .then(function (t) { window.IMOVEIS = imoveis(t); rodar(0); })
-      .catch(function () {
-        document.getElementById("lista-vitrine").innerHTML =
-          '<p class="vitrine-vazia">Não foi possível carregar os imóveis agora. Tente de novo em instantes.</p>';
-      });
+      rodar(0);
+    });
   }
 
-  return { imoveis: imoveis, carregar: carregar };
+  return { imoveis: imoveis, pronto: pronto, carregar: carregar };
 })();
 if (typeof module !== "undefined") module.exports = Planilha;

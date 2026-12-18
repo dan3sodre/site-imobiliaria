@@ -6,8 +6,8 @@
   <title>Imóveis disponíveis | Sodre Imóveis</title>
   <!-- Vitrine oficial (era a pagina de teste vitrine-1, aprovada pelo Dan em 18/12): pilula Todos/Comprar/Alugar e painel Filtrar.
        Os filtros vem de js/filtros-teste.js e css/filtros-teste.css (nomes antigos dos testes; hoje so a vitrine usa). -->
-  <link rel="stylesheet" href="css/estilo.css?v=20261218t">
-  <link rel="stylesheet" href="css/filtros-teste.css?v=20261218t">
+  <link rel="stylesheet" href="css/estilo.css?v=20261218u">
+  <link rel="stylesheet" href="css/filtros-teste.css?v=20261218u">
   <style>
     .barra1 { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: -8px 0 18px; }
     .pilula { position: relative; display: inline-grid; grid-template-columns: repeat(3, 1fr); padding: 3px; border: 1px solid var(--dourado); border-radius: 999px; background: #ffffff; }
@@ -137,10 +137,9 @@
     <div class="grade" id="lista-vitrine"></div>
   </main>
 
-  <script src="dados/imoveis.js?v=20261218t"></script>
-  <script src="js/site.js?v=20261218t"></script>
-  <script src="js/filtros-teste.js?v=20261218t"></script>
-  <script>
+  <!-- Os imoveis vem da planilha publica (js/planilha.js); o codigo da vitrine roda depois que eles chegam -->
+  <script src="js/planilha.js?v=20261218u"></script>
+  <script type="text/plain" id="codigo-vitrine">
     function abrir(sim) { document.getElementById("filtros1").classList.toggle("aberto", sim); document.body.style.overflow = sim ? "hidden" : ""; }
     document.getElementById("abrir-filtros").onclick = function () { abrir(true); };
     document.getElementById("fechar").onclick = function () { abrir(false); };
@@ -366,5 +365,6 @@
       document.getElementById("ver-resultados").textContent = "Ver " + q + (q === 1 ? " imóvel" : " imóveis");
     });
   </script>
+  <script>Planilha.carregar(["js/site.js?v=20261218u", "js/filtros-teste.js?v=20261218u"], "codigo-vitrine");</script>
 </body>
 </html>

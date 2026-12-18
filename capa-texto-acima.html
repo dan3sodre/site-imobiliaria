@@ -10,7 +10,7 @@
        depois os destaques. Movimento ao rolar: os blocos aparecem e crescem, e encolhem ao sair da tela.
        Os estilos so desta pagina ficam aqui. -->
   <script>document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="css/estilo.css?v=20261218t">
+  <link rel="stylesheet" href="css/estilo.css?v=20261218u">
   <style>
     /* ---------- Secao da pergunta ---------- */
     .pergunta { background: var(--fundo-escuro); color: var(--texto-claro); padding: 0 0 36px; }
@@ -256,16 +256,18 @@
           <h2>Imóveis em destaque</h2>
           <div class="categorias">SELECIONADOS PARA VOCÊ</div>
         </div>
-        <!-- Os cards vem de dados/imoveis.js (so os que tem destaque: true) -->
+        <!-- Os cards vem da planilha publica (so os com "Destaque no site" = Sim) -->
         <!-- O ultimo card da grade e o "Ver todos os imoveis" (montado pelo js/site.js) -->
         <div class="grade" id="lista-destaques"></div>
       </div>
     </section>
   </main>
 
-  <script src="dados/imoveis.js?v=20261218t"></script>
-  <script src="js/site.js?v=20261218t"></script>
+  <script src="js/planilha.js?v=20261218u"></script>
+  <script src="js/site.js?v=20261218u"></script>
   <script>
+    // Os destaques vem da planilha publica: montados quando a lista chega
+    Planilha.pronto(function () {
     montarGrade("lista-destaques", "destaques");
 
     // Rotulo com o total de imoveis no card "Ver todos" (aparece so na forma de quadrado)
@@ -283,6 +285,8 @@
       c.classList.add("revela");
       if (!c.classList.contains("card-ver-todos")) c.classList.add("revela-card");
       c.style.setProperty("--atraso", (n % 3) * 0.12 + "s");
+      if (window.observarRevela) window.observarRevela(c); else c.classList.add("visivel");
+    });
     });
 
     // Altura do topo (menu), para a capa caber na primeira tela junto com ele
@@ -315,6 +319,7 @@
         });
       }, { threshold: [0, 0.15], rootMargin: "0px 0px -40px 0px" });
       itens.forEach(function (el) { obs.observe(el); });
+      window.observarRevela = function (el) { obs.observe(el); };
     })();
   </script>
 </body>
