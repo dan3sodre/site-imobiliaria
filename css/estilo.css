@@ -116,24 +116,29 @@ img { display: block; max-width: 100%; height: auto; }
 .destaques .grade { padding-bottom: 0; }
 
 /* Card "Ver todos os imoveis": escuro com borda dourada, no fim da grade de destaques.
-   No celular e um card baixo no fim da lista. Em telas maiores ele ocupa
-   as vagas que sobram na ultima linha (--vagas2 e --vagas3 vem do js/site.js). */
-.card-ver-todos {
+   Usa ".grade .card-ver-todos" para vencer o estilo branco do ".card" da vitrine.
+   - Quando sobra vaga na ultima linha: e um card ao lado dos imoveis, com o
+     texto e a seta no meio (--vagas2 e --vagas3 vem do js/site.js).
+   - Quando a ultima linha ja esta cheia (classes faixa2 / faixa3): vira uma
+     faixa baixa embaixo da grade, com texto e seta na mesma linha.
+   - No celular: um card baixo no fim da lista. */
+.grade .card-ver-todos {
   display: flex;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
   gap: 14px;
-  min-height: 110px;
-  padding: 24px;
+  min-height: 96px;
+  padding: 20px 24px;
   background: var(--fundo-escuro);
   border: 1px solid var(--dourado);
   color: var(--texto-claro);
   text-align: center;
   transition: transform 0.2s, background 0.2s;
 }
-.card-ver-todos:hover { background: var(--bloco-escuro); }
-.ver-todos-texto { font-family: var(--serifada); font-size: 1.45rem; line-height: 1.25; }
-.ver-todos-seta { color: var(--dourado); font-size: 1.6rem; line-height: 1; transition: transform 0.2s; }
+.grade .card-ver-todos:hover { background: var(--bloco-escuro); }
+.ver-todos-texto { font-family: var(--serifada); font-size: 1.4rem; line-height: 1.25; }
+.ver-todos-seta { color: var(--dourado); font-size: 1.5rem; line-height: 1; transition: transform 0.2s; }
 .card-ver-todos:hover .ver-todos-seta { transform: translateX(4px); }
 
 /* ==========================================================
@@ -229,8 +234,10 @@ img { display: block; max-width: 100%; height: auto; }
   .destaques .vitrine-titulo h2 { font-size: 2.4rem; }
   .destaques .grade { padding-bottom: 0; }
   /* 2 colunas: o card "Ver todos" fecha a ultima linha */
-  .card-ver-todos { grid-column: span var(--vagas2, 1); flex-direction: column; }
+  .grade .card-ver-todos { grid-column: span var(--vagas2, 1); flex-direction: column; }
   .ver-todos-texto { font-size: 1.7rem; max-width: 240px; }
+  .grade .card-ver-todos.faixa2 { flex-direction: row; min-height: 88px; }
+  .card-ver-todos.faixa2 .ver-todos-texto { font-size: 1.5rem; max-width: none; }
 
   .imovel { padding-top: 36px; padding-bottom: 64px; }
   /* Foto grande a esquerda (2fr) e as duas pequenas empilhadas a direita (1fr) */
@@ -249,6 +256,12 @@ img { display: block; max-width: 100%; height: auto; }
   .foto-grande { aspect-ratio: 21 / 9; }
   .grade { grid-template-columns: repeat(3, 1fr); }
   /* 3 colunas: o card "Ver todos" ocupa o que sobra da ultima linha */
-  .card-ver-todos { grid-column: span var(--vagas3, 1); }
+  .grade .card-ver-todos { grid-column: span var(--vagas3, 1); flex-direction: column; min-height: 96px; }
+  .card-ver-todos .ver-todos-texto { font-size: 1.7rem; max-width: 240px; }
+  /* a faixa de 2 colunas nao vale aqui: volta a ser card ao lado */
+  .grade .card-ver-todos.faixa2 { flex-direction: column; min-height: 96px; }
+  .card-ver-todos.faixa2 .ver-todos-texto { font-size: 1.7rem; max-width: 240px; }
+  .grade .card-ver-todos.faixa3 { flex-direction: row; min-height: 88px; }
+  .card-ver-todos.faixa3 .ver-todos-texto { font-size: 1.5rem; max-width: none; }
   .galeria { height: 500px; }
 }

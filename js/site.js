@@ -56,8 +56,10 @@ function montarGrade(idElemento, filtro) {
     var n = lista.length;
     var sobra2 = 2 - (n % 2); // vagas livres na ultima linha com 2 colunas
     var sobra3 = 3 - (n % 3); // vagas livres na ultima linha com 3 colunas
+    // Quando a ultima linha ja esta cheia, o card vira uma faixa baixa embaixo da grade
+    var classes = "card card-ver-todos" + (sobra2 === 2 ? " faixa2" : "") + (sobra3 === 3 ? " faixa3" : "");
     html +=
-      '<a href="vitrine.html" class="card card-ver-todos" style="--vagas2:' + sobra2 + ";--vagas3:" + sobra3 + '">' +
+      '<a href="vitrine.html" class="' + classes + '" style="--vagas2:' + sobra2 + ";--vagas3:" + sobra3 + '">' +
         '<span class="ver-todos-texto">Ver todos os imóveis</span>' +
         '<span class="ver-todos-seta" aria-hidden="true">→</span>' +
       "</a>";

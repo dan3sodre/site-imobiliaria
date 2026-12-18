@@ -25,6 +25,7 @@ Ultima atualizacao: 2026-12-17
   - Todos os imoveis ficam num arquivo so: `dados/imoveis.js`. A vitrine mostra todos; a inicial mostra so os que tem `destaque: true`.
   - Para trocar um destaque: mudar `true`/`false` nesse arquivo.
   - **Card "Ver todos os imoveis" (17/12):** o botao que ficava embaixo da secao virou o ultimo card da grade. Os cards de imovel ficam todos do mesmo tamanho, e o card "Ver todos" (escuro, borda dourada, seta) ocupa as vagas que sobram na ultima linha, levando para a vitrine. Assim a grade nunca fica com buraco, com qualquer numero de destaques. No celular ele aparece no fim da lista.
+    - Ajuste (18/12): texto e seta no meio do card, borda dourada visivel. Quando a ultima linha ja esta cheia (ex.: 3 destaques em 3 colunas), ele vira uma faixa baixa embaixo da grade. Colunas: 1 no celular, 2 de 768px a 1099px, 3 a partir de 1100px.
   - A pagina de cada imovel e uma so (`imovel.html?id=...`), montada a partir da lista. Os enderecos antigos `imovel-1/2/3.html` so redirecionam para ela.
   - Quando a planilha "Imobiliaria - Controle" estiver pronta, a ideia e ela gerar esse mesmo arquivo.
 - **Fotos de exemplo (17/12):** fotos gratuitas do Pexels em `img/`, em WebP, com creditos em `img/CREDITOS.md`. Trocar pelas fotos reais quando chegarem.
