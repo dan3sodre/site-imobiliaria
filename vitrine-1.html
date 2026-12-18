@@ -6,13 +6,13 @@
   <title>Imóveis disponíveis (teste 1) | Sodre Imóveis</title>
   <meta name="robots" content="noindex">
   <!-- PAGINA DE TESTE 1: pilula Todos/Comprar/Alugar e painel Filtrar. Nao esta linkada no site. -->
-  <link rel="stylesheet" href="css/estilo.css?v=20261218d">
-  <link rel="stylesheet" href="css/filtros-teste.css?v=20261218d">
+  <link rel="stylesheet" href="css/estilo.css?v=20261218e">
+  <link rel="stylesheet" href="css/filtros-teste.css?v=20261218e">
   <style>
     .barra1 { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: -8px 0 18px; }
     .pilula { position: relative; display: inline-grid; grid-template-columns: repeat(3, 1fr); padding: 3px; border: 1px solid var(--dourado); border-radius: 999px; background: #ffffff; }
     .pilula .opcao-chip { position: relative; z-index: 1; min-height: 36px; padding: 6px 16px; border: 0; background: transparent; border-radius: 999px;
-      font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--texto-corrido); transition: color 0.25s; }
+      font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--texto-corrido); transition: color 0.5s cubic-bezier(0.65, 0, 0.35, 1); }
     .pilula .opcao-chip.marcada { background: transparent; color: var(--fundo-escuro); }
     /* destaque dourado que desliza por baixo da opcao escolhida */
     /* as tres opcoes tem a mesma largura, entao o destaque so anda para o lado (transform), o que a placa de video faz sozinha, sem travar */
@@ -20,7 +20,8 @@
       background: var(--dourado); transform: translate3d(0, 0, 0); will-change: transform; backface-visibility: hidden; }
     .pilula[data-i="1"] .pilula-luz { transform: translate3d(100%, 0, 0); }
     .pilula[data-i="2"] .pilula-luz { transform: translate3d(200%, 0, 0); }
-    .pilula-luz.pronta { transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1); }
+    /* deslize lento e macio, como um rio: sai devagar, anda e chega devagar */
+    .pilula-luz.pronta { transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1); }
     /* pilula de duas opcoes (Comprar | Alugar) dentro do Preco */
     .pilula.duas { grid-template-columns: repeat(2, 1fr); min-width: 230px; margin-bottom: 18px; }
     .pilula.duas .pilula-luz { width: calc((100% - 6px) / 2); }
@@ -135,9 +136,9 @@
     <div class="grade" id="lista-vitrine"></div>
   </main>
 
-  <script src="dados/imoveis.js?v=20261218d"></script>
-  <script src="js/site.js?v=20261218d"></script>
-  <script src="js/filtros-teste.js?v=20261218d"></script>
+  <script src="dados/imoveis.js?v=20261218e"></script>
+  <script src="js/site.js?v=20261218e"></script>
+  <script src="js/filtros-teste.js?v=20261218e"></script>
   <script>
     function abrir(sim) { document.getElementById("filtros1").classList.toggle("aberto", sim); document.body.style.overflow = sim ? "hidden" : ""; }
     document.getElementById("abrir-filtros").onclick = function () { abrir(true); };
