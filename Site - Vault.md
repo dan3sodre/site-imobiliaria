@@ -29,6 +29,7 @@ Ultima atualizacao: 2026-12-18
   - A pagina de cada imovel e uma so (`imovel.html?id=...`), montada a partir da lista. Os enderecos antigos `imovel-1/2/3.html` so redirecionam para ela.
   - Quando a planilha "Imobiliaria - Controle" estiver pronta, a ideia e ela gerar esse mesmo arquivo.
 - **Vitrine com venda e aluguel separados (18/12):** botoes Todos, Comprar e Alugar no topo da vitrine, que filtram na hora. Cada card tem a etiqueta "Venda" ou "Aluguel", e o aluguel mostra o preco com "/mes". O filtro usa o campo `negocio` ("venda" ou "aluguel") de `dados/imoveis.js`. Links prontos: `vitrine.html?tipo=venda` e `vitrine.html?tipo=aluguel` abrem ja filtrados. Aprovado pelo Dan depois de ver uma pagina de teste.
+- **Comprar e Alugar na capa e no menu (18/12):** a capa tem os botoes "Comprar" e "Alugar" (abrem a vitrine ja filtrada) no lugar de "Ver imoveis", ao lado de "Falar no WhatsApp". No menu de todas as paginas, "Imoveis" virou "Comprar" e "Alugar". Motivo: quem chega na capa ja escolhe o que procura.
 - **Fotos de exemplo (17/12):** fotos gratuitas do Pexels em `img/`, em WebP, com creditos em `img/CREDITOS.md`. Trocar pelas fotos reais quando chegarem.
 
 ## 2. Hospedagem (em aberto)
