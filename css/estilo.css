@@ -158,6 +158,9 @@ img { display: block; max-width: 100%; height: auto; }
 .ver-todos-texto { font-family: var(--serifada); font-size: 1.4rem; line-height: 1.25; }
 .ver-todos-seta { color: var(--dourado); font-size: 1.5rem; line-height: 1; transition: transform 0.2s; }
 .card-ver-todos:hover .ver-todos-seta { transform: translateX(4px); }
+/* A seta e desenhada (SVG), assim fica no centro exato da bolinha.
+   O traco (stroke-width) deixa ela um pouco mais grossa que um caractere. */
+.ver-todos-seta svg { display: block; width: 1em; height: 1em; stroke-width: 2.2; }
 
 /* ==========================================================
    Vitrine

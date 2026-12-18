@@ -10,7 +10,7 @@
        depois os destaques. Movimento ao rolar: os blocos aparecem e crescem, e encolhem ao sair da tela.
        Os estilos so desta pagina ficam aqui. -->
   <script>document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="css/estilo.css?v=20261218l">
+  <link rel="stylesheet" href="css/estilo.css?v=20261218m">
   <style>
     /* ---------- Secao da pergunta ---------- */
     .pergunta { background: var(--fundo-escuro); color: var(--texto-claro); padding: 0 0 36px; }
@@ -79,11 +79,11 @@
        So quando ele fica ao lado dos imoveis (sobra vaga na ultima linha).
        Menor que os cards, centralizado na vaga, em creme e branco com moldura
        dourada fina e a seta num circulo escuro. A forma de faixa (embaixo) fica igual. */
-    .ver-todos-rotulo { display: none; color: var(--texto-apagado); font-size: 0.7rem; letter-spacing: 0.22em; }
+    .ver-todos-rotulo { display: none; color: var(--texto-apagado); font-size: 0.8rem; letter-spacing: 0.22em; }
     @media (min-width: 768px) and (max-width: 1099px) {
       .grade .card-ver-todos:not(.faixa2) {
         justify-self: center; align-self: center;
-        width: 62%; height: 62%; min-height: 190px; /* 62% do cartao vizinho (proporcao aurea) */
+        width: 62%; height: 62%; min-height: 210px; /* 62% do cartao vizinho (proporcao aurea) */
         flex-direction: column; gap: 10px; padding: 22px 18px;
         background: linear-gradient(180deg, #ffffff 0%, var(--fundo-vitrine) 100%);
         border: 1px solid var(--borda); border-radius: 8px;
@@ -99,19 +99,20 @@
       .grade .card-ver-todos:not(.faixa2):hover { background: linear-gradient(180deg, #ffffff 0%, #efe8dc 100%); }
       .grade .card-ver-todos:not(.faixa2):hover::before { border-color: var(--dourado); inset: 6px; }
       .card-ver-todos:not(.faixa2) .ver-todos-rotulo { display: block; }
-      .card-ver-todos:not(.faixa2) .ver-todos-texto { font-size: 1.3rem; max-width: 170px; color: var(--fundo-escuro); }
+      .card-ver-todos:not(.faixa2) .ver-todos-texto { font-size: 1.65rem; max-width: 220px; color: var(--fundo-escuro); }
       .card-ver-todos:not(.faixa2) .ver-todos-seta {
         display: inline-flex; align-items: center; justify-content: center;
-        width: 42px; height: 42px; margin-top: 4px; border-radius: 50%;
-        background: var(--fundo-escuro); color: var(--dourado); font-size: 1.1rem;
+        width: 46px; height: 46px; margin-top: 4px; border-radius: 50%;
+        background: var(--fundo-escuro); color: var(--dourado); font-size: 20px; /* tamanho da seta */
         transition: background 0.3s, color 0.3s, transform 0.3s;
       }
       .card-ver-todos:not(.faixa2):hover .ver-todos-seta { background: var(--dourado); color: var(--fundo-escuro); transform: translateX(4px); }
+      .card-ver-todos:not(.faixa2):hover .ver-todos-seta svg { stroke-width: 2.5; }
     }
     @media (min-width: 1100px) {
       .grade .card-ver-todos:not(.faixa3) {
         justify-self: center; align-self: center;
-        width: 62%; height: 62%; min-height: 190px; /* 62% do cartao vizinho (proporcao aurea) */
+        width: 62%; height: 62%; min-height: 210px; /* 62% do cartao vizinho (proporcao aurea) */
         flex-direction: column; gap: 10px; padding: 22px 18px;
         background: linear-gradient(180deg, #ffffff 0%, var(--fundo-vitrine) 100%);
         border: 1px solid var(--borda); border-radius: 8px;
@@ -127,14 +128,15 @@
       .grade .card-ver-todos:not(.faixa3):hover { background: linear-gradient(180deg, #ffffff 0%, #efe8dc 100%); }
       .grade .card-ver-todos:not(.faixa3):hover::before { border-color: var(--dourado); inset: 6px; }
       .card-ver-todos:not(.faixa3) .ver-todos-rotulo { display: block; }
-      .card-ver-todos:not(.faixa3) .ver-todos-texto { font-size: 1.3rem; max-width: 170px; color: var(--fundo-escuro); }
+      .card-ver-todos:not(.faixa3) .ver-todos-texto { font-size: 1.65rem; max-width: 220px; color: var(--fundo-escuro); }
       .card-ver-todos:not(.faixa3) .ver-todos-seta {
         display: inline-flex; align-items: center; justify-content: center;
-        width: 42px; height: 42px; margin-top: 4px; border-radius: 50%;
-        background: var(--fundo-escuro); color: var(--dourado); font-size: 1.1rem;
+        width: 46px; height: 46px; margin-top: 4px; border-radius: 50%;
+        background: var(--fundo-escuro); color: var(--dourado); font-size: 20px; /* tamanho da seta */
         transition: background 0.3s, color 0.3s, transform 0.3s;
       }
       .card-ver-todos:not(.faixa3):hover .ver-todos-seta { background: var(--dourado); color: var(--fundo-escuro); transform: translateX(4px); }
+      .card-ver-todos:not(.faixa3):hover .ver-todos-seta svg { stroke-width: 2.5; }
     }
 
     /* ---------- Movimento: aparece e cresce ao rolar ----------
@@ -218,8 +220,8 @@
     </section>
   </main>
 
-  <script src="dados/imoveis.js?v=20261218l"></script>
-  <script src="js/site.js?v=20261218l"></script>
+  <script src="dados/imoveis.js?v=20261218m"></script>
+  <script src="js/site.js?v=20261218m"></script>
   <script>
     montarGrade("lista-destaques", "destaques");
 
