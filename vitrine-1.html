@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Imóveis disponíveis (teste 1) | Sodre Imóveis</title>
+  <meta name="robots" content="noindex">
+  <!-- PAGINA DE TESTE 1: pilula Todos/Comprar/Alugar e painel Filtrar. Nao esta linkada no site. -->
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/filtros-teste.css">
+  <style>
+    .barra1 { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: -8px 0 18px; }
+    .pilula { display: inline-flex; padding: 3px; border: 1px solid var(--dourado); border-radius: 999px; background: #ffffff; }
+    .pilula .opcao-chip { min-height: 36px; padding: 6px 16px; border: 0; background: transparent; border-radius: 999px;
+      font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--texto-corrido); }
+    .pilula .opcao-chip.marcada { background: var(--dourado); color: var(--fundo-escuro); }
+    .botao-filtrar { display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; cursor: pointer; padding: 8px 4px;
+      font-family: var(--sem-serifa); font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fundo-escuro); }
+    .botao-filtrar:hover { color: var(--preco); }
+    .botao-filtrar .numero { display: none; min-width: 20px; height: 20px; border-radius: 999px; background: var(--fundo-escuro); color: var(--dourado);
+      font-size: 0.7rem; letter-spacing: 0; align-items: center; justify-content: center; padding: 0 6px; }
+    .botao-filtrar .numero.tem { display: inline-flex; }
+
+    .veu { position: fixed; inset: 0; background: rgba(28, 27, 25, 0.45); opacity: 0; pointer-events: none; transition: opacity 0.3s; z-index: 20; }
+    .painel { position: fixed; left: 0; right: 0; bottom: 0; max-height: 86vh; display: flex; flex-direction: column;
+      background: var(--fundo-vitrine); border-radius: 16px 16px 0 0; transform: translateY(100%); transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); z-index: 21; }
+    .aberto .veu { opacity: 1; pointer-events: auto; }
+    .aberto .painel { transform: none; }
+    .painel-topo { display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; border-bottom: 1px solid var(--borda); }
+    .painel-topo h2 { font-size: 1.5rem; color: var(--fundo-escuro); }
+    .fechar { background: none; border: 0; font-size: 1.6rem; line-height: 1; cursor: pointer; color: var(--texto-apagado); padding: 4px 8px; }
+    .painel-corpo { overflow-y: auto; padding: 8px 22px 20px; }
+    .grupo { padding: 16px 0; border-bottom: 1px solid var(--borda); }
+    .grupo h3 { font-family: var(--sem-serifa); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--preco); font-weight: 500; margin-bottom: 12px; }
+    details.mais summary { cursor: pointer; list-style: none; padding: 16px 0; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--fundo-escuro); }
+    details.mais summary::-webkit-details-marker { display: none; }
+    details.mais summary::after { content: " +"; color: var(--dourado); }
+    details.mais[open] summary::after { content: " −"; }
+    details.mais .grupo:last-child { border-bottom: 0; }
+    .painel-rodape { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 22px; border-top: 1px solid var(--borda); background: #ffffff; }
+    .ver-resultados { min-height: 46px; padding: 12px 22px; border: 1px solid var(--dourado); border-radius: 2px; background: var(--dourado); color: var(--fundo-escuro);
+      font-family: var(--sem-serifa); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; }
+    .ver-resultados:hover { opacity: 0.88; }
+
+    @media (min-width: 768px) {
+      .painel { top: 0; left: auto; width: 420px; max-height: none; border-radius: 0; transform: translateX(100%); }
+    }
+  </style>
+</head>
+<body class="pagina-vitrine">
+
+  <header class="topo">
+    <div class="container">
+      <a href="index.html" class="marca">SODRE IMÓVEIS</a>
+      <nav class="menu">
+        <a href="vitrine.html?tipo=venda">Comprar</a><span class="ponto">·</span>
+        <a href="vitrine.html?tipo=aluguel">Alugar</a><span class="ponto">·</span>
+        <a href="index.html">Sobre</a><span class="ponto">·</span>
+        <a href="https://wa.me/5500000000000?text=Ol%C3%A1%21%20Vim%20pelo%20site." target="_blank" rel="noopener">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="vitrine-titulo">
+      <h1>Imóveis disponíveis</h1>
+      <div class="categorias">VENDA · ALUGUEL · TERRENOS</div>
+    </div>
+    <div class="barra1">
+      <div class="pilula" id="pilula" role="group" aria-label="Comprar ou alugar"></div>
+      <button type="button" class="botao-filtrar" id="abrir-filtros"><svg class="icone-filtro" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Filtrar <span class="numero" id="numero-filtros"></span></button>
+    </div>
+    <div id="filtros1">
+      <div class="veu" id="veu"></div>
+      <aside class="painel" aria-label="Filtros">
+        <div class="painel-topo"><h2>Filtros</h2><button type="button" class="fechar" id="fechar" aria-label="Fechar">×</button></div>
+        <div class="painel-corpo">
+          <div class="grupo"><h3>Preço</h3><div id="g-faixa"></div></div>
+          <div class="grupo"><h3>Bairro</h3><div id="g-bairro"></div></div>
+          <details class="mais">
+            <summary>Mais filtros</summary>
+            <div class="grupo"><h3>Quartos</h3><div id="g-quartos"></div></div>
+            <div class="grupo"><h3>Vagas</h3><div id="g-vagas"></div></div>
+            <div class="grupo"><h3>Área</h3><div id="g-area"></div></div>
+            <div class="grupo"><h3>Tipo</h3><div id="g-tipo"></div></div>
+          </details>
+        </div>
+        <div class="painel-rodape">
+          <button type="button" class="limpar-link" data-limpar="1">Limpar</button>
+          <button type="button" class="ver-resultados" id="ver-resultados">Ver resultados</button>
+        </div>
+      </aside>
+    </div>
+    <div class="resultado-linha"><div class="ativos" id="ativos"></div><span class="contagem" id="contagem"></span></div>
+    <div class="grade" id="lista-vitrine"></div>
+  </main>
+
+  <script src="dados/imoveis.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/filtros-teste.js"></script>
+  <script>
+    function abrir(sim) { document.getElementById("filtros1").classList.toggle("aberto", sim); document.body.style.overflow = sim ? "hidden" : ""; }
+    document.getElementById("abrir-filtros").onclick = function () { abrir(true); };
+    document.getElementById("fechar").onclick = function () { abrir(false); };
+    document.getElementById("veu").onclick = function () { abrir(false); };
+    document.getElementById("ver-resultados").onclick = function () { abrir(false); };
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") abrir(false); });
+
+    Filtros.iniciar(function () {
+      document.getElementById("pilula").innerHTML = Filtros.htmlOpcoes("negocio");
+      ["faixa", "bairro", "quartos", "vagas", "area", "tipo"].forEach(function (g) { document.getElementById("g-" + g).innerHTML = Filtros.htmlOpcoes(g); });
+      document.getElementById("ativos").innerHTML = Filtros.htmlAtivos();
+      var t = Filtros.total(), n = document.getElementById("numero-filtros");
+      n.textContent = t; n.classList.toggle("tem", t > 0);
+      var q = Filtros.lista().length;
+      document.getElementById("ver-resultados").textContent = "Ver " + q + (q === 1 ? " imóvel" : " imóveis");
+    });
+  </script>
+</body>
+</html>

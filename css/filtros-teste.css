@@ -1,0 +1,41 @@
+/* ==========================================================
+   TESTE: pecas comuns das tres vitrines de teste (vitrine-1, 2 e 3).
+   Nao e usado pelas paginas de verdade.
+   ========================================================== */
+
+/* Etiquetas tocaveis das opcoes (bairro, preco, quartos...) */
+.opcoes-linha { display: flex; flex-wrap: wrap; gap: 8px; }
+.opcoes-subtitulo { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--texto-apagado); margin: 12px 0 8px; }
+.opcoes-subtitulo:first-child { margin-top: 0; }
+.opcao-chip {
+  min-height: 40px; padding: 8px 16px; border-radius: 999px;
+  border: 1px solid var(--borda); background: #ffffff; color: var(--texto-corrido);
+  font-family: var(--sem-serifa); font-size: 0.88rem; cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.opcao-chip:hover { border-color: var(--dourado); }
+.opcao-chip.marcada { background: var(--fundo-escuro); border-color: var(--fundo-escuro); color: var(--texto-claro); }
+
+/* Filtros ativos, com x para tirar */
+.ativos { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 0; }
+.ativos:empty { display: none; }
+.ativo-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 10px 5px 12px; border-radius: 999px;
+  border: 1px solid var(--dourado); background: rgba(184, 155, 106, 0.12); color: var(--fundo-escuro);
+  font-family: var(--sem-serifa); font-size: 0.8rem; cursor: pointer;
+}
+.ativo-chip span { color: var(--preco); font-size: 1rem; line-height: 1; }
+.ativo-chip:hover { background: rgba(184, 155, 106, 0.25); }
+.limpar-link {
+  background: none; border: 0; padding: 4px 2px; cursor: pointer;
+  font-family: var(--sem-serifa); font-size: 0.82rem; color: var(--preco); text-decoration: underline; text-underline-offset: 3px;
+}
+
+.contagem { font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--texto-apagado); }
+.vitrine-vazia { grid-column: 1 / -1; text-align: center; color: var(--texto-apagado); padding: 40px 0; }
+
+/* Linha com os filtros ativos e a contagem, logo acima dos cards */
+.resultado-linha { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin: 0 0 20px; min-height: 24px; }
+
+.icone-filtro { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; }

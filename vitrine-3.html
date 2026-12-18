@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Imóveis disponíveis (teste 3) | Sodre Imóveis</title>
+  <meta name="robots" content="noindex">
+  <!-- PAGINA DE TESTE 3: abas com sublinhado dourado e etiquetas com menus. Nao esta linkada no site. -->
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/filtros-teste.css">
+  <style>
+    .abas { display: flex; justify-content: center; gap: 28px; margin: -14px 0 20px; border-bottom: 1px solid var(--borda); }
+    .abas .opcao-chip { min-height: 44px; padding: 10px 2px; border: 0; border-radius: 0; background: transparent; position: relative;
+      font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--texto-apagado); }
+    .abas .opcao-chip:hover { color: var(--fundo-escuro); }
+    .abas .opcao-chip.marcada { background: transparent; color: var(--fundo-escuro); }
+    .abas .opcao-chip::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--dourado); transform: scaleX(0); transition: transform 0.25s; }
+    .abas .opcao-chip.marcada::after { transform: scaleX(1); }
+
+    .menus { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 8px; margin: 0 -20px 0; padding-left: 20px; padding-right: 20px; scrollbar-width: none; }
+    .menus::-webkit-scrollbar { display: none; }
+    .menu-chip { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 7px 14px; border-radius: 999px; cursor: pointer;
+      border: 1px solid var(--borda); background: transparent; color: var(--texto-corrido); font-family: var(--sem-serifa); font-size: 0.85rem; white-space: nowrap; }
+    .menu-chip:hover { border-color: var(--dourado); }
+    .menu-chip .seta { color: var(--dourado); font-size: 0.7rem; transition: transform 0.2s; }
+    .menu-chip.com-valor { background: var(--fundo-escuro); border-color: var(--fundo-escuro); color: var(--texto-claro); }
+    .menu-chip.aberto { border-color: var(--dourado); }
+    .menu-chip.aberto .seta { transform: rotate(180deg); }
+    .gaveta { display: none; margin: 6px 0 18px; padding: 16px 18px; background: #ffffff; border: 1px solid var(--borda); border-radius: 10px; }
+    .gaveta.aberta { display: block; }
+    .gaveta-titulo { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--preco); margin: 14px 0 8px; }
+    .gaveta-titulo:first-child { margin-top: 0; }
+    .gaveta-rodape { display: flex; justify-content: flex-end; margin-top: 12px; }
+    .pronto { background: none; border: 0; cursor: pointer; font-family: var(--sem-serifa); font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fundo-escuro); padding: 6px 2px; border-bottom: 1px solid var(--dourado); }
+
+    @media (min-width: 768px) {
+      .menus { justify-content: center; overflow: visible; flex-wrap: wrap; margin: 0; padding: 2px 0 8px; }
+      .gaveta { max-width: 640px; margin-left: auto; margin-right: auto; }
+    }
+  </style>
+</head>
+<body class="pagina-vitrine">
+
+  <header class="topo">
+    <div class="container">
+      <a href="index.html" class="marca">SODRE IMÓVEIS</a>
+      <nav class="menu">
+        <a href="vitrine.html?tipo=venda">Comprar</a><span class="ponto">·</span>
+        <a href="vitrine.html?tipo=aluguel">Alugar</a><span class="ponto">·</span>
+        <a href="index.html">Sobre</a><span class="ponto">·</span>
+        <a href="https://wa.me/5500000000000?text=Ol%C3%A1%21%20Vim%20pelo%20site." target="_blank" rel="noopener">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="vitrine-titulo">
+      <h1>Imóveis disponíveis</h1>
+      <div class="categorias">VENDA · ALUGUEL · TERRENOS</div>
+    </div>
+    <div class="abas" id="abas" role="group" aria-label="Comprar ou alugar"></div>
+    <div class="menus" id="menus">
+      <button type="button" class="menu-chip" data-menu="faixa"><span class="texto">Preço</span><span class="seta">▾</span></button>
+      <button type="button" class="menu-chip" data-menu="bairro"><span class="texto">Bairro</span><span class="seta">▾</span></button>
+      <button type="button" class="menu-chip" data-menu="quartos"><span class="texto">Quartos</span><span class="seta">▾</span></button>
+      <button type="button" class="menu-chip" data-menu="mais"><span class="texto">Mais</span><span class="seta">▾</span></button>
+    </div>
+    <div class="gaveta" id="gaveta"></div>
+    <div class="resultado-linha"><div class="ativos" id="ativos"></div><span class="contagem" id="contagem"></span></div>
+    <div class="grade" id="lista-vitrine"></div>
+  </main>
+
+  <script src="dados/imoveis.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/filtros-teste.js"></script>
+  <script>
+    var aberto = null;
+    var nomes = { faixa: "Preço", bairro: "Bairro", quartos: "Quartos", mais: "Mais" };
+    function conteudo(m) {
+      if (m === "mais") {
+        return '<div class="gaveta-titulo">Vagas</div>' + Filtros.htmlOpcoes("vagas") +
+               '<div class="gaveta-titulo">Área</div>' + Filtros.htmlOpcoes("area") +
+               '<div class="gaveta-titulo">Tipo</div>' + Filtros.htmlOpcoes("tipo");
+      }
+      return '<div class="gaveta-titulo">' + nomes[m] + "</div>" + Filtros.htmlOpcoes(m);
+    }
+    function desenharGaveta() {
+      var g = document.getElementById("gaveta");
+      g.classList.toggle("aberta", !!aberto);
+      g.innerHTML = aberto ? conteudo(aberto) + '<div class="gaveta-rodape"><button type="button" class="pronto" id="pronto">Pronto</button></div>' : "";
+      var p = document.getElementById("pronto");
+      if (p) p.onclick = function () { aberto = null; desenharGaveta(); desenharMenus(); };
+    }
+    function desenharMenus() {
+      document.querySelectorAll(".menu-chip").forEach(function (b) {
+        var m = b.getAttribute("data-menu");
+        var r = m === "mais" ? [Filtros.resumo("vagas"), Filtros.resumo("area"), Filtros.resumo("tipo")].filter(Boolean).join(", ") : Filtros.resumo(m);
+        b.querySelector(".texto").textContent = r || nomes[m];
+        b.classList.toggle("com-valor", !!r);
+        b.classList.toggle("aberto", aberto === m);
+        b.setAttribute("aria-expanded", aberto === m ? "true" : "false");
+      });
+    }
+    document.querySelectorAll(".menu-chip").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var m = b.getAttribute("data-menu");
+        aberto = aberto === m ? null : m;
+        desenharGaveta(); desenharMenus();
+      });
+    });
+
+    Filtros.iniciar(function () {
+      document.getElementById("abas").innerHTML = Filtros.htmlOpcoes("negocio");
+      desenharMenus();
+      if (aberto) desenharGaveta();
+      document.getElementById("ativos").innerHTML = Filtros.htmlAtivos();
+    });
+  </script>
+</body>
+</html>
