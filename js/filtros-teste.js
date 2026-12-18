@@ -1,5 +1,5 @@
 /* ==========================================================
-   TESTE: base dos filtros da vitrine (usada por vitrine-1, 2 e 3).
+   TESTE: base dos filtros da vitrine (usada pela vitrine oficial, vitrine.html, e pelos testes vitrine-2 e 3).
    Nao e usada pelas paginas de verdade.
    Filtra a lista de dados/imoveis.js por: negocio (comprar/alugar),
    faixa de preco, bairro, quartos, vagas, area minima e tipo.
@@ -23,7 +23,7 @@ var Filtros = (function () {
     { valor: 250, nome: "250 m² ou mais" }
   ];
 
-  // Faixa livre de preco (controle deslizante da vitrine-1): limites da barra e passo de cada "clique"
+  // Faixa livre de preco (controle deslizante da vitrine.html): limites da barra e passo de cada "clique"
   var PRECO_BARRA = {
     venda: { max: 2000000, passo: 10000, marca: 250000 },
     aluguel: { max: 5000, passo: 100, marca: 500 }
@@ -154,7 +154,7 @@ var Filtros = (function () {
     var html = l.length
       ? l.map(cardVitrine).join("")
       : '<p class="vitrine-vazia">Nenhum imóvel com esses filtros. <button type="button" class="limpar-link" onclick="Filtros.limparTudo()">Limpar filtros</button></p>';
-    // uma pagina pode trocar o jeito de desenhar (ex.: com animacao na vitrine-1)
+    // uma pagina pode trocar o jeito de desenhar (ex.: com animacao na vitrine.html)
     if (desenhador) desenhador(el, html); else el.innerHTML = html;
     var c = document.getElementById("contagem");
     if (c) c.textContent = l.length + (l.length === 1 ? " imóvel" : " imóveis");
