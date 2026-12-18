@@ -1,5 +1,5 @@
 /* ==========================================================
-   TESTE: base dos filtros da vitrine (usada pela vitrine oficial, vitrine.html, e pelos testes vitrine-2 e 3).
+   TESTE: base dos filtros da vitrine (usada pela vitrine oficial, vitrine.html).
    Nao e usada pelas paginas de verdade.
    Filtra a lista de dados/imoveis.js por: negocio (comprar/alugar),
    faixa de preco, bairro, quartos, vagas, area minima e tipo.
