@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta name="robots" content="noindex">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Imóveis disponíveis | Sodre Imóveis</title>
+  <!-- Vitrine oficial (era a pagina de teste vitrine-1, aprovada pelo Dan em 18/12): pilula Todos/Comprar/Alugar e painel Filtrar.
+       Os filtros vem de js/filtros-teste.js e css/filtros-teste.css (nomes antigos dos testes; hoje so a vitrine usa). -->
+  <link rel="stylesheet" href="css/estilo.css?v=20261218t">
+  <link rel="stylesheet" href="css/filtros-teste.css?v=20261218t">
+  <style>
+    .barra1 { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: -8px 0 18px; }
+    .pilula { position: relative; display: inline-grid; grid-template-columns: repeat(3, 1fr); padding: 3px; border: 1px solid var(--dourado); border-radius: 999px; background: #ffffff; }
+    .pilula .opcao-chip { position: relative; z-index: 1; min-height: 36px; padding: 6px 16px; border: 0; background: transparent; border-radius: 999px;
+      font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--texto-corrido); transition: none; }
+    .pilula .opcao-chip.marcada, .pilula .opcao-chip:hover { background: transparent; color: var(--fundo-escuro); }
+    /* destaque dourado que desliza por baixo da opcao escolhida */
+    /* as tres opcoes tem a mesma largura, entao o destaque so anda para o lado (transform), o que a placa de video faz sozinha, sem travar */
+    .pilula-luz { position: absolute; z-index: 0; top: 3px; bottom: 3px; left: 3px; width: calc((100% - 6px) / 3); border-radius: 999px;
+      background: var(--dourado); transform: translate3d(0, 0, 0); will-change: transform; backface-visibility: hidden; contain: strict; pointer-events: none; }
+    .pilula[data-i="1"] .pilula-luz { transform: translate3d(100%, 0, 0); }
+    .pilula[data-i="2"] .pilula-luz { transform: translate3d(200%, 0, 0); }
+    /* deslize lento e macio, como um rio: sai devagar, anda e chega devagar */
+    .pilula-luz.pronta { transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1); }
+    /* pilula de duas opcoes (Comprar | Alugar) dentro do Preco */
+    .pilula.duas { grid-template-columns: repeat(2, 1fr); min-width: 230px; margin-bottom: 18px; }
+    .pilula.duas .pilula-luz { width: calc((100% - 6px) / 2); }
+
+    /* Preco: barra com dois pinos + campos para digitar */
+    .preco-bloco[hidden] { display: none; }
+    .deslizante { position: relative; height: 28px; margin: 4px 0 2px; }
+    .trilho { position: absolute; left: 11px; right: 11px; top: 13px; height: 2px; background: var(--borda); border-radius: 2px; }
+    .trilho-cheio { position: absolute; top: 0; bottom: 0; background: var(--dourado); border-radius: 2px; }
+    .marcas { position: absolute; left: 11px; right: 11px; top: 19px; height: 5px; }
+    .marcas span { position: absolute; top: 0; width: 1px; height: 5px; background: var(--borda); }
+    .pino { -webkit-appearance: none; appearance: none; position: absolute; left: 0; top: 0; width: 100%; height: 28px; margin: 0;
+      background: none; pointer-events: none; outline: none; }
+    .pino::-webkit-slider-runnable-track { height: 2px; background: transparent; border: 0; }
+    .pino::-moz-range-track { height: 2px; background: transparent; border: 0; }
+    .pino::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; pointer-events: auto; margin-top: -10px;
+      width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--dourado); cursor: grab;
+      background: radial-gradient(circle, var(--dourado) 0 3px, #ffffff 3.5px); box-shadow: 0 1px 5px rgba(28, 27, 25, 0.18); transition: box-shadow 0.2s, transform 0.2s; }
+    .pino::-moz-range-thumb { pointer-events: auto; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--dourado); cursor: grab;
+      background: radial-gradient(circle, var(--dourado) 0 3px, #ffffff 3.5px); box-shadow: 0 1px 5px rgba(28, 27, 25, 0.18); }
+    .pino:active::-webkit-slider-thumb { cursor: grabbing; transform: scale(1.12); }
+    .pino:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgba(184, 155, 106, 0.28); }
+    .pino:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 5px rgba(184, 155, 106, 0.28); }
+    .preco-pontas { display: flex; justify-content: space-between; font-size: 0.7rem; letter-spacing: 0.08em; color: var(--texto-apagado); padding: 2px 2px 0; }
+    .preco-campos { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: end; margin-top: 14px; }
+    .campo-preco > span { display: block; font-size: 0.66rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--texto-apagado); margin-bottom: 6px; }
+    .campo-preco > div { display: flex; align-items: center; height: 44px; padding: 0 12px; border: 1px solid var(--borda); border-radius: 2px; background: #ffffff; transition: border-color 0.2s; }
+    .campo-preco > div:focus-within { border-color: var(--dourado); }
+    .campo-preco i { font-style: normal; font-size: 0.8rem; color: var(--texto-apagado); margin-right: 6px; }
+    .campo-preco input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; font-family: var(--sem-serifa); font-size: 1rem; color: var(--fundo-escuro); }
+    .campo-preco input::placeholder { color: #b5ab99; font-size: 0.85rem; }
+    .preco-traco { padding-bottom: 13px; color: var(--dourado); }
+    #lista-vitrine { position: relative; }
+    @media (prefers-reduced-motion: reduce) { .pilula-luz.pronta, .pilula .opcao-chip { transition: none; } }
+    .botao-filtrar { display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; cursor: pointer; padding: 8px 4px;
+      font-family: var(--sem-serifa); font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fundo-escuro); }
+    .botao-filtrar:hover { color: var(--preco); }
+    .botao-filtrar .numero { display: none; min-width: 20px; height: 20px; border-radius: 999px; background: var(--fundo-escuro); color: var(--dourado);
+      font-size: 0.7rem; letter-spacing: 0; align-items: center; justify-content: center; padding: 0 6px; }
+    .botao-filtrar .numero.tem { display: inline-flex; }
+
+    .veu { position: fixed; inset: 0; background: rgba(28, 27, 25, 0.45); opacity: 0; pointer-events: none; transition: opacity 0.3s; z-index: 20; }
+    .painel { position: fixed; left: 0; right: 0; bottom: 0; max-height: 86vh; display: flex; flex-direction: column;
+      background: var(--fundo-vitrine); border-radius: 16px 16px 0 0; transform: translateY(100%); transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); z-index: 21; }
+    .aberto .veu { opacity: 1; pointer-events: auto; }
+    .aberto .painel { transform: none; }
+    .painel-topo { display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; border-bottom: 1px solid var(--borda); }
+    .painel-topo h2 { font-size: 1.5rem; color: var(--fundo-escuro); }
+    .fechar { background: none; border: 0; font-size: 1.6rem; line-height: 1; cursor: pointer; color: var(--texto-apagado); padding: 4px 8px; }
+    .painel-corpo { overflow-y: auto; padding: 8px 22px 20px; }
+    .grupo { padding: 16px 0; border-bottom: 1px solid var(--borda); }
+    .grupo h3 { font-family: var(--sem-serifa); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--preco); font-weight: 500; margin-bottom: 12px; }
+    details.mais summary { cursor: pointer; list-style: none; padding: 16px 0; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--fundo-escuro); }
+    details.mais summary::-webkit-details-marker { display: none; }
+    details.mais summary::after { content: " +"; color: var(--dourado); }
+    details.mais[open] summary::after { content: " −"; }
+    details.mais .grupo:last-child { border-bottom: 0; }
+    .painel-rodape { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 22px; border-top: 1px solid var(--borda); background: #ffffff; }
+    .ver-resultados { min-height: 46px; padding: 12px 22px; border: 1px solid var(--dourado); border-radius: 2px; background: var(--dourado); color: var(--fundo-escuro);
+      font-family: var(--sem-serifa); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; }
+    .ver-resultados:hover { opacity: 0.88; }
+
+    @media (min-width: 768px) {
+      .painel { top: 0; left: auto; width: 420px; max-height: none; border-radius: 0; transform: translateX(100%); }
+    }
+  </style>
+</head>
+<body class="pagina-vitrine">
+
+  <header class="topo">
+    <div class="container">
+      <a href="index.html" class="marca">SODRE IMÓVEIS</a>
+      <nav class="menu">
+        <a href="vitrine.html?tipo=venda">Comprar</a><span class="ponto">·</span>
+        <a href="vitrine.html?tipo=aluguel">Alugar</a><span class="ponto">·</span>
+        <a href="index.html">Sobre</a><span class="ponto">·</span>
+        <a href="https://wa.me/5500000000000?text=Ol%C3%A1%21%20Vim%20pelo%20site." target="_blank" rel="noopener">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="vitrine-titulo">
+      <h1>Imóveis disponíveis</h1>
+      <div class="categorias">VENDA · ALUGUEL · TERRENOS</div>
+    </div>
+    <div class="barra1">
+      <div class="pilula" id="pilula" role="group" aria-label="Comprar ou alugar"></div>
+      <button type="button" class="botao-filtrar" id="abrir-filtros"><svg class="icone-filtro" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Filtrar <span class="numero" id="numero-filtros"></span></button>
+    </div>
+    <div id="filtros1">
+      <div class="veu" id="veu"></div>
+      <aside class="painel" aria-label="Filtros">
+        <div class="painel-topo"><h2>Filtros</h2><button type="button" class="fechar" id="fechar" aria-label="Fechar">×</button></div>
+        <div class="painel-corpo">
+          <div class="grupo"><h3>Preço</h3><div id="g-preco"></div></div>
+          <div class="grupo"><h3>Quartos</h3><div id="g-quartos"></div></div>
+          <div class="grupo"><h3>Bairro</h3><div id="g-bairro"></div></div>
+          <details class="mais">
+            <summary>Mais filtros</summary>
+            <div class="grupo"><h3>Vagas</h3><div id="g-vagas"></div></div>
+            <div class="grupo"><h3>Área</h3><div id="g-area"></div></div>
+            <div class="grupo"><h3>Tipo</h3><div id="g-tipo"></div></div>
+          </details>
+        </div>
+        <div class="painel-rodape">
+          <button type="button" class="limpar-link" data-limpar="1">Limpar</button>
+          <button type="button" class="ver-resultados" id="ver-resultados">Ver resultados</button>
+        </div>
+      </aside>
+    </div>
+    <div class="resultado-linha"><div class="ativos" id="ativos"></div><span class="contagem" id="contagem"></span></div>
+    <div class="grade" id="lista-vitrine"></div>
+  </main>
+
+  <!-- TESTE: os imoveis vem da planilha publica "Imobiliaria - Site publico", nao de dados/imoveis.js -->
+  <script src="js/planilha.js?v=20261218t"></script>
+  <script type="text/plain" id="codigo-vitrine">
+    function abrir(sim) { document.getElementById("filtros1").classList.toggle("aberto", sim); document.body.style.overflow = sim ? "hidden" : ""; }
+    document.getElementById("abrir-filtros").onclick = function () { abrir(true); };
+    document.getElementById("fechar").onclick = function () { abrir(false); };
+    document.getElementById("veu").onclick = function () { abrir(false); };
+    document.getElementById("ver-resultados").onclick = function () { abrir(false); };
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") abrir(false); });
+
+    // ---------- Pilula Todos/Comprar/Alugar com destaque que desliza ----------
+    var pilula = document.getElementById("pilula"), ORDEM = ["todos", "venda", "aluguel"];
+    var poucoMovimento = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Roda "fn" so quando o destaque termina de deslizar: durante o deslize a pagina nao faz mais nada,
+    // e o navegador fica livre para desenhar todos os quadros.
+    function depoisDoDeslize(luz, fn) {
+      if (poucoMovimento || !luz) { fn(); return; }
+      var feito = false;
+      function uma() { if (feito) return; feito = true; luz.removeEventListener("transitionend", fim); fn(); }
+      function fim(ev) { if (ev.propertyName === "transform") uma(); }
+      luz.addEventListener("transitionend", fim);
+      setTimeout(uma, 700);
+    }
+    function marcarPilula(v) {
+      pilula.setAttribute("data-i", Math.max(0, ORDEM.indexOf(v)));
+      pilula.querySelectorAll(".opcao-chip").forEach(function (b) {
+        var sim = b.getAttribute("data-v") === v;
+        b.classList.toggle("marcada", sim); b.setAttribute("aria-pressed", sim ? "true" : "false");
+      });
+    }
+    function pilulaAtualizar() {
+      if (!pilula.querySelector(".pilula-luz")) {
+        pilula.innerHTML = '<span class="pilula-luz" aria-hidden="true"></span>' + Filtros.htmlOpcoes("negocio").replace(/^<div class="opcoes-linha">|<\/div>$/g, "");
+        marcarPilula(Filtros.estado.negocio);
+        requestAnimationFrame(function () { requestAnimationFrame(function () { pilula.querySelector(".pilula-luz").classList.add("pronta"); }); });
+        return;
+      }
+      marcarPilula(Filtros.estado.negocio);
+    }
+    // Ao tocar: o destaque comeca a deslizar na hora; a lista de imoveis so e refeita depois
+    // que a animacao ja esta rodando, para nao roubar quadros dela.
+    pilula.addEventListener("click", function (ev) {
+      var b = ev.target.closest("[data-f]"); if (!b) return;
+      ev.stopPropagation();
+      var v = b.getAttribute("data-v");
+      if (v === Filtros.estado.negocio) return;
+      marcarPilula(v);
+      // a troca dos imoveis comeca quase junto com o clique, dentro de um quadro de desenho
+      var meio = poucoMovimento ? 0 : 40;
+      setTimeout(function () { requestAnimationFrame(function () { Filtros.definirNegocio(v); }); }, meio);
+    }, true);
+
+    // ---------- Preco: barra de dois pinos + campos para digitar ----------
+    var gPreco = document.getElementById("g-preco"), precoDoNegocio = null, precoLado = "venda";
+    function milhar(v) { return v.toLocaleString("pt-BR"); }
+    function digitos(t) { var d = String(t).replace(/\D/g, ""); return d ? Number(d) : null; }
+
+    function blocoPreco(n) {
+      var b = Filtros.PRECO_BARRA[n], marcas = "";
+      for (var v = 0; v <= b.max; v += b.marca) marcas += '<span style="left:' + (v / b.max * 100) + '%"></span>';
+      var fim = n === "aluguel" ? "/mês" : "";
+      return '<div class="preco-bloco" data-n="' + n + '">' +
+        '<div class="deslizante"><div class="trilho"><div class="trilho-cheio"></div></div><div class="marcas">' + marcas + "</div>" +
+        '<input type="range" class="pino pino-min" min="0" max="' + b.max + '" step="' + b.passo + '" aria-label="Preço mínimo">' +
+        '<input type="range" class="pino pino-max" min="0" max="' + b.max + '" step="' + b.passo + '" aria-label="Preço máximo"></div>' +
+        '<div class="preco-pontas"><span>R$ 0</span><span>' + Filtros.dinheiroCurto(b.max, n) + fim + " ou mais</span></div>" +
+        '<div class="preco-campos">' +
+          '<label class="campo-preco"><span>Mínimo</span><div><i>R$</i><input type="text" inputmode="numeric" class="campo-min" placeholder="Sem mínimo" autocomplete="off"></div></label>' +
+          '<span class="preco-traco">—</span>' +
+          '<label class="campo-preco"><span>Máximo</span><div><i>R$</i><input type="text" inputmode="numeric" class="campo-max" placeholder="Sem máximo" autocomplete="off"></div></label>' +
+        "</div></div>";
+    }
+
+    function precoSincronizar() {
+      gPreco.querySelectorAll(".preco-bloco").forEach(function (bl) {
+        var n = bl.getAttribute("data-n"), b = Filtros.PRECO_BARRA[n], pr = Filtros.estado.preco[n];
+        var a = pr[0] === null ? 0 : Math.min(pr[0], b.max), z = pr[1] === null ? b.max : Math.min(pr[1], b.max);
+        var pMin = bl.querySelector(".pino-min"), pMax = bl.querySelector(".pino-max");
+        pMin.value = a; pMax.value = z;
+        pMin.style.zIndex = a > b.max * 0.9 ? 3 : 2;
+        var cheio = bl.querySelector(".trilho-cheio");
+        cheio.style.left = (a / b.max * 100) + "%"; cheio.style.right = (100 - z / b.max * 100) + "%";
+        var cMin = bl.querySelector(".campo-min"), cMax = bl.querySelector(".campo-max");
+        if (document.activeElement !== cMin) cMin.value = pr[0] === null ? "" : milhar(pr[0]);
+        if (document.activeElement !== cMax) cMax.value = pr[1] === null ? "" : milhar(pr[1]);
+      });
+    }
+
+    function precoMontar() {
+      var n = Filtros.estado.negocio;
+      if (n === precoDoNegocio) { precoSincronizar(); return; }
+      precoDoNegocio = n;
+      if (n !== "todos") precoLado = n;
+      if (n === "todos") {
+        // Em Todos: uma pilula Comprar | Alugar escolhe qual faixa mexer; as duas ficam guardadas e valem juntas
+        var i = precoLado === "aluguel" ? 1 : 0;
+        gPreco.innerHTML =
+          '<div class="pilula duas preco-pilula" data-i="' + i + '" role="group" aria-label="Faixa de preço de compra ou de aluguel">' +
+            '<span class="pilula-luz pronta" aria-hidden="true"></span>' +
+            '<button type="button" class="opcao-chip' + (i === 0 ? " marcada" : "") + '" data-lado="venda" aria-pressed="' + (i === 0) + '">Comprar</button>' +
+            '<button type="button" class="opcao-chip' + (i === 1 ? " marcada" : "") + '" data-lado="aluguel" aria-pressed="' + (i === 1) + '">Alugar</button>' +
+          "</div>" + blocoPreco("venda") + blocoPreco("aluguel");
+        mostrarLado();
+      } else {
+        gPreco.innerHTML = blocoPreco(n);
+      }
+      precoSincronizar();
+    }
+
+    function mostrarLado() {
+      gPreco.querySelectorAll(".preco-bloco").forEach(function (bl) { bl.hidden = bl.getAttribute("data-n") !== precoLado; });
+    }
+    // trocar o lado: o destaque desliza na hora; a barra so troca depois que a animacao ja esta rodando
+    gPreco.addEventListener("click", function (ev) {
+      var b = ev.target.closest("[data-lado]"); if (!b) return;
+      var lado = b.getAttribute("data-lado"); if (lado === precoLado) return;
+      precoLado = lado;
+      var pil = gPreco.querySelector(".preco-pilula");
+      pil.setAttribute("data-i", lado === "aluguel" ? 1 : 0);
+      pil.querySelectorAll("[data-lado]").forEach(function (x) {
+        var sim = x.getAttribute("data-lado") === lado; x.classList.toggle("marcada", sim); x.setAttribute("aria-pressed", sim ? "true" : "false");
+      });
+      depoisDoDeslize(pil.querySelector(".pilula-luz"), mostrarLado);
+    });
+
+    // arrastando os pinos
+    gPreco.addEventListener("input", function (ev) {
+      var bl = ev.target.closest(".preco-bloco"); if (!bl) return;
+      var n = bl.getAttribute("data-n"), b = Filtros.PRECO_BARRA[n], pr = Filtros.estado.preco[n];
+      var pMin = bl.querySelector(".pino-min"), pMax = bl.querySelector(".pino-max");
+      if (ev.target === pMin || ev.target === pMax) {
+        var a = Number(pMin.value), z = Number(pMax.value);
+        if (a > z - b.passo) { if (ev.target === pMin) { a = z - b.passo; pMin.value = a; } else { z = a + b.passo; pMax.value = z; } }
+        pr[0] = a <= 0 ? null : a;
+        pr[1] = z >= b.max ? null : z;
+        Filtros.mudou();
+        return;
+      }
+      // digitando nos campos
+      if (ev.target.classList.contains("campo-min")) pr[0] = digitos(ev.target.value);
+      if (ev.target.classList.contains("campo-max")) pr[1] = digitos(ev.target.value);
+      Filtros.mudou();
+    });
+    // ao sair do campo: arruma (pontos de milhar, minimo menor que maximo)
+    gPreco.addEventListener("focusout", function (ev) {
+      var bl = ev.target.closest(".preco-bloco"); if (!bl || ev.target.type !== "text") return;
+      var pr = Filtros.estado.preco[bl.getAttribute("data-n")];
+      if (pr[0] !== null && pr[1] !== null && pr[0] > pr[1]) { var t = pr[0]; pr[0] = pr[1]; pr[1] = t; }
+      setTimeout(function () { Filtros.mudou(); }, 0);
+    });
+    gPreco.addEventListener("keydown", function (ev) { if (ev.key === "Enter" && ev.target.type === "text") ev.target.blur(); });
+
+    // ---------- Troca dos imoveis com movimento ----------
+    // Os que saem somem devagar, os novos aparecem no lugar (so fade, misturando), os que ficam deslizam ate o novo lugar.
+    // So mexe em transform e opacity (a placa de video faz sozinha), e tudo acaba em ~0,85 s.
+    var CURVA = "cubic-bezier(0.65, 0, 0.35, 1)";
+    function chave(n) { return n.nodeType === 1 && n.getAttribute("href") ? n.getAttribute("href") : null; }
+    function animarLista(el, html) {
+      var velhos = Array.prototype.slice.call(el.children);
+      if (poucoMovimento || !velhos.length || !el.animate) { el.innerHTML = html; return; }
+      // quem estava saindo de uma troca anterior vai embora na hora
+      velhos.filter(function (n) { return n.hasAttribute("data-saindo"); }).forEach(function (n) { n.remove(); });
+      velhos = velhos.filter(function (n) { return !n.hasAttribute("data-saindo"); });
+
+      var caixa = el.getBoundingClientRect(), antes = new Map(), porChave = new Map();
+      velhos.forEach(function (n) { antes.set(n, n.getBoundingClientRect()); var k = chave(n); if (k) porChave.set(k, n); });
+
+      var t = document.createElement("template"); t.innerHTML = html;
+      var novos = Array.prototype.slice.call(t.content.children), ficam = new Set(), entram = [];
+      var ordem = novos.map(function (n) {
+        var k = chave(n), velho = k && porChave.get(k);
+        if (velho) { ficam.add(velho); return velho; }
+        entram.push(n); return n;
+      });
+
+      // os que saem: tirados do fluxo exatamente onde estao, para os outros poderem andar
+      var saem = velhos.filter(function (n) { return !ficam.has(n); });
+      saem.forEach(function (n) {
+        var r = antes.get(n);
+        n.setAttribute("data-saindo", "1"); n.getAnimations().forEach(function (a) { a.cancel(); });
+        n.style.cssText += ";position:absolute;z-index:2;margin:0;pointer-events:none;left:" + (r.left - caixa.left) + "px;top:" + (r.top - caixa.top) + "px;width:" + r.width + "px;height:" + r.height + "px";
+      });
+
+      ordem.forEach(function (n) { el.appendChild(n); });
+      saem.forEach(function (n) { el.appendChild(n); });
+
+      // os que ficam: medir de novo e deslizar do lugar antigo para o novo
+      ficam.forEach(function (n) {
+        var a = antes.get(n);
+        n.getAnimations().forEach(function (x) { x.cancel(); });
+        var b = n.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top;
+        if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+        n.animate([{ transform: "translate3d(" + dx + "px," + dy + "px,0)" }, { transform: "translate3d(0,0,0)" }], { duration: 800, easing: CURVA });
+      });
+      // Onde um card novo cai no lugar de um velho, o novo ja fica inteiro por baixo e so o velho some por cima:
+      // vira uma foto passando para a outra, sem o fundo creme aparecer no meio.
+      function centroDentro(r, c) { var x = r.left + r.width / 2, y = r.top + r.height / 2; return x > c.left && x < c.right && y > c.top && y < c.bottom; }
+      var cobertos = new Set(), sobreNovo = new Set();
+      entram.forEach(function (n) {
+        var r = n.getBoundingClientRect();
+        saem.forEach(function (v) { if (centroDentro(r, antes.get(v))) { cobertos.add(n); sobreNovo.add(v); } });
+      });
+      saem.forEach(function (n) {
+        // sem nada novo por baixo (a lista diminuiu): some mais devagar e macio
+        var tempo = sobreNovo.has(n) ? 700 : 950;
+        var an = n.animate([{ opacity: 1 }, { opacity: 0 }], { duration: tempo, easing: "cubic-bezier(0.4, 0, 0.6, 1)", fill: "forwards" });
+        an.onfinish = function () { n.remove(); };
+      });
+      entram.forEach(function (n, i) {
+        if (cobertos.has(n)) return; // ja inteiro, escondido atras do velho que esta sumindo
+        // lugar vazio (a lista cresceu): aparece com fade
+        n.animate([{ opacity: 0 }, { opacity: 1 }],
+          { duration: 750, delay: Math.min(i, 3) * 30, easing: CURVA, fill: "backwards" });
+      });
+    }
+    Filtros.usarDesenhador(animarLista);
+
+    Filtros.iniciar(function () {
+      pilulaAtualizar();
+      precoMontar();
+      ["bairro", "quartos", "vagas", "area", "tipo"].forEach(function (g) { document.getElementById("g-" + g).innerHTML = Filtros.htmlOpcoes(g); });
+      document.getElementById("ativos").innerHTML = Filtros.htmlAtivos();
+      var t = Filtros.total(), n = document.getElementById("numero-filtros");
+      n.textContent = t; n.classList.toggle("tem", t > 0);
+      var q = Filtros.lista().length;
+      document.getElementById("ver-resultados").textContent = "Ver " + q + (q === 1 ? " imóvel" : " imóveis");
+    });
+  </script>
+  <script>Planilha.carregar(["js/site.js?v=20261218t", "js/filtros-teste.js?v=20261218t"], "codigo-vitrine");</script>
+</body>
+</html>
