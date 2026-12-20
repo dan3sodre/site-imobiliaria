@@ -49,7 +49,7 @@ var Planilha = (function () {
       id: col("ID"), negocio: col("Venda ou aluguel"), tipo: col("Tipo de imovel"), bairro: col("Bairro"),
       quartos: col("Quartos"), area: col("Area (m2)"), preco: col("Preco (R$)"), vagas: col("Vagas"),
       titulo: col("Titulo do anuncio"), texto: col("Texto do anuncio"), destaque: col("Destaque no site"),
-      fotos: col("Fotos do site")
+      fotos: col("Fotos do site"), banheiros: col("Banheiros")
     };
     return tabela.map(function (l) {
       function v(k) { return C[k] < 0 ? "" : (l[C[k]] || "").trim(); }
@@ -66,6 +66,7 @@ var Planilha = (function () {
         quartos: inteiro(v("quartos")),
         area: inteiro(v("area")) == null ? "" : milhar(inteiro(v("area"))),
         vagas: inteiro(v("vagas")),
+        banheiros: inteiro(v("banheiros")),
         preco: preco == null ? "Consulte" : "R$ " + milhar(preco) + (aluguel ? "/mês" : ""),
         texto: v("texto"),
         card: "imoveis/" + id + "/capa.webp",
@@ -84,7 +85,7 @@ var Planilha = (function () {
     s.onerror = function () { window.IMOVEIS = []; avisar(); };
     document.head.appendChild(s);
   }
-  var VERSAO = "20261220c";
+  var VERSAO = "20261220d";
   fetch(PLANILHA_URL, { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
     .then(function (t) {

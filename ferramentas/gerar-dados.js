@@ -58,8 +58,9 @@ function semAcento(t) { return String(t).normalize("NFD").replace(/[\u0300-\u036
 
 var tabela = lerCSV(fs.readFileSync(arquivo, "utf8"));
 var cab = tabela.shift().map(semAcento);
-function col(nome) {
+function col(nome, opcional) {
   var i = cab.indexOf(semAcento(nome));
+  if (i < 0 && opcional) return -1;
   if (i < 0) { console.error("Coluna nao encontrada na aba Site: " + nome); process.exit(1); }
   return i;
 }
@@ -67,12 +68,12 @@ var C = {
   id: col("ID"), negocio: col("Venda ou aluguel"), tipo: col("Tipo de imovel"), bairro: col("Bairro"),
   quartos: col("Quartos"), area: col("Area (m2)"), preco: col("Preco (R$)"), vagas: col("Vagas"),
   titulo: col("Titulo do anuncio"), texto: col("Texto do anuncio"), destaque: col("Destaque no site"),
-  fotos: col("Fotos do site")
+  fotos: col("Fotos do site"), banheiros: col("Banheiros", true)
 };
 
 var avisos = [];
 var imoveis = tabela.map(function (l) {
-  function v(k) { return (l[C[k]] || "").trim(); }
+  function v(k) { return C[k] < 0 ? "" : (l[C[k]] || "").trim(); }
   var id = v("id");
   var aluguel = semAcento(v("negocio")) === "aluguel";
   var preco = inteiro(v("preco"));
@@ -96,6 +97,7 @@ var imoveis = tabela.map(function (l) {
     quartos: inteiro(v("quartos")),
     area: inteiro(v("area")) == null ? "" : milhar(inteiro(v("area"))),
     vagas: inteiro(v("vagas")),
+    banheiros: inteiro(v("banheiros")),
     preco: preco == null ? "Consulte" : "R$ " + milhar(preco) + (aluguel ? "/mês" : ""),
     texto: v("texto")
   };
@@ -105,7 +107,7 @@ var imoveis = tabela.map(function (l) {
 }).filter(function (im) { return im.id; });
 
 function js(im) {
-  var campos = ["id", "destaque", "exemplo", "negocio", "tipo", "bairro", "titulo", "quartos", "area", "vagas", "preco", "texto", "card"];
+  var campos = ["id", "destaque", "exemplo", "negocio", "tipo", "bairro", "titulo", "quartos", "area", "vagas", "banheiros", "preco", "texto", "card"];
   var s = "  {\n" + campos.filter(function (k) { return k in im; }).map(function (k) {
     return "    " + k + ": " + JSON.stringify(im[k]);
   }).join(",\n") + ",\n    fotos: [\n" + im.fotos.map(function (f) {
