@@ -84,7 +84,7 @@ var Planilha = (function () {
     s.onerror = function () { window.IMOVEIS = []; avisar(); };
     document.head.appendChild(s);
   }
-  var VERSAO = "20261220b";
+  var VERSAO = "20261220c";
   fetch(PLANILHA_URL, { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
     .then(function (t) {
