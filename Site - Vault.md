@@ -65,6 +65,9 @@ Ultima atualizacao: 2026-12-18 (noite)
   - Se a planilha nao responder, o site usa a copia `dados/imoveis.js` (gerada por `ferramentas/gerar-dados.js`). Ela so precisa ser atualizada de vez em quando.
   - Fotos continuam no repositorio, em `img/imoveis/<codigo>/` (capa.webp e 1, 2, 3...). Imovel novo: subir as fotos nessa pasta com o codigo dele.
   - A pagina de teste `vitrine-planilha.html` foi apagada.
+- **Quantas fotos quiser + carrossel (20/12, pedido do Dan):** a pagina do imovel continua mostrando 3 fotos (a grande e duas pequenas). Se o imovel tiver mais, a pequena de baixo a direita ganha um selo discreto no canto inferior direito, fundo preto translucido, com "+N" (quantas fotos a mais). Clicar em qualquer foto abre um carrossel em tela cheia com todas as fotos, comecando na clicada: setas douradas, X para fechar, tecla Esc e setas do teclado, deslizar o dedo no celular, legenda e contador ("2 / 4"). As fotos trocam com um fade lento (0,9 s), e o carrossel abre e fecha com fade.
+  - Planilha: a coluna "Fotos do site" tem uma descricao por foto, quantas forem, separadas por " | ". No repositorio: `img/imoveis/<codigo>/capa.webp` (cartao) e `1.webp`, `2.webp`, `3.webp`, `4.webp`... na mesma ordem.
+  - Teste: a casa do Recreio (IM-001) ganhou a foto do banheiro como 4a e mostra "+1".
 - **Fotos de exemplo (17/12):** fotos gratuitas do Pexels em `img/`, em WebP, com creditos em `img/CREDITOS.md`. Trocar pelas fotos reais quando chegarem.
 
 ## 2. Hospedagem (em aberto)

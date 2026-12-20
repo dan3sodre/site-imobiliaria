@@ -324,3 +324,64 @@ img { display: block; max-width: 100%; height: auto; }
 .imovel.chegou { animation: chegar 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
 @keyframes chegar { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .imovel.chegou { animation: none; } }
+
+/* ---------- Fotos do imovel: clicaveis, com selo "+N" ---------- */
+.foto-botao { display: block; position: relative; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.foto-botao img { transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+.foto-botao:hover img { transform: scale(1.03); }
+.foto-botao:focus-visible { outline: 2px solid var(--dourado); outline-offset: -2px; }
+.selo-mais {
+  position: absolute; right: 10px; bottom: 10px;
+  background: rgba(28, 27, 25, 0.62); color: var(--texto-claro);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  font-size: 0.85rem; letter-spacing: 0.08em; line-height: 1;
+  padding: 7px 10px; border-radius: 4px; pointer-events: none;
+}
+
+/* ---------- Carrossel em tela cheia ---------- */
+.carrossel {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(20, 19, 17, 0.96);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.6s;
+}
+.carrossel.aberto { opacity: 1; visibility: visible; transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s; }
+.carrossel-palco { position: relative; width: 100%; height: calc(100% - 120px); max-width: 1400px; }
+.carrossel-foto {
+  position: absolute; inset: 0; margin: auto; max-width: calc(100% - 24px); max-height: 100%;
+  width: auto; height: auto; object-fit: contain; border-radius: 6px;
+  opacity: 0; transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.carrossel-foto.visivel { opacity: 1; }
+.carrossel-fechar, .carrossel-seta {
+  position: absolute; display: flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid rgba(184, 155, 106, 0.6); background: rgba(28, 27, 25, 0.55);
+  color: var(--dourado); cursor: pointer;
+  transition: background 0.4s, color 0.4s, border-color 0.4s;
+}
+.carrossel-fechar:hover, .carrossel-seta:hover { background: var(--dourado); color: var(--fundo-escuro); border-color: var(--dourado); }
+.carrossel-fechar:focus-visible, .carrossel-seta:focus-visible { outline: 2px solid var(--dourado); outline-offset: 3px; }
+.carrossel svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.carrossel-fechar { top: 16px; right: 16px; }
+.carrossel-seta { top: 50%; transform: translateY(-50%); }
+.carrossel-seta.anterior { left: 12px; }
+.carrossel-seta.proxima { right: 12px; }
+.carrossel.so-uma .carrossel-seta { display: none; }
+.carrossel-rodape {
+  position: absolute; left: 0; right: 0; bottom: 18px; padding: 0 20px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center;
+}
+.carrossel-legenda { color: var(--texto-secundario); font-size: 0.9rem; }
+.carrossel-contador { color: var(--dourado); font-size: 0.75rem; letter-spacing: 0.22em; }
+@media (min-width: 768px) {
+  .carrossel-palco { height: calc(100% - 140px); }
+  .carrossel-seta { width: 52px; height: 52px; }
+  .carrossel-seta.anterior { left: 28px; }
+  .carrossel-seta.proxima { right: 28px; }
+  .carrossel-foto { max-width: calc(100% - 180px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .carrossel, .carrossel.aberto, .carrossel-foto, .foto-botao img { transition: none; }
+}

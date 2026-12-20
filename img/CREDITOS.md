@@ -46,6 +46,7 @@ Algumas fotos se repetem em dois imoveis de exemplo. Quando houver fotos reais, 
 | imoveis/IM-001/1.webp | Casa no Recreio (IM-001, simulacao) | https://www.pexels.com/photo/8583697/ | Curtis Adams |
 | imoveis/IM-001/2.webp | Casa no Recreio (IM-001, simulacao) | https://www.pexels.com/photo/19857237/ | Lisa Anna |
 | imoveis/IM-001/3.webp | Casa no Recreio (IM-001, simulacao) | https://www.pexels.com/photo/6782430/ | Max Vakhtbovych |
+| imoveis/IM-001/4.webp | Casa no Recreio (IM-001, simulacao) | https://www.pexels.com/photo/7533924/ | Max Vakhtbovych |
 
 Fotografos tirados da descricao das buscas; confirmar na pagina original se for usar o credito.
 

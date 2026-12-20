@@ -127,8 +127,15 @@ function montarImovel(idElemento) {
 
   document.title = im.titulo + " | Sodre Imóveis";
 
+  // Mostra 3 fotos (a grande e as duas pequenas). Se houver mais, a ultima pequena
+  // ganha o selo "+N". Clicar em qualquer foto abre o carrossel com todas.
+  var sobra = im.fotos.length - 3;
   var galeria = im.fotos.slice(0, 3).map(function (f, n) {
-    return '<figure><img src="img/' + esc(f[0]) + '" alt="' + esc(f[1]) + '" class="foto-cobre"' + (n ? ' loading="lazy"' : "") + "></figure>";
+    var selo = n === 2 && sobra > 0 ? '<span class="selo-mais" aria-hidden="true">+' + sobra + "</span>" : "";
+    var rotulo = "Ver foto " + (n + 1) + " de " + im.fotos.length + " em tela cheia";
+    return '<figure><button type="button" class="foto-botao" data-foto="' + n + '" aria-label="' + rotulo + '">' +
+      '<img src="img/' + esc(f[0]) + '" alt="' + esc(f[1]) + '" class="foto-cobre"' + (n ? ' loading="lazy"' : "") + ">" +
+      selo + "</button></figure>";
   }).join("");
 
   var icones = [];
@@ -149,4 +156,96 @@ function montarImovel(idElemento) {
       '<div class="preco">' + esc(im.preco) + "</div>" +
       '<a href="' + linkWhats("Olá! Quero agendar uma visita: " + im.titulo + " (" + im.bairro + ").") + '" class="botao botao-escuro" target="_blank" rel="noopener">' + ICONES.whats + "Agendar visita</a>" +
     "</div>";
+
+  el.querySelectorAll(".foto-botao").forEach(function (b) {
+    b.addEventListener("click", function () { abrirCarrossel(im.fotos, Number(b.getAttribute("data-foto")), b); });
+  });
+}
+
+/* ---------- Carrossel de fotos em tela cheia ----------
+   Abre na foto clicada. Setas, teclado (setas e Esc), deslizar no celular.
+   As fotos trocam com um fade lento, uma por cima da outra. */
+var Carrossel = null;
+function abrirCarrossel(fotos, inicio, origem) {
+  var semMovimento = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!Carrossel) {
+    var c = document.createElement("div");
+    c.className = "carrossel";
+    c.setAttribute("role", "dialog");
+    c.setAttribute("aria-modal", "true");
+    c.setAttribute("aria-label", "Fotos do imóvel");
+    c.innerHTML =
+      '<button type="button" class="carrossel-fechar" aria-label="Fechar">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+      '<div class="carrossel-palco"><img class="carrossel-foto" alt=""><img class="carrossel-foto" alt=""></div>' +
+      '<button type="button" class="carrossel-seta anterior" aria-label="Foto anterior">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+      '<button type="button" class="carrossel-seta proxima" aria-label="Próxima foto">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>' +
+      '<div class="carrossel-rodape"><span class="carrossel-legenda"></span><span class="carrossel-contador"></span></div>';
+    document.body.appendChild(c);
+    Carrossel = { el: c, camadas: c.querySelectorAll(".carrossel-foto"), ativa: 0 };
+    c.querySelector(".carrossel-fechar").addEventListener("click", fecharCarrossel);
+    c.querySelector(".anterior").addEventListener("click", function () { passarFoto(-1); });
+    c.querySelector(".proxima").addEventListener("click", function () { passarFoto(1); });
+    c.addEventListener("click", function (e) { if (e.target === c || e.target.classList.contains("carrossel-palco")) fecharCarrossel(); });
+    document.addEventListener("keydown", function (e) {
+      if (!Carrossel.aberto) return;
+      if (e.key === "Escape") fecharCarrossel();
+      if (e.key === "ArrowLeft") passarFoto(-1);
+      if (e.key === "ArrowRight") passarFoto(1);
+    });
+    // Deslizar o dedo no celular
+    var x0 = null, y0 = null;
+    c.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    c.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) passarFoto(dx < 0 ? 1 : -1);
+      x0 = null;
+    }, { passive: true });
+  }
+  Carrossel.fotos = fotos;
+  Carrossel.i = inicio;
+  Carrossel.origem = origem;
+  Carrossel.semMovimento = semMovimento;
+  Carrossel.el.classList.toggle("so-uma", fotos.length < 2);
+  mostrarFoto(true);
+  document.body.style.overflow = "hidden";
+  Carrossel.aberto = true;
+  Carrossel.el.classList.add("aberto");
+  Carrossel.el.querySelector(".carrossel-fechar").focus({ preventScroll: true });
+}
+
+function mostrarFoto(primeira) {
+  var C = Carrossel, f = C.fotos[C.i];
+  var atual = C.camadas[C.ativa], nova = primeira ? atual : C.camadas[1 - C.ativa];
+  C.el.querySelector(".carrossel-legenda").textContent = f[1];
+  C.el.querySelector(".carrossel-contador").textContent = (C.i + 1) + " / " + C.fotos.length;
+  nova.alt = f[1];
+  function trocar() {
+    if (primeira) { C.camadas.forEach(function (im) { im.classList.toggle("visivel", im === nova); }); return; }
+    nova.classList.add("visivel");
+    atual.classList.remove("visivel");
+    C.ativa = 1 - C.ativa;
+  }
+  nova.onload = trocar;
+  nova.src = "img/" + f[0];
+  if (nova.complete && nova.naturalWidth) { nova.onload = null; trocar(); }
+}
+
+function passarFoto(passo) {
+  var C = Carrossel;
+  if (!C || C.fotos.length < 2) return;
+  C.i = (C.i + passo + C.fotos.length) % C.fotos.length;
+  mostrarFoto(false);
+}
+
+function fecharCarrossel() {
+  var C = Carrossel;
+  if (!C || !C.aberto) return;
+  C.aberto = false;
+  C.el.classList.remove("aberto");
+  document.body.style.overflow = "";
+  if (C.origem) C.origem.focus({ preventScroll: true });
 }
