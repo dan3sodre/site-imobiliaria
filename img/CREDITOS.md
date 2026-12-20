@@ -42,6 +42,10 @@ Algumas fotos se repetem em dois imoveis de exemplo. Quando houver fotos reais, 
 | imoveis/IM-EX08/1.webp | Apartamento para alugar (Alto Maron) | https://www.pexels.com/photo/cozy-bedroom-apartment-with-wooden-furniture-and-parquet-floor-4857771/ | ver pagina |
 | imoveis/IM-EX08/2.webp | Apartamento para alugar (Alto Maron) | https://www.pexels.com/photo/comfortable-living-room-in-modern-flat-6058444/ | ver pagina |
 | imoveis/IM-EX08/3.webp | Apartamento para alugar (Alto Maron) | https://www.pexels.com/photo/modern-urban-apartment-balconies-in-sao-paulo-34147115/ | ver pagina |
+| imoveis/IM-001/capa.webp | Casa no Recreio (IM-001, simulacao) | https://www.pexels.com/photo/5785100/ | Clay Elliot |
+| imoveis/IM-001/1.webp | Casa no Recreio (IM-001, simulacao) | https://www.pexels.com/photo/8583697/ | Curtis Adams |
+| imoveis/IM-001/2.webp | Casa no Recreio (IM-001, simulacao) | https://www.pexels.com/photo/19857237/ | Lisa Anna |
+| imoveis/IM-001/3.webp | Casa no Recreio (IM-001, simulacao) | https://www.pexels.com/photo/6782430/ | Max Vakhtbovych |
 
 Fotografos tirados da descricao das buscas; confirmar na pagina original se for usar o credito.
 
