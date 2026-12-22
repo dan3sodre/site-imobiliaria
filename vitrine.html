@@ -84,6 +84,24 @@
       font-family: var(--sem-serifa); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; }
     .ver-resultados:hover { opacity: 0.88; }
 
+    /* Celular: a pilula e o botao Filtrar cabem lado a lado numa tela estreita (em 22/12 o Filtrar saia pela direita).
+       A pilula ocupa o espaco que sobra; se mesmo assim faltar espaco, o Filtrar desce para a linha de baixo, nunca sai da tela. */
+    .barra1 { flex-wrap: wrap; }
+    .botao-filtrar { margin-left: auto; }
+    @media (max-width: 480px) {
+      .barra1 { gap: 8px 10px; }
+      .pilula { flex: 1 1 auto; max-width: 300px; }
+      .pilula .opcao-chip { padding: 6px 6px; letter-spacing: 0.08em; white-space: nowrap; }
+      .botao-filtrar { gap: 6px; padding: 8px 0; letter-spacing: 0.1em; }
+    }
+    /* Telefones bem estreitos: o Filtrar mostra so o icone (o nome continua para leitores de tela) */
+    @media (max-width: 374px) {
+      .pilula .opcao-chip { font-size: 0.68rem; letter-spacing: 0.05em; padding: 6px 4px; }
+      .botao-filtrar { padding: 8px 6px; }
+      .botao-filtrar .icone-filtro { width: 20px; height: 20px; }
+      .rotulo-filtrar { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    }
+
     @media (min-width: 768px) {
       .painel { top: 0; left: auto; width: 420px; max-height: none; border-radius: 0; transform: translateX(100%); }
     }
@@ -110,7 +128,7 @@
     </div>
     <div class="barra1">
       <div class="pilula" id="pilula" role="group" aria-label="Comprar ou alugar"></div>
-      <button type="button" class="botao-filtrar" id="abrir-filtros"><svg class="icone-filtro" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Filtrar <span class="numero" id="numero-filtros"></span></button>
+      <button type="button" class="botao-filtrar" id="abrir-filtros"><svg class="icone-filtro" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span class="rotulo-filtrar">Filtrar</span> <span class="numero" id="numero-filtros"></span></button>
     </div>
     <div id="filtros1">
       <div class="veu" id="veu"></div>

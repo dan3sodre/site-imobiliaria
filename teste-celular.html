@@ -34,6 +34,7 @@
     f.onload = function () {
       setTimeout(function () {
         var d = f.contentDocument, win = f.contentWindow;
+        if (q.get("badge")) { var n = d.getElementById("numero-filtros"); if (n) { n.textContent = "2"; n.classList.add("tem"); } }
         if (abrir) { var b = d.getElementById("abrir-filtros"); if (b) b.click(); }
         setTimeout(function () {
           var de = d.documentElement, larg = de.clientWidth, fora = [];
