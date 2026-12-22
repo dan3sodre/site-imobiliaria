@@ -65,11 +65,15 @@
     f.onload = function () {
       setTimeout(function () {
         var d = f.contentDocument, b = d.getElementById("abrir-filtros");
+        // o iPhone nao tem barra de rolagem que ocupa espaco: esconde a do navegador do computador para medir igual ao celular
+        var st = d.createElement("style"); st.textContent = "html{scrollbar-width:none} ::-webkit-scrollbar{display:none}"; d.head.appendChild(st);
+        requestAnimationFrame(function () {
         var w = d.documentElement.clientWidth, r = b.getBoundingClientRect();
         var folga = Math.round((w - r.right) * 10) / 10;
         var sobra = d.documentElement.scrollWidth - w;
         l.innerHTML = "<b>" + nome + "</b> · largura interna " + w + " pt · Filtrar termina a " + folga + " pt da borda direita" + (sobra > 0 ? " · passa " + sobra + " pt" : " · nada passa da tela");
         if (abrir) b.click();
+        });
       }, 3000);
     };
   }
