@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sodre Imóveis (teste: secao de contato)</title>
+  <meta name="robots" content="noindex">
+  <!-- Capa: titulo centralizado, depois a pergunta "O que voce procura?" (Comprar / Alugar / WhatsApp),
+       depois os destaques. Movimento ao rolar: os blocos aparecem e crescem, e encolhem ao sair da tela.
+       Os estilos so desta pagina ficam aqui. -->
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="css/estilo.css?v=20261223a">
+  <style>
+    /* ---------- Secao da pergunta ---------- */
+    .pergunta { background: var(--fundo-escuro); color: var(--texto-claro); padding: 0 0 36px; }
+    .pergunta .container { text-align: center; }
+    .pergunta-linha { width: 64px; height: 1px; background: var(--dourado); margin: 0 auto 20px; }
+    .pergunta-rotulo { color: var(--dourado); font-size: 0.78rem; letter-spacing: 0.22em; margin-bottom: 6px; }
+    .pergunta h2 { font-size: 1.8rem; line-height: 1.2; margin-bottom: 18px; }
+    .opcoes { display: grid; grid-template-columns: 1fr; gap: 10px; max-width: 760px; margin: 0 auto; }
+    .opcao {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      min-height: 0; padding: 14px 20px;
+      border: 1px solid var(--dourado); border-radius: 8px;
+      background: var(--bloco-escuro); color: var(--texto-claro);
+      transition: background 0.3s, color 0.3s;
+    }
+    .opcao-titulo { font-family: var(--serifada); font-size: 1.5rem; line-height: 1.15; }
+    .opcao-texto { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.4; transition: color 0.3s; }
+    .opcao-seta { color: var(--dourado); font-size: 1.1rem; line-height: 1; margin-top: 2px; transition: transform 0.3s, color 0.3s; }
+    .opcao:hover { background: var(--dourado); color: var(--fundo-escuro); }
+    .opcao:hover .opcao-texto, .opcao:hover .opcao-seta { color: var(--fundo-escuro); }
+    .opcao:hover .opcao-seta { transform: translateX(5px); }
+    .pergunta-whats { margin-top: 18px; color: var(--texto-secundario); font-size: 0.95rem; }
+    .pergunta-whats a {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 8px;
+      min-height: 40px; padding: 9px 22px; border: 1px solid var(--dourado); border-radius: 2px;
+      color: var(--dourado); transition: background 0.2s, color 0.2s;
+      font-size: 0.78rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.2em;
+    }
+    .pergunta-whats a:hover { background: var(--dourado); color: var(--fundo-escuro); }
+    .pergunta-whats svg { width: 18px; height: 18px; fill: currentColor; }
+    .capa-pergunta { padding-bottom: 28px; }
+    .capa-pergunta p { margin-bottom: 0; }
+
+    /* ---------- Primeira tela: foto, titulo e frase sempre visiveis juntos ----------
+       A capa nunca passa da altura da tela (menos o topo com o menu).
+       O texto fica do tamanho dele; a foto e que diminui para caber, cortando as bordas (sem distorcer).
+       --topo-h e a altura do topo, medida pelo JavaScript la embaixo. */
+    .capa-pergunta {
+      display: flex; flex-direction: column;
+      max-height: calc(100vh - var(--topo-h, 96px));
+      max-height: calc(100svh - var(--topo-h, 96px));
+    }
+    .capa-pergunta > * { flex-shrink: 0; }
+    .capa-pergunta .foto-grande { flex: 0 1 auto; min-height: 120px; }
+    /* telas baixas (notebook pequeno, celular deitado): menos espaco entre as coisas */
+    @media (max-height: 620px) {
+      .inicial.capa-pergunta { padding-top: 12px; padding-bottom: 16px; }
+      .capa-pergunta .foto-grande { margin-bottom: 18px; }
+      .capa-pergunta h1 { font-size: 2rem; margin-bottom: 8px; }
+      .capa-pergunta p { font-size: 1rem; }
+    }
+
+    @media (min-width: 768px) {
+      .pergunta { padding: 0 0 48px; }
+      .pergunta h2 { font-size: 2.2rem; margin-bottom: 22px; }
+      .opcoes { grid-template-columns: 1fr 1fr; gap: 16px; }
+      .opcao { padding: 18px 22px; }
+      .opcao-titulo { font-size: 1.8rem; }
+      .capa-pergunta { padding-bottom: 36px; }
+    }
+    @media (min-width: 768px) and (max-height: 620px) {
+      .inicial.capa-pergunta { padding-bottom: 16px; }
+    }
+
+    /* ---------- Card "Ver todos os imoveis" na forma de quadrado ----------
+       So quando ele fica ao lado dos imoveis (sobra vaga na ultima linha).
+       Menor que os cards, centralizado na vaga, em creme e branco com moldura
+       dourada fina e a seta num circulo escuro. A forma de faixa (embaixo) fica igual. */
+    .ver-todos-rotulo { display: none; color: var(--texto-apagado); font-size: 0.8rem; letter-spacing: 0.22em; }
+    @media (min-width: 768px) and (max-width: 1099px) {
+      .grade .card-ver-todos:not(.faixa2) {
+        justify-self: center; align-self: center;
+        width: 62%; height: 62%; min-height: 210px; /* 62% do cartao vizinho (proporcao aurea) */
+        flex-direction: column; gap: 10px; padding: 22px 18px;
+        background: linear-gradient(180deg, #ffffff 0%, var(--fundo-vitrine) 100%);
+        border: 1px solid var(--borda); border-radius: 8px;
+        color: var(--fundo-escuro);
+        box-shadow: 0 10px 30px -18px rgba(28, 27, 25, 0.35);
+        position: relative;
+      }
+      /* Moldura fina: duas camadas iguais (a clarinha e a dourada) que crescem so
+         com "scale", numa camada propria, sem mexer no tamanho de nada a cada quadro.
+         Em repouso ficam a 97% (como antes, 9px da borda); no hover vao a 100% (6px).
+         A dourada aparece por opacidade. Mesmo tempo e curva do giro da seta. */
+      .grade .card-ver-todos:not(.faixa2)::before,
+      .grade .card-ver-todos:not(.faixa2)::after {
+        content: ""; position: absolute; inset: 6px;
+        border: 1px solid rgba(184, 155, 106, 0.45); border-radius: 5px;
+        pointer-events: none;
+        transform: scale(0.97) translateZ(0);
+        transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+        will-change: transform, opacity; backface-visibility: hidden;
+      }
+      .grade .card-ver-todos:not(.faixa2)::after { border-color: var(--dourado); opacity: 0; }
+      .grade .card-ver-todos:not(.faixa2):hover::before { transform: scale(1) translateZ(0); opacity: 0; }
+      .grade .card-ver-todos:not(.faixa2):hover::after { transform: scale(1) translateZ(0); opacity: 1; }
+      .grade .card-ver-todos:not(.faixa2):hover { background: linear-gradient(180deg, #ffffff 0%, #efe8dc 100%); }
+      .card-ver-todos:not(.faixa2) .ver-todos-rotulo { display: block; }
+      .card-ver-todos:not(.faixa2) .ver-todos-texto { font-size: 1.65rem; max-width: 220px; color: var(--fundo-escuro); }
+      .card-ver-todos:not(.faixa2) .ver-todos-seta {
+        display: inline-flex; align-items: center; justify-content: center; position: relative;
+        width: 46px; height: 46px; margin-top: 4px; border-radius: 50%;
+        background-color: var(--fundo-escuro); font-size: 20px; /* tamanho da seta */
+        /* a propria bolinha troca de cor (nada escuro fica por baixo, sem anel);
+           a seta gira na camada dela, entao isso nao atrapalha o giro */
+        transition: background-color 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+      }
+      .card-ver-todos:not(.faixa2):hover .ver-todos-seta { background-color: var(--dourado); }
+      .card-ver-todos:not(.faixa2):hover .seta-clara { opacity: 0; }
+      .card-ver-todos:not(.faixa2):hover .seta-escura { opacity: 1; }
+    }
+    @media (min-width: 1100px) {
+      .grade .card-ver-todos:not(.faixa3) {
+        justify-self: center; align-self: center;
+        width: 62%; height: 62%; min-height: 210px; /* 62% do cartao vizinho (proporcao aurea) */
+        flex-direction: column; gap: 10px; padding: 22px 18px;
+        background: linear-gradient(180deg, #ffffff 0%, var(--fundo-vitrine) 100%);
+        border: 1px solid var(--borda); border-radius: 8px;
+        color: var(--fundo-escuro);
+        box-shadow: 0 10px 30px -18px rgba(28, 27, 25, 0.35);
+        position: relative;
+      }
+      /* Moldura fina: duas camadas iguais (a clarinha e a dourada) que crescem so
+         com "scale", numa camada propria, sem mexer no tamanho de nada a cada quadro.
+         Em repouso ficam a 97% (como antes, 9px da borda); no hover vao a 100% (6px).
+         A dourada aparece por opacidade. Mesmo tempo e curva do giro da seta. */
+      .grade .card-ver-todos:not(.faixa3)::before,
+      .grade .card-ver-todos:not(.faixa3)::after {
+        content: ""; position: absolute; inset: 6px;
+        border: 1px solid rgba(184, 155, 106, 0.45); border-radius: 5px;
+        pointer-events: none;
+        transform: scale(0.97) translateZ(0);
+        transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+        will-change: transform, opacity; backface-visibility: hidden;
+      }
+      .grade .card-ver-todos:not(.faixa3)::after { border-color: var(--dourado); opacity: 0; }
+      .grade .card-ver-todos:not(.faixa3):hover::before { transform: scale(1) translateZ(0); opacity: 0; }
+      .grade .card-ver-todos:not(.faixa3):hover::after { transform: scale(1) translateZ(0); opacity: 1; }
+      .grade .card-ver-todos:not(.faixa3):hover { background: linear-gradient(180deg, #ffffff 0%, #efe8dc 100%); }
+      .card-ver-todos:not(.faixa3) .ver-todos-rotulo { display: block; }
+      .card-ver-todos:not(.faixa3) .ver-todos-texto { font-size: 1.65rem; max-width: 220px; color: var(--fundo-escuro); }
+      .card-ver-todos:not(.faixa3) .ver-todos-seta {
+        display: inline-flex; align-items: center; justify-content: center; position: relative;
+        width: 46px; height: 46px; margin-top: 4px; border-radius: 50%;
+        background-color: var(--fundo-escuro); font-size: 20px; /* tamanho da seta */
+        /* a propria bolinha troca de cor (nada escuro fica por baixo, sem anel);
+           a seta gira na camada dela, entao isso nao atrapalha o giro */
+        transition: background-color 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+      }
+      .card-ver-todos:not(.faixa3):hover .ver-todos-seta { background-color: var(--dourado); }
+      .card-ver-todos:not(.faixa3):hover .seta-clara { opacity: 0; }
+      .card-ver-todos:not(.faixa3):hover .seta-escura { opacity: 1; }
+    }
+
+    /* ---------- Movimento: aparece e cresce ao rolar ----------
+       So liga com JavaScript (classe "js"). Sem JavaScript, tudo aparece normal. */
+    .js .revela:not(.revela-card) {
+      opacity: 0;
+      transform: translateY(28px) scale(0.94);
+      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+      transition-delay: var(--atraso, 0s);
+    }
+    .js .revela.visivel:not(.revela-card) { opacity: 1; transform: none; }
+    .js .opcao.revela.visivel:hover { transform: translateY(-3px); }
+
+    /* Cards de imovel dos destaques: o mesmo movimento ao aparecer, mas feito com
+       "translate" e "scale" em vez de "transform". Assim o "transform" fica livre
+       para o saltinho do hover, que vem da mesma regra .card:hover da vitrine
+       (css/estilo.css), com a mesma duracao (0.2s). O card "Ver todos" nao entra aqui. */
+    .js .revela-card {
+      opacity: 0;
+      translate: 0 28px;
+      scale: 0.94;
+      transition:
+        opacity 0.9s ease var(--atraso, 0s),
+        translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--atraso, 0s),
+        scale 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--atraso, 0s),
+        transform 0.2s;
+    }
+    .js .revela-card.visivel { opacity: 1; translate: none; scale: none; }
+
+    /* Quem prefere menos movimento no aparelho: sem animacao */
+    @media (prefers-reduced-motion: reduce) {
+      .js .revela:not(.revela-card) { opacity: 1; transform: none; transition: none; }
+      .js .revela-card { opacity: 1; translate: none; scale: none; transition: transform 0.2s; }
+    }
+
+    /* ---------- Secao de contato e redes (TESTE, 23/12) ----------
+       Escura como a secao da pergunta, com linha e rotulo dourados.
+       Os itens marcados "A preencher" ainda nao existem: so ficam nesta pagina de teste. */
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    .contato { background: var(--fundo-escuro); color: var(--texto-claro); padding: 56px 0 0; text-align: center; scroll-margin-top: 0; }
+    .contato-linha { width: 64px; height: 1px; background: var(--dourado); margin: 0 auto 20px; }
+    .contato-rotulo { color: var(--dourado); font-size: 0.78rem; letter-spacing: 0.22em; margin-bottom: 6px; }
+    .contato h2 { font-size: 1.9rem; line-height: 1.2; margin-bottom: 10px; }
+    .contato-frase { color: var(--texto-secundario); font-size: 1rem; margin: 0 auto 26px; max-width: 520px; }
+    .contato-botao {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 48px; padding: 12px 30px; border: 1px solid var(--dourado); border-radius: 2px;
+      background: var(--dourado); color: var(--fundo-escuro);
+      font-size: 0.8rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.2em;
+      transition: background 0.4s cubic-bezier(0.65, 0, 0.35, 1), color 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    .contato-botao:hover { background: transparent; color: var(--dourado); }
+    .contato-botao svg { width: 18px; height: 18px; fill: currentColor; }
+    .contato-grade {
+      display: grid; grid-template-columns: 1fr; gap: 12px;
+      max-width: 960px; margin: 36px auto 0; text-align: left;
+    }
+    .contato-item {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 18px 20px; border: 1px solid rgba(184, 155, 106, 0.35); border-radius: 8px;
+      background: var(--bloco-escuro);
+    }
+    .contato-icone {
+      flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+      width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--dourado); color: var(--dourado);
+    }
+    .contato-icone svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .contato-item-titulo { display: block; color: var(--dourado); font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 4px; }
+    .contato-item-valor { display: block; color: var(--texto-claro); font-size: 0.98rem; line-height: 1.5; }
+    .contato-item-valor small { display: block; color: var(--texto-secundario); font-size: 0.9rem; }
+    /* espaco ainda vazio: so na pagina de teste */
+    .a-preencher {
+      display: inline-block; padding: 2px 10px; border: 1px dashed var(--dourado); border-radius: 2px;
+      color: var(--dourado); font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.85;
+    }
+    .contato-redes { margin-top: 34px; }
+    .contato-redes-titulo { color: var(--texto-secundario); font-size: 0.78rem; letter-spacing: 0.22em; margin-bottom: 12px; }
+    .contato-redes-lista { display: flex; justify-content: center; gap: 14px; }
+    .rede {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--dourado); color: var(--dourado);
+      transition: background 0.4s cubic-bezier(0.65, 0, 0.35, 1), color 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    .rede:hover { background: var(--dourado); color: var(--fundo-escuro); }
+    .rede svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .contato-redes .a-preencher { margin-top: 12px; }
+    .contato-horario { margin-top: 30px; color: var(--texto-secundario); font-size: 0.9rem; }
+    .rodape {
+      margin-top: 48px; padding: 22px 0 26px; border-top: 1px solid var(--bloco-escuro);
+      color: var(--texto-secundario); font-size: 0.82rem;
+    }
+    .rodape-marca { font-family: var(--serifada); color: var(--texto-claro); letter-spacing: 0.25em; font-size: 0.95rem; margin-bottom: 4px; }
+    @media (min-width: 768px) {
+      .contato { padding-top: 72px; }
+      .contato h2 { font-size: 2.3rem; }
+      .contato-grade { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .contato-item { flex-direction: column; align-items: center; text-align: center; padding: 22px 14px; }
+    }
+    @media (min-width: 1100px) {
+      .contato-grade { grid-template-columns: repeat(3, 1fr); }
+      .contato-item { flex-direction: column; align-items: center; text-align: center; padding: 24px 18px; }
+    }
+  </style>
+</head>
+<body class="pagina-inicial">
+
+  <header class="topo">
+    <div class="container">
+      <a href="index.html" class="marca">SODRE IMÓVEIS</a>
+      <nav class="menu">
+        <a href="vitrine.html?tipo=venda">Comprar</a><span class="ponto">·</span>
+        <a href="vitrine.html?tipo=aluguel">Alugar</a><span class="ponto">·</span>
+        <a href="index.html">Sobre</a><span class="ponto">·</span>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container inicial capa-pergunta">
+      <div class="foto-grande revela"><img src="img/inicio-fachada.webp" alt="Fachada de casa moderna com paredes de pedra e jardim tropical" class="foto-cobre" width="1600" height="900"></div>
+      <h1 class="revela" style="--atraso:.15s">O lugar certo para a sua próxima história.</h1>
+      <p class="revela" style="--atraso:.3s">Casas, apartamentos e terrenos em Vitória da Conquista e região.</p>
+    </section>
+
+    <section class="pergunta">
+      <div class="container">
+        <div class="pergunta-linha revela"></div>
+        <div class="pergunta-rotulo revela">COMO PODEMOS AJUDAR</div>
+        <h2 class="revela" style="--atraso:.1s">O que você procura?</h2>
+        <div class="opcoes">
+          <a href="vitrine.html?tipo=venda" class="opcao revela" style="--atraso:.2s">
+            <span class="opcao-titulo">Comprar</span>
+            <span class="opcao-texto">Casas, apartamentos e terrenos à venda</span>
+            <span class="opcao-seta" aria-hidden="true">→</span>
+          </a>
+          <a href="vitrine.html?tipo=aluguel" class="opcao revela" style="--atraso:.35s">
+            <span class="opcao-titulo">Alugar</span>
+            <span class="opcao-texto">Imóveis prontos para morar</span>
+            <span class="opcao-seta" aria-hidden="true">→</span>
+          </a>
+        </div>
+        <div class="pergunta-whats revela" style="--atraso:.5s">
+          Prefere conversar com a gente?<br>
+          <a href="https://wa.me/5500000000000?text=Ol%C3%A1%21%20Vim%20pelo%20site." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Falar no WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="destaques">
+      <div class="container">
+        <div class="vitrine-titulo revela">
+          <h2>Imóveis em destaque</h2>
+          <div class="categorias">SELECIONADOS PARA VOCÊ</div>
+        </div>
+        <!-- Os cards vem da planilha publica (so os com "Destaque no site" = Sim) -->
+        <!-- O ultimo card da grade e o "Ver todos os imoveis" (montado pelo js/site.js) -->
+        <div class="grade" id="lista-destaques"></div>
+      </div>
+    </section>
+
+    <!-- Contato e redes (TESTE 23/12): o que esta "A preencher" ainda nao existe -->
+    <section class="contato" id="contato">
+      <div class="container">
+        <div class="contato-linha revela"></div>
+        <div class="contato-rotulo revela">FALE COM A GENTE</div>
+        <h2 class="revela" style="--atraso:.1s">Vamos conversar?</h2>
+        <p class="contato-frase revela" style="--atraso:.2s">Atendemos em Vitória da Conquista e região. Tire suas dúvidas, peça mais fotos ou marque uma visita.</p>
+        <div class="revela" style="--atraso:.3s">
+          <a class="contato-botao" href="https://wa.me/5500000000000?text=Ol%C3%A1%21%20Vim%20pelo%20site." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Falar no WhatsApp</a>
+        </div>
+
+        <div class="contato-grade">
+          <div class="contato-item revela" style="--atraso:.1s"><span class="contato-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><div><span class="contato-item-titulo">WhatsApp</span><span class="contato-item-valor"><span class="a-preencher">A preencher</span></span></div></div>
+          <div class="contato-item revela" style="--atraso:.2s"><span class="contato-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><span class="contato-item-titulo">E-mail</span><span class="contato-item-valor"><span class="a-preencher">A preencher</span></span></div></div>
+          <div class="contato-item revela" style="--atraso:.3s"><span class="contato-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><span class="contato-item-titulo">Endereço</span><span class="contato-item-valor"><span class="a-preencher">A preencher</span><small>Vitória da Conquista, BA</small></span></div></div>
+        </div>
+
+        <div class="contato-redes revela" style="--atraso:.2s">
+          <div class="contato-redes-titulo">SIGA NO INSTAGRAM</div>
+          <div class="contato-redes-lista">
+            <a class="rede" href="#contato" aria-label="Instagram da Sodre Imóveis (a preencher)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6"/></svg></a>
+          </div>
+          <span class="a-preencher">A preencher</span>
+        </div>
+
+        <p class="contato-horario revela">Atendimento de segunda a sexta, das 8h às 18h, e aos sábados até as 14h.</p>
+
+        <footer class="rodape">
+          <div class="rodape-marca">SODRE IMÓVEIS</div>
+          © 2026 Sodre Imóveis · Vitória da Conquista, BA
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/planilha.js?v=20261223a"></script>
+  <script src="js/site.js?v=20261223a"></script>
+  <script>
+    // Os destaques vem da planilha publica: montados quando a lista chega
+    Planilha.pronto(function () {
+    montarGrade("lista-destaques", "destaques");
+
+    // Rotulo com o total de imoveis no card "Ver todos" (aparece so na forma de quadrado)
+    var verTodos = document.querySelector("#lista-destaques .card-ver-todos");
+    if (verTodos) {
+      var rot = document.createElement("span");
+      rot.className = "ver-todos-rotulo";
+      rot.textContent = IMOVEIS.length + " IMÓVEIS";
+      verTodos.insertBefore(rot, verTodos.firstChild);
+    }
+
+    // Os cards dos destaques tambem aparecem um de cada vez
+    // (os de imovel ganham "revela-card", para o saltinho do hover funcionar igual ao da vitrine)
+    document.querySelectorAll("#lista-destaques > .card").forEach(function (c, n) {
+      c.classList.add("revela");
+      if (!c.classList.contains("card-ver-todos")) c.classList.add("revela-card");
+      c.style.setProperty("--atraso", (n % 3) * 0.12 + "s");
+      if (window.observarRevela) window.observarRevela(c); else c.classList.add("visivel");
+    });
+    });
+
+    // Altura do topo (menu), para a capa caber na primeira tela junto com ele
+    (function () {
+      var topo = document.querySelector(".topo");
+      function medir() { document.documentElement.style.setProperty("--topo-h", topo.offsetHeight + "px"); }
+      medir();
+      window.addEventListener("resize", medir);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(medir);
+    })();
+
+    // Movimento: cada bloco aparece e cresce quando entra na tela,
+    // e volta a encolher quando sai dela (descendo ou subindo), toda vez.
+    (function () {
+      var itens = document.querySelectorAll(".revela:not(.capa-pergunta .revela)");
+      var capa = document.querySelectorAll(".capa-pergunta .revela");
+      if (!("IntersectionObserver" in window)) {
+        document.querySelectorAll(".revela").forEach(function (el) { el.classList.add("visivel"); });
+        return;
+      }
+      // a capa esta sempre inteira na primeira tela: aparece assim que qualquer pedaco esta visivel
+      var obsCapa = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (e) { e.target.classList.toggle("visivel", e.isIntersecting); });
+      }, { threshold: [0] });
+      capa.forEach(function (el) { obsCapa.observe(el); });
+      var obs = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (e) {
+          if (e.isIntersecting && e.intersectionRatio >= 0.15) e.target.classList.add("visivel");
+          else if (!e.isIntersecting) e.target.classList.remove("visivel"); // so encolhe quando sai toda da tela
+        });
+      }, { threshold: [0, 0.15], rootMargin: "0px 0px -40px 0px" });
+      itens.forEach(function (el) { obs.observe(el); });
+      window.observarRevela = function (el) { obs.observe(el); };
+    })();
+  </script>
+</body>
+</html>
