@@ -15,4 +15,4 @@ Fotografos tirados da descricao das buscas; confirmar na pagina original se for 
 
 "ver pagina": o nome do fotografo esta na pagina original (o Pexels bloqueou a leitura automatica).
 
-img/imoveis/IM-002/ (casa no Residencial Conquista Park): fotos reais do imovel, enviadas pelo Dan em 23/12/2026 (nao sao do Pexels). Algumas foram endireitadas e cortadas de leve.
+img/imoveis/IM-001/ (casa no Residencial Conquista Park; era IM-002 ate 23/12): fotos reais do imovel, enviadas pelo Dan em 23/12/2026 (nao sao do Pexels). Algumas foram endireitadas e cortadas de leve.

@@ -11,7 +11,7 @@
 
 var IMOVEIS = [
   {
-    id: "IM-002",
+    id: "IM-001",
     destaque: true,
     exemplo: false,
     negocio: "venda",
@@ -24,21 +24,21 @@ var IMOVEIS = [
     banheiros: null,
     preco: "R$ 380.000",
     texto: "Casa com 2 quartos, sendo 1 suíte, no Residencial Conquista Park. Salas de estar, jantar e TV, cozinha planejada, um quarto com móveis planejados e lavanderia com armário planejado. Lavanderia e quintal são cobertos, e a garagem para 2 carros tem pergolado. Há possibilidade de construir o primeiro andar e de instalar porta de vidro na fachada. O condomínio tem piscinas adulto e infantil, churrasqueira, quadra e salão de jogos, com portaria 24 horas, reconhecimento facial, portão automático com tag e cerca elétrica.",
-    card: "imoveis/IM-002/capa.webp",
+    card: "imoveis/IM-001/capa.webp",
     fotos: [
-      ["imoveis/IM-002/1.webp","Fachada com garagem coberta por pergolado"],
-      ["imoveis/IM-002/2.webp","Sala de estar com iluminação embutida no teto"],
-      ["imoveis/IM-002/3.webp","Cozinha planejada com bancada e torre de forno"],
-      ["imoveis/IM-002/4.webp","Cozinha planejada vista por inteiro"],
-      ["imoveis/IM-002/5.webp","Sala de jantar com mesa e lustre"],
-      ["imoveis/IM-002/6.webp","Sala de TV integrada à cozinha"],
-      ["imoveis/IM-002/7.webp","Quarto de casal com janela"],
-      ["imoveis/IM-002/8.webp","Quarto de casal com ar-condicionado e armário espelhado"],
-      ["imoveis/IM-002/9.webp","Quarto planejado com armário espelhado"],
-      ["imoveis/IM-002/10.webp","Quarto planejado com bancada de estudos"],
-      ["imoveis/IM-002/11.webp","Banheiro com box de vidro e revestimento claro"],
-      ["imoveis/IM-002/12.webp","Banheiro com box de vidro e parede escura"],
-      ["imoveis/IM-002/13.webp","Lavanderia com armário planejado"]
+      ["imoveis/IM-001/1.webp","Fachada com garagem coberta por pergolado"],
+      ["imoveis/IM-001/2.webp","Sala de estar com iluminação embutida no teto"],
+      ["imoveis/IM-001/3.webp","Cozinha planejada com bancada e torre de forno"],
+      ["imoveis/IM-001/4.webp","Cozinha planejada vista por inteiro"],
+      ["imoveis/IM-001/5.webp","Sala de jantar com mesa e lustre"],
+      ["imoveis/IM-001/6.webp","Sala de TV integrada à cozinha"],
+      ["imoveis/IM-001/7.webp","Quarto de casal com janela"],
+      ["imoveis/IM-001/8.webp","Quarto de casal com ar-condicionado e armário espelhado"],
+      ["imoveis/IM-001/9.webp","Quarto planejado com armário espelhado"],
+      ["imoveis/IM-001/10.webp","Quarto planejado com bancada de estudos"],
+      ["imoveis/IM-001/11.webp","Banheiro com box de vidro e revestimento claro"],
+      ["imoveis/IM-001/12.webp","Banheiro com box de vidro e parede escura"],
+      ["imoveis/IM-001/13.webp","Lavanderia com armário planejado"]
     ]
   }
 ];
