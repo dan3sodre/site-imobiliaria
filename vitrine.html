@@ -6,8 +6,8 @@
   <title>Imóveis disponíveis | Sodre Imóveis</title>
   <!-- Vitrine oficial (era a pagina de teste vitrine-1, aprovada pelo Dan em 18/12): pilula Todos/Comprar/Alugar e painel Filtrar.
        Os filtros vem de js/filtros-teste.js e css/filtros-teste.css (nomes antigos dos testes; hoje so a vitrine usa). -->
-  <link rel="stylesheet" href="css/estilo.css?v=20261223a">
-  <link rel="stylesheet" href="css/filtros-teste.css?v=20261223a">
+  <link rel="stylesheet" href="css/estilo.css?v=20261223b">
+  <link rel="stylesheet" href="css/filtros-teste.css?v=20261223b">
   <style>
     .barra1 { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: -8px 0 18px; }
     .pilula { position: relative; display: inline-grid; grid-template-columns: repeat(3, 1fr); padding: 3px; border: 1px solid var(--dourado); border-radius: 999px; background: #ffffff; }
@@ -120,7 +120,7 @@
         <a href="vitrine.html?tipo=venda">Comprar</a><span class="ponto">·</span>
         <a href="vitrine.html?tipo=aluguel">Alugar</a><span class="ponto">·</span>
         <a href="index.html">Sobre</a><span class="ponto">·</span>
-        <a href="https://wa.me/5500000000000?text=Ol%C3%A1%21%20Vim%20pelo%20site." target="_blank" rel="noopener">Contato</a>
+        <a href="https://wa.me/5577999384949?text=Ol%C3%A1%21%20Vim%20pelo%20site." target="_blank" rel="noopener">Contato</a>
       </nav>
     </div>
   </header>
@@ -160,7 +160,7 @@
   </main>
 
   <!-- Os imoveis vem da planilha publica (js/planilha.js); o codigo da vitrine roda depois que eles chegam -->
-  <script src="js/planilha.js?v=20261223a"></script>
+  <script src="js/planilha.js?v=20261223b"></script>
   <script type="text/plain" id="codigo-vitrine">
     function abrir(sim) { document.getElementById("filtros1").classList.toggle("aberto", sim); document.body.style.overflow = sim ? "hidden" : ""; }
     document.getElementById("abrir-filtros").onclick = function () { abrir(true); };
@@ -387,6 +387,6 @@
       document.getElementById("ver-resultados").textContent = "Ver " + q + (q === 1 ? " imóvel" : " imóveis");
     });
   </script>
-  <script>Planilha.carregar(["js/site.js?v=20261223a", "js/filtros-teste.js?v=20261223a"], "codigo-vitrine");</script>
+  <script>Planilha.carregar(["js/site.js?v=20261223b", "js/filtros-teste.js?v=20261223b"], "codigo-vitrine");</script>
 </body>
 </html>

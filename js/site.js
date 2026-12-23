@@ -4,7 +4,7 @@
    ========================================================== */
 
 // TROCAR pelo numero real do WhatsApp (55 + DDD + numero)
-var WHATSAPP = "5500000000000";
+var WHATSAPP = "5577999384949";
 
 function linkWhats(texto) {
   return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto);
