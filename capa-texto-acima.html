@@ -275,7 +275,7 @@
     if (verTodos) {
       var rot = document.createElement("span");
       rot.className = "ver-todos-rotulo";
-      rot.textContent = IMOVEIS.length + " IMÓVEIS";
+      rot.textContent = IMOVEIS.length + (IMOVEIS.length === 1 ? " IMÓVEL" : " IMÓVEIS");
       verTodos.insertBefore(rot, verTodos.firstChild);
     }
 

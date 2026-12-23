@@ -12,7 +12,7 @@
 var IMOVEIS = [
   {
     id: "IM-002",
-    destaque: false,
+    destaque: true,
     exemplo: false,
     negocio: "venda",
     tipo: "Casa",
