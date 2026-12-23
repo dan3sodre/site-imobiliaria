@@ -153,6 +153,7 @@ var Filtros = (function () {
     var el = document.getElementById("lista-vitrine");
     var html = l.length
       ? l.map(cardVitrine).join("")
+      : !IMOVEIS.length ? '<p class="vitrine-vazia">Novos imóveis em breve.</p>'
       : '<p class="vitrine-vazia">Nenhum imóvel com esses filtros. <button type="button" class="limpar-link" onclick="Filtros.limparTudo()">Limpar filtros</button></p>';
     // uma pagina pode trocar o jeito de desenhar (ex.: com animacao na vitrine.html)
     if (desenhador) desenhador(el, html); else el.innerHTML = html;

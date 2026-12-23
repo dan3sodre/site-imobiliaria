@@ -104,8 +104,11 @@ Ultima atualizacao: 2026-12-18 (noite)
 - [ ] Decidir a hospedagem.
 - [ ] Ter imoveis reais na planilha (primeiro imovel de teste vem do pai do Dan).
 - [x] Site lendo da planilha, no ar (18/12).
-- [ ] Apagar os 8 exemplos (linhas, pastas IM-EX e fotos) quando entrarem imoveis reais.
+- [x] Apagar os 8 exemplos (linhas, pastas IM-EX e fotos) quando entrarem imoveis reais. Feito em 23/12, junto com a casa inventada do Recreio (IM-001).
 
 ## 6. Ideias soltas
 
 - (adicionar aqui as ideias que forem surgindo)
+
+- **Fim dos imoveis falsos (23/12, pedido do Dan: "tira todas as falsas da lista, vamo comecar a organizar as coisas de verdade"):** sairam da planilha os 8 exemplos (IM-EX01 a IM-EX08) e a casa inventada do Recreio (IM-001); as fotos deles foram apagadas do site. A casa real do Conquista Park (IM-002) entra quando for publicada. Com a lista vazia, a capa e a vitrine mostram "Novos imoveis em breve." e a pagina de um imovel que nao existe mais diz "Imovel nao encontrado". A copia de reserva (dados/imoveis.js) ficou vazia, entao nada falso volta se a planilha falhar. Os enderecos antigos imovel-1/2/3.html levam para a vitrine.
+

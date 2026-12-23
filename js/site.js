@@ -48,6 +48,7 @@ function montarGrade(idElemento, filtro) {
   var lista = IMOVEIS.filter(function (im) {
     return filtro === "destaques" ? im.destaque === true : true;
   });
+  if (!IMOVEIS.length) { el.innerHTML = '<p class="vitrine-vazia">Novos imóveis em breve.</p>'; return; }
   var html = lista.map(cardHTML).join("");
 
   // Na inicial, o ultimo lugar da grade vira o card "Ver todos os imoveis".

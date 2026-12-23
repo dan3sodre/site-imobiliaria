@@ -85,13 +85,14 @@ var Planilha = (function () {
     s.onerror = function () { window.IMOVEIS = []; avisar(); };
     document.head.appendChild(s);
   }
-  var VERSAO = "20261220d";
+  var VERSAO = "20261223a";
   fetch(PLANILHA_URL, { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
     .then(function (t) {
-      var lista = imoveis(t);
-      if (!lista.length) throw new Error("vazia");
-      window.IMOVEIS = lista; avisar();
+      // resposta sem o cabecalho certo = planilha com problema: usa a copia
+      if (chave((lerCSV(t)[0] || [])[0] || "") !== "id") throw new Error("cabecalho");
+      // lista vazia e valida: o site mostra "Novos imoveis em breve"
+      window.IMOVEIS = imoveis(t); avisar();
     })
     .catch(copiaLocal);
   function pronto(fn) { if (pronta) fn(window.IMOVEIS); else esperando.push(fn); }
