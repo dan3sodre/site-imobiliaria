@@ -362,7 +362,11 @@ img { display: block; max-width: 100%; height: auto; }
   color: var(--dourado); cursor: pointer;
   transition: background 0.4s, color 0.4s, border-color 0.4s;
 }
-.carrossel-fechar:hover, .carrossel-seta:hover { background: var(--dourado); color: var(--fundo-escuro); border-color: var(--dourado); }
+/* Cor dourada ao passar o mouse: so em aparelho com mouse. No celular o "hover" ficava
+   preso no ultimo botao tocado, e a seta continuava creme por cima da foto. */
+@media (hover: hover) and (pointer: fine) {
+  .carrossel-fechar:hover, .carrossel-seta:hover { background: var(--dourado); color: var(--fundo-escuro); border-color: var(--dourado); }
+}
 .carrossel-fechar:focus-visible, .carrossel-seta:focus-visible { outline: 2px solid var(--dourado); outline-offset: 3px; }
 .carrossel svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .carrossel-fechar { top: 16px; right: 16px; }
@@ -382,6 +386,25 @@ img { display: block; max-width: 100%; height: auto; }
   .carrossel-seta.anterior { left: 28px; }
   .carrossel-seta.proxima { right: 28px; }
   .carrossel-foto { max-width: calc(100% - 180px); }
+}
+/* Celular e tablet (toque): setas e "fechar" mais discretas, para a foto aparecer.
+   O botao continua com 44px para o dedo, mas o circulo visivel e menor e quase transparente.
+   Ao tocar, o circulo acende rapidinho e volta sozinho (nada fica preso). */
+@media (hover: none), (pointer: coarse) {
+  .carrossel-fechar, .carrossel-seta {
+    width: 44px; height: 44px; background: transparent; border-color: transparent;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .carrossel-fechar::before, .carrossel-seta::before {
+    content: ""; position: absolute; inset: 7px; border-radius: 50%;
+    background: rgba(20, 19, 17, 0.28); border: 1px solid rgba(184, 155, 106, 0.4);
+    transition: background 0.3s;
+  }
+  .carrossel-fechar:active::before, .carrossel-seta:active::before { background: rgba(184, 155, 106, 0.45); transition: none; }
+  .carrossel svg { position: relative; width: 16px; height: 16px; stroke-width: 1.8; filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.75)); }
+  .carrossel-seta.anterior { left: 2px; }
+  .carrossel-seta.proxima { right: 2px; }
+  .carrossel-fechar { top: 10px; right: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .carrossel, .carrossel.aberto, .carrossel-foto, .foto-botao img { transition: none; }
