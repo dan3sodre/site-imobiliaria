@@ -24,6 +24,11 @@ function resumo(im) {
   return partes.join(" · ");
 }
 
+// Nome no card: com condominio, "Casa Conquista Park"; sem condominio, "Casa, Primavera" (bairro)
+function nomeCard(im) {
+  return im.condominio ? im.tipo + " " + im.condominio : im.tipo + ", " + im.bairro;
+}
+
 function cardHTML(im) {
   var foto = im.card || im.fotos[0][0];
   return (
@@ -33,7 +38,7 @@ function cardHTML(im) {
         (im.exemplo ? '<span class="selo-exemplo">EXEMPLO</span>' : "") +
       "</div>" +
       '<div class="card-corpo">' +
-        "<h3>" + esc(im.tipo) + ", " + esc(im.bairro) + "</h3>" +
+        "<h3>" + esc(nomeCard(im)) + "</h3>" +
         '<div class="card-detalhes">' + esc(resumo(im)) + "</div>" +
         '<div class="card-preco">' + esc(im.preco) + "</div>" +
       "</div>" +

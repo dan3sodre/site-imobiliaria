@@ -68,7 +68,7 @@ var C = {
   id: col("ID"), negocio: col("Venda ou aluguel"), tipo: col("Tipo de imovel"), bairro: col("Bairro"),
   quartos: col("Quartos"), area: col("Area (m2)"), preco: col("Preco (R$)"), vagas: col("Vagas"),
   titulo: col("Titulo do anuncio"), texto: col("Texto do anuncio"), destaque: col("Destaque no site"),
-  fotos: col("Fotos do site"), banheiros: col("Banheiros", true)
+  fotos: col("Fotos do site"), banheiros: col("Banheiros", true), condominio: col("Condominio", true)
 };
 
 var avisos = [];
@@ -93,6 +93,7 @@ var imoveis = tabela.map(function (l) {
     negocio: aluguel ? "aluguel" : "venda",
     tipo: v("tipo"),
     bairro: v("bairro"),
+    condominio: v("condominio"),
     titulo: v("titulo"),
     quartos: inteiro(v("quartos")),
     area: inteiro(v("area")) == null ? "" : milhar(inteiro(v("area"))),
