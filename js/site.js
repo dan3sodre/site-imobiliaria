@@ -3,7 +3,7 @@
    (aqui nao precisa mexer para trocar imoveis ou destaques)
    ========================================================== */
 
-// TROCAR pelo numero real do WhatsApp (55 + DDD + numero)
+// WhatsApp oficial da imobiliaria: (77) 99938-4949 (55 + DDD + numero), confirmado pelo Dan em 23/12
 var WHATSAPP = "5577999384949";
 
 function linkWhats(texto) {
