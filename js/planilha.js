@@ -70,8 +70,9 @@ var Planilha = (function () {
         banheiros: inteiro(v("banheiros")),
         preco: preco == null ? "Consulte" : "R$ " + milhar(preco) + (aluguel ? "/mês" : ""),
         texto: v("texto"),
-        card: "imoveis/" + id + "/capa.webp",
-        fotos: descricoes.map(function (d, n) { return ["imoveis/" + id + "/" + (n + 1) + ".webp", d]; })
+        // ?v= no endereco das fotos: quando uma foto e trocada com o mesmo nome, o navegador busca a nova
+        card: "imoveis/" + id + "/capa.webp?v=" + VERSAO,
+        fotos: descricoes.map(function (d, n) { return ["imoveis/" + id + "/" + (n + 1) + ".webp?v=" + VERSAO, d]; })
       };
     }).filter(function (im) { return im.id && im.fotos.length; });
   }
@@ -86,7 +87,7 @@ var Planilha = (function () {
     s.onerror = function () { window.IMOVEIS = []; avisar(); };
     document.head.appendChild(s);
   }
-  var VERSAO = "20261223f";
+  var VERSAO = "20261223g";
   fetch(PLANILHA_URL, { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
     .then(function (t) {
