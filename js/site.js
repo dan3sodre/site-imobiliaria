@@ -20,7 +20,7 @@ function esc(t) {
 function resumo(im) {
   var partes = [];
   if (im.quartos) partes.push(im.quartos + (im.quartos === 1 ? " quarto" : " quartos"));
-  partes.push(im.area + " m²");
+  if (im.area) partes.push(im.area + " m²"); // area vazia: nao aparece
   return partes.join(" · ");
 }
 
@@ -143,7 +143,7 @@ function montarImovel(idElemento) {
   var icones = [];
   if (im.quartos) icones.push("<span>" + ICONES.quarto + im.quartos + (im.quartos === 1 ? " quarto" : " quartos") + "</span>");
   if (im.banheiros) icones.push("<span>" + ICONES.banheiro + im.banheiros + (im.banheiros === 1 ? " banheiro" : " banheiros") + "</span>");
-  icones.push("<span>" + ICONES.area + esc(im.area) + " m²</span>");
+  if (im.area) icones.push("<span>" + ICONES.area + esc(im.area) + " m²</span>");
   if (im.vagas) icones.push("<span>" + ICONES.vaga + im.vagas + (im.vagas === 1 ? " vaga" : " vagas") + "</span>");
 
   var negocio = im.negocio === "aluguel" ? "PARA ALUGAR" : "À VENDA";
